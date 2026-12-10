@@ -5,109 +5,331 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Keep The Workflow LLC — AI Automation for Small Businesses in El Paso</title>
 <meta name="description" content="AI and automation for small businesses in El Paso. Missed-call text-back, instant lead response, and automations built on the tools you already pay for. Free 30-minute call.">
+<!-- KTW-REDESIGN-V2 -->
 <style>
-  :root { --blue: #2563eb; --blue-dark: #1e40af; --ink: #0f172a; --muted: #475569; --line: #e2e8f0; --bg: #f8fafc; --card: #ffffff; }
+  :root {
+    --blue: #2563eb; --blue-dark: #1d4ed8; --blue-deep: #1e3a8a;
+    --sky: #dbeafe; --sky-soft: #eff6ff;
+    --ink: #0f172a; --muted: #475569; --faint: #64748b;
+    --line: #e2e8f0; --bg: #f8fafc; --card: #ffffff;
+    --green: #16a34a; --green-soft: #dcfce7;
+    --radius: 16px;
+    --shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+    --shadow-lg: 0 24px 60px rgba(30, 58, 138, 0.22);
+  }
   * { box-sizing: border-box; }
-  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color: var(--ink); background: var(--bg); line-height: 1.6; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color: var(--ink); background: var(--bg); line-height: 1.6; -webkit-font-smoothing: antialiased; }
   a { color: var(--blue); }
-  .wrap { max-width: 880px; margin: 0 auto; padding: 0 20px; }
-  header { background: #fff; border-bottom: 1px solid var(--line); }
-  header .wrap { display: flex; align-items: center; justify-content: space-between; padding-top: 16px; padding-bottom: 16px; flex-wrap: wrap; gap: 12px; }
-  .brand { font-weight: 800; font-size: 1.25rem; letter-spacing: -0.02em; color: var(--ink); text-decoration: none; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+
+  /* ---------- header ---------- */
+  header { position: sticky; top: 0; z-index: 20; background: rgba(255,255,255,0.92); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+  header .wrap { display: flex; align-items: center; justify-content: space-between; padding-top: 14px; padding-bottom: 14px; gap: 12px; flex-wrap: wrap; }
+  .brand { font-weight: 800; font-size: 1.3rem; letter-spacing: -0.02em; color: var(--ink); text-decoration: none; display: flex; align-items: center; gap: 10px; }
+  .brand-mark { width: 36px; height: 36px; border-radius: 10px; background: linear-gradient(135deg, var(--blue), var(--blue-deep)); color: #fff; display: inline-flex; align-items: center; justify-content: center; font-size: 1.05rem; font-weight: 800; box-shadow: 0 4px 12px rgba(37,99,235,0.35); }
   .brand span { color: var(--blue); }
-  .nav-cta { background: var(--blue); color: #fff; text-decoration: none; font-weight: 600; padding: 10px 18px; border-radius: 8px; }
-  .nav-cta:hover { background: var(--blue-dark); }
-  .hero { padding: 56px 0 40px; }
-  .hero h1 { font-size: 2.4rem; line-height: 1.15; letter-spacing: -0.03em; margin: 0 0 16px; }
-  .hero p.lede { font-size: 1.2rem; color: var(--muted); margin: 0 0 24px; max-width: 640px; }
-  .flagship { background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 12px; padding: 20px 22px; margin: 0 0 24px; }
-  .flagship h2 { margin: 0 0 8px; font-size: 1.15rem; }
-  .flagship p { margin: 0; color: var(--muted); }
-  .btn { display: inline-block; background: var(--blue); color: #fff; text-decoration: none; font-weight: 700; padding: 14px 26px; border-radius: 10px; font-size: 1.05rem; }
-  .btn:hover { background: var(--blue-dark); }
-  .btn-ghost { display: inline-block; margin-left: 12px; color: var(--ink); font-weight: 600; text-decoration: none; border-bottom: 2px solid var(--blue); }
-  section { padding: 32px 0; }
-  h2 { font-size: 1.6rem; letter-spacing: -0.02em; margin: 0 0 12px; }
-  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin-top: 20px; }
-  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 22px; }
-  .card h3 { margin: 0 0 4px; font-size: 1.15rem; }
-  .card .price { font-weight: 800; color: var(--blue); font-size: 1.1rem; margin: 0 0 10px; }
+  .nav-links { display: flex; align-items: center; gap: 22px; font-size: 0.95rem; font-weight: 600; }
+  .nav-links a { color: var(--muted); text-decoration: none; }
+  .nav-links a:hover { color: var(--blue); }
+  .nav-cta { background: var(--blue); color: #fff !important; text-decoration: none; font-weight: 700; padding: 10px 18px; border-radius: 999px; box-shadow: 0 4px 14px rgba(37,99,235,0.35); transition: background .15s ease, transform .15s ease; }
+  .nav-cta:hover { background: var(--blue-dark); transform: translateY(-1px); }
+
+  /* ---------- hero ---------- */
+  .hero { background: linear-gradient(160deg, #0f2a6b 0%, #1d4ed8 55%, #2563eb 100%); color: #fff; overflow: hidden; }
+  .hero .wrap { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 48px; align-items: center; padding-top: 64px; padding-bottom: 64px; }
+  .eyebrow { display: inline-block; background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.35); color: #dbeafe; font-size: 0.85rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; padding: 6px 14px; border-radius: 999px; margin-bottom: 18px; }
+  .hero h1 { font-size: 3.1rem; line-height: 1.08; letter-spacing: -0.03em; margin: 0 0 18px; }
+  .hero h1 em { font-style: normal; color: #93c5fd; }
+  .hero p.lede { font-size: 1.2rem; line-height: 1.6; color: #dbeafe; margin: 0 0 28px; max-width: 560px; }
+  .hero-ctas { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+  .btn { display: inline-block; background: #fff; color: var(--blue-deep); text-decoration: none; font-weight: 800; padding: 15px 28px; border-radius: 999px; font-size: 1.05rem; box-shadow: 0 8px 24px rgba(0,0,0,0.25); transition: transform .15s ease, box-shadow .15s ease; }
+  .btn:hover { transform: translateY(-2px); box-shadow: 0 12px 30px rgba(0,0,0,0.3); }
+  .btn-blue { background: var(--blue); color: #fff; box-shadow: 0 8px 24px rgba(37,99,235,0.4); }
+  .btn-blue:hover { background: var(--blue-dark); }
+  .btn-ghost { display: inline-block; color: #fff; font-weight: 700; text-decoration: none; border-bottom: 2px solid #93c5fd; padding-bottom: 2px; }
+  .hero-note { margin-top: 20px; font-size: 0.9rem; color: #bfdbfe; }
+  .hero-note strong { color: #fff; }
+
+  /* ---------- phone mockup ---------- */
+  .phone-wrap { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+  .phone { width: 300px; max-width: 100%; background: #0f172a; border-radius: 36px; padding: 12px; box-shadow: var(--shadow-lg); border: 1px solid rgba(255,255,255,0.25); }
+  .phone-screen { background: #f1f5f9; border-radius: 26px; overflow: hidden; }
+  .phone-bar { background: #fff; padding: 12px 16px 8px; display: flex; align-items: center; gap: 10px; border-bottom: 1px solid var(--line); }
+  .phone-avatar { width: 34px; height: 34px; border-radius: 50%; background: linear-gradient(135deg, var(--blue), var(--blue-deep)); color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 0.9rem; flex-shrink: 0; }
+  .phone-bar b { display: block; font-size: 0.92rem; line-height: 1.25; }
+  .phone-bar small { color: var(--faint); font-size: 0.78rem; }
+  .phone-chat { padding: 16px 14px; display: flex; flex-direction: column; gap: 10px; }
+  .bubble { max-width: 86%; padding: 10px 13px; border-radius: 16px; font-size: 0.88rem; line-height: 1.45; }
+  .bubble.in { background: #fff; border: 1px solid var(--line); align-self: flex-start; border-bottom-left-radius: 4px; }
+  .bubble.out { background: var(--blue); color: #fff; align-self: flex-end; border-bottom-right-radius: 4px; }
+  .bubble small { display: block; font-size: 0.7rem; opacity: 0.75; margin-top: 4px; }
+  .missed { align-self: center; background: #fee2e2; color: #991b1b; font-size: 0.78rem; font-weight: 700; padding: 5px 12px; border-radius: 999px; }
+  .phone-caption { color: #bfdbfe; font-size: 0.85rem; text-align: center; }
+
+  /* ---------- trust strip ---------- */
+  .trust { background: #fff; border-bottom: 1px solid var(--line); }
+  .trust .wrap { display: flex; justify-content: center; gap: 14px 36px; flex-wrap: wrap; padding-top: 18px; padding-bottom: 18px; }
+  .trust span { font-weight: 700; font-size: 0.95rem; color: var(--muted); display: flex; align-items: center; gap: 8px; }
+  .trust .tick { color: var(--green); font-weight: 800; }
+
+  /* ---------- sections ---------- */
+  section { padding: 56px 0; }
+  .section-head { max-width: 640px; margin: 0 auto 36px; text-align: center; }
+  .section-head.left { margin-left: 0; text-align: left; }
+  .kicker { color: var(--blue); font-weight: 800; font-size: 0.85rem; letter-spacing: 0.08em; text-transform: uppercase; margin: 0 0 10px; }
+  h2 { font-size: 2rem; letter-spacing: -0.025em; line-height: 1.2; margin: 0 0 12px; }
+  .section-head p { color: var(--muted); margin: 0; font-size: 1.08rem; }
+
+  /* ---------- how it works ---------- */
+  .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; counter-reset: step; }
+  .step { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 28px 24px; box-shadow: var(--shadow); position: relative; }
+  .step-num { width: 44px; height: 44px; border-radius: 50%; background: var(--sky); color: var(--blue-deep); font-weight: 800; font-size: 1.15rem; display: flex; align-items: center; justify-content: center; margin-bottom: 16px; }
+  .step h3 { margin: 0 0 8px; font-size: 1.2rem; letter-spacing: -0.01em; }
+  .step p { margin: 0; color: var(--muted); }
+
+  /* ---------- offer cards ---------- */
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; align-items: stretch; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 28px 26px; box-shadow: var(--shadow); display: flex; flex-direction: column; position: relative; transition: transform .15s ease, box-shadow .15s ease; }
+  .card:hover { transform: translateY(-3px); box-shadow: 0 16px 40px rgba(15,23,42,0.12); }
+  .card.featured { border: 2px solid var(--blue); box-shadow: 0 16px 40px rgba(37,99,235,0.18); }
+  .card-icon { width: 48px; height: 48px; border-radius: 12px; background: var(--sky-soft); display: flex; align-items: center; justify-content: center; margin-bottom: 16px; }
+  .card-icon svg { width: 24px; height: 24px; stroke: var(--blue); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .card h3 { margin: 0 0 4px; font-size: 1.25rem; letter-spacing: -0.01em; }
+  .card .price { font-weight: 800; color: var(--blue); font-size: 1.15rem; margin: 0 0 12px; }
   .card p { margin: 0; color: var(--muted); }
-  .proof { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 24px; }
-  .proof p { margin: 0; color: var(--muted); }
-  .cta { text-align: center; padding: 44px 0 56px; }
-  .cta h2 { font-size: 1.8rem; }
-  .cta p { color: var(--muted); max-width: 560px; margin: 0 auto 24px; }
-  footer { border-top: 1px solid var(--line); background: #fff; padding: 24px 0; color: var(--muted); font-size: 0.95rem; }
-  footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+  .card ul { margin: 16px 0 0; padding: 0; list-style: none; color: var(--muted); font-size: 0.95rem; }
+  .card ul li { padding: 5px 0 5px 26px; position: relative; }
+  .card ul li::before { content: "✓"; position: absolute; left: 0; color: var(--green); font-weight: 800; }
+
+  /* ---------- proof ---------- */
+  .proof { background: linear-gradient(160deg, #0f2a6b, #1d4ed8); color: #fff; border-radius: 20px; padding: 44px 40px; box-shadow: var(--shadow-lg); }
+  .proof h2 { color: #fff; }
+  .proof p { color: #dbeafe; margin: 0 0 28px; max-width: 720px; font-size: 1.08rem; }
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 16px; }
+  .stat { background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.22); border-radius: 14px; padding: 20px; }
+  .stat b { display: block; font-size: 1.9rem; letter-spacing: -0.02em; line-height: 1.1; }
+  .stat span { color: #bfdbfe; font-size: 0.9rem; }
+
+  /* ---------- flagship detail ---------- */
+  .flagship-detail { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .flagship-box { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 28px; box-shadow: var(--shadow); }
+  .flagship-box h3 { margin: 0 0 10px; font-size: 1.2rem; }
+  .flagship-box p { margin: 0; color: var(--muted); }
+  .flagship-box .tag { display: inline-block; background: var(--green-soft); color: #166534; font-weight: 800; font-size: 0.8rem; padding: 4px 10px; border-radius: 999px; margin-bottom: 12px; }
+
+  /* ---------- CTA ---------- */
+  .cta { text-align: center; padding: 64px 0 72px; }
+  .cta .cta-box { background: var(--sky-soft); border: 1px solid #bfdbfe; border-radius: 20px; padding: 48px 32px; }
+  .cta h2 { font-size: 2rem; }
+  .cta p { color: var(--muted); max-width: 560px; margin: 0 auto 28px; font-size: 1.08rem; }
+  .cta .or { margin-top: 18px; font-size: 0.98rem; color: var(--muted); }
+
+  footer { border-top: 1px solid var(--line); background: #fff; padding: 28px 0; color: var(--muted); font-size: 0.95rem; }
+  footer .wrap { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
+  footer .foot-brand { font-weight: 800; color: var(--ink); }
+
+  @media (max-width: 860px) {
+    .hero .wrap { grid-template-columns: 1fr; gap: 40px; padding-top: 48px; padding-bottom: 48px; }
+    .hero h1 { font-size: 2.4rem; }
+    .phone-wrap { order: 2; }
+    .flagship-detail { grid-template-columns: 1fr; }
+    .nav-links a:not(.nav-cta) { display: none; }
+    .proof { padding: 32px 24px; }
+    section { padding: 44px 0; }
+  }
   @media (max-width: 600px) {
-    .hero h1 { font-size: 1.9rem; }
-    .btn-ghost { display: block; margin: 14px 0 0; }
+    .hero h1 { font-size: 2rem; }
+    .hero p.lede { font-size: 1.08rem; }
+    h2 { font-size: 1.6rem; }
+    .btn { width: 100%; text-align: center; }
+    .btn-ghost { display: block; text-align: center; }
+    .hero-ctas { flex-direction: column; align-items: stretch; }
   }
 </style>
 </head>
 <body>
 <header>
   <div class="wrap">
-    <a class="brand" href="/">Keep The <span>Workflow</span> LLC</a>
-    <a class="nav-cta" href="mailto:keeptheworkflowllc@gmail.com?subject=Free%2030-minute%20call">Book a free call</a>
+    <a class="brand" href="/"><span class="brand-mark">K</span>Keep The <span>Workflow</span> LLC</a>
+    <nav class="nav-links">
+      <a href="#how">How it works</a>
+      <a href="#services">Services</a>
+      <a href="#proof">Proof</a>
+      <a class="nav-cta" href="mailto:keeptheworkflowllc@gmail.com?subject=Free%2030-minute%20call">Book a free call</a>
+    </nav>
   </div>
 </header>
 
-<main class="wrap">
-  <div class="hero">
-    <h1>Your tools, working harder.</h1>
-    <p class="lede">I set up AI and automation for small businesses in El Paso — wiring up the apps you already pay for (email, forms, calendar, invoicing) so routine work moves itself, with AI reading and sorting the messy parts. No new software to learn, no rip-and-replace.</p>
-
-    <div class="flagship">
-      <h2>Never miss a call or a lead again</h2>
-      <p>When a customer calls and you can&rsquo;t pick up, they get a text back in seconds. When someone texts asking for a quote, they get an instant reply with your booking link. Missed-call text-back and instant lead response — built on your own systems, so you own it.</p>
+<div class="hero">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow">AI Automation &middot; El Paso, TX</span>
+      <h1>Your tools, <em>working harder.</em></h1>
+      <p class="lede">I set up AI and automation for small businesses in El Paso &mdash; wiring up the apps you already pay for (email, forms, calendar, invoicing) so routine work moves itself, with AI reading and sorting the messy parts. No new software to learn, no rip-and-replace.</p>
+      <div class="hero-ctas">
+        <a class="btn" href="mailto:keeptheworkflowllc@gmail.com?subject=Free%2030-minute%20call">Book a free 30-minute call</a>
+        <a class="btn-ghost" href="tel:+19157028792">(915) 702-8792</a>
+      </div>
+      <p class="hero-note">Free 30-minute call &middot; <strong>no obligation</strong> &middot; I&rsquo;ll tell you honestly whether automation will pay for itself.</p>
     </div>
 
-    <a class="btn" href="mailto:keeptheworkflowllc@gmail.com?subject=Free%2030-minute%20call">Book a free 30-minute call</a>
-    <a class="btn-ghost" href="tel:+19157028792">(915) 702-8792</a>
+    <div class="phone-wrap">
+      <div class="phone" role="img" aria-label="Demo: a missed call is answered automatically with a text back">
+        <div class="phone-screen">
+          <div class="phone-bar">
+            <div class="phone-avatar">S</div>
+            <div><b>Sun City Plumbing</b><small>Demo &mdash; automated reply</small></div>
+          </div>
+          <div class="phone-chat">
+            <div class="missed">Missed call &middot; 2:14 PM</div>
+            <div class="bubble out">Hi, this is Sun City Plumbing &mdash; sorry we missed your call! How can we help? Reply QUOTE for a free estimate, or BOOK to schedule a visit.<small>Sent automatically &middot; seconds after the missed call</small></div>
+            <div class="bubble in">Hi, can I get a quote for a water heater?</div>
+            <div class="bubble out">Of course! Here&rsquo;s our booking link to pick a time that works for you: [booking link]<small>Instant reply &middot; keyword detected: &ldquo;quote&rdquo;</small></div>
+          </div>
+        </div>
+      </div>
+      <p class="phone-caption">Missed-call text-back &amp; instant lead response &mdash; demo conversation, fictional business.</p>
+    </div>
   </div>
+</div>
 
-  <section>
-    <h2>What you get</h2>
-    <div class="cards">
-      <div class="card">
-        <h3>Process Review</h3>
-        <p class="price">$300–$500 one-time</p>
-        <p>I spend a day with your team, map how work actually flows, and hand you a written plan: what is worth automating, what it would save, and what it would cost. You keep the plan either way.</p>
+<div class="trust">
+  <div class="wrap">
+    <span><span class="tick">&#10003;</span> You own everything</span>
+    <span><span class="tick">&#10003;</span> Built on your accounts</span>
+    <span><span class="tick">&#10003;</span> No lock-in</span>
+    <span><span class="tick">&#10003;</span> Local business, El Paso</span>
+  </div>
+</div>
+
+<main>
+  <section id="how">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">How it works</p>
+        <h2>Three steps. No surprises.</h2>
+        <p>Start with a review, get a fixed-price build, and keep it running with a care plan &mdash; or stop after any step. The plan and the automations are yours either way.</p>
       </div>
-      <div class="card">
-        <h3>Build</h3>
-        <p class="price">$750–$5,000 one-time (scoped)</p>
-        <p>I build the automations from the review — email sorting and follow-ups, form-to-calendar flows, invoice chasing, daily reports. Installed and working on your systems, with a walkthrough so your team can run it.</p>
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <h3>Process Review</h3>
+          <p>I spend a day with your team, map how work actually flows, and hand you a written plan: what is worth automating, what it would save, and what it would cost.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <h3>Build</h3>
+          <p>I build the automations from the review and install them on your systems, with a walkthrough so your team can run them.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <h3>Care Plan</h3>
+          <p>I keep it running: monitoring, fixes, small tweaks, and one new automation a month. You stay in control of everything.</p>
+        </div>
       </div>
-      <div class="card">
-        <h3>Care Plan</h3>
-        <p class="price">$150–$500/month</p>
-        <p>I keep it running: monitoring, fixes, small tweaks, and one new automation a month. The automations stay yours — no lock-in.</p>
+    </div>
+  </section>
+
+  <section id="services" style="background:#fff; border-top:1px solid var(--line); border-bottom:1px solid var(--line);">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">Services &amp; pricing</p>
+        <h2>Clear pricing, scoped work</h2>
+        <p>Fixed prices, agreed up front. No hourly meter running, no surprise bills.</p>
+      </div>
+      <div class="cards">
+        <div class="card">
+          <div class="card-icon"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/><line x1="8" y1="11" x2="14" y2="11"/></svg></div>
+          <h3>Process Review</h3>
+          <p class="price">$300&ndash;$500 one-time</p>
+          <p>I spend a day with your team, map how work actually flows, and hand you a written plan: what is worth automating, what it would save, and what it would cost. You keep the plan either way.</p>
+          <ul>
+            <li>Written automation plan</li>
+            <li>Time and cost savings spelled out</li>
+            <li>Yours to keep, whatever you decide</li>
+          </ul>
+        </div>
+        <div class="card featured">
+          <div class="card-icon"><svg viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></div>
+          <h3>Build</h3>
+          <p class="price">$750&ndash;$5,000 one-time (scoped)</p>
+          <p>I build the automations from the review &mdash; email sorting and follow-ups, form-to-calendar flows, invoice chasing, daily reports. Installed and working on your systems, with a walkthrough so your team can run it.</p>
+          <ul>
+            <li>Built on your own systems</li>
+            <li>Team walkthrough included</li>
+            <li>Missed-call text-back &amp; lead response</li>
+          </ul>
+        </div>
+        <div class="card">
+          <div class="card-icon"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+          <h3>Care Plan</h3>
+          <p class="price">$150&ndash;$500/month</p>
+          <p>I keep it running: monitoring, fixes, small tweaks, and one new automation a month. The automations stay yours &mdash; no lock-in.</p>
+          <ul>
+            <li>Monitoring and fixes</li>
+            <li>One new automation a month</li>
+            <li>Cancel with 30 days&rsquo; notice</li>
+          </ul>
+        </div>
       </div>
     </div>
   </section>
 
   <section>
-    <h2>Proof it works</h2>
-    <div class="proof">
-      <p>I run the same setup on my own business: 10 live automations handling Gmail cleanup, system monitoring and alerts, daily backups and verification, health checks, and morning briefings — all built with n8n, all running locally. Built by someone who ran a trade business, for businesses that run on their phones and their tools.</p>
+    <div class="wrap">
+      <div class="section-head left">
+        <p class="kicker">Flagship offer</p>
+        <h2>Never miss a call or a lead again</h2>
+      </div>
+      <div class="flagship-detail">
+        <div class="flagship-box">
+          <span class="tag">Missed-call text-back</span>
+          <h3>When you can&rsquo;t pick up, the phone still answers</h3>
+          <p>When a customer calls and you can&rsquo;t pick up, they get a text back in seconds &mdash; not a voicemail they never check. Built on your own systems, so you own it.</p>
+        </div>
+        <div class="flagship-box">
+          <span class="tag">Instant lead response</span>
+          <h3>Every quote request gets an instant reply</h3>
+          <p>When someone texts asking for a quote, they get an instant reply with your booking link. The fastest response wins the job &mdash; and yours is automatic.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="proof" style="padding-top:0;">
+    <div class="wrap">
+      <div class="proof">
+        <p class="kicker" style="color:#93c5fd;">Proof it works</p>
+        <h2>I run the same setup on my own business</h2>
+        <p>10 live automations handling Gmail cleanup, system monitoring and alerts, daily backups and verification, health checks, and morning briefings &mdash; all built with n8n, all running locally. Built by someone who ran a trade business, for businesses that run on their phones and their tools.</p>
+        <div class="stats">
+          <div class="stat"><b>10</b><span>live automations on my own business</span></div>
+          <div class="stat"><b>n8n</b><span>built with open automation tools</span></div>
+          <div class="stat"><b>100%</b><span>yours &mdash; no lock-in, ever</span></div>
+          <div class="stat"><b>$0</b><span>new software to buy or learn</span></div>
+        </div>
+      </div>
     </div>
   </section>
 
   <div class="cta">
-    <h2>Find one task that&rsquo;s eating your team&rsquo;s time</h2>
-    <p>Book a free 30-minute call. We will find one routine task that is eating your team&rsquo;s time, and I will tell you honestly whether automation will pay for itself.</p>
-    <a class="btn" href="mailto:keeptheworkflowllc@gmail.com?subject=Free%2030-minute%20call">Book a free 30-minute call</a>
-    <p style="margin-top:16px;">or email <a href="mailto:keeptheworkflowllc@gmail.com">keeptheworkflowllc@gmail.com</a> &middot; <a href="tel:+19157028792">(915) 702-8792</a></p>
+    <div class="wrap">
+      <div class="cta-box">
+        <p class="kicker">Free 30-minute call</p>
+        <h2>Find one task that&rsquo;s eating your team&rsquo;s time</h2>
+        <p>Book a free 30-minute call. We will find one routine task that is eating your team&rsquo;s time, and I will tell you honestly whether automation will pay for itself.</p>
+        <a class="btn btn-blue" href="mailto:keeptheworkflowllc@gmail.com?subject=Free%2030-minute%20call">Book a free 30-minute call</a>
+        <p class="or">or email <a href="mailto:keeptheworkflowllc@gmail.com">keeptheworkflowllc@gmail.com</a> &middot; <a href="tel:+19157028792">(915) 702-8792</a></p>
+      </div>
+    </div>
   </div>
 </main>
 
 <footer>
   <div class="wrap">
-    <span>Keep The Workflow LLC — El Paso, TX</span>
-    <span><a href="mailto:keeptheworkflowllc@gmail.com">keeptheworkflowllc@gmail.com</a></span>
+    <span class="foot-brand">Keep The Workflow LLC &mdash; El Paso, TX</span>
+    <span><a href="mailto:keeptheworkflowllc@gmail.com">keeptheworkflowllc@gmail.com</a> &middot; <a href="tel:+19157028792">(915) 702-8792</a></span>
   </div>
 </footer>
 </body>
