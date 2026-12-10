@@ -414,7 +414,7 @@
     <button class="ktw-voice-close" id="ktwVoiceClose" type="button" aria-label="Close">&times;</button>
   </div>
   <div class="ktw-voice-body">
-    <p class="ktw-voice-status"><span class="ktw-voice-dot" id="ktwVoiceDot"></span><span id="ktwVoiceStatus">Tap below to talk to our receptionist. She answers questions, books free calls, and takes messages.</span></p>
+    <p class="ktw-voice-status"><span class="ktw-voice-dot" id="ktwVoiceDot"></span><span id="ktwVoiceStatus">Tap below to talk to our receptionist, in English or Spanish. She answers questions, books free calls, and takes messages.<br>Toca abajo para hablar con nuestra recepcionista, en inglés o español.</span></p>
     <p class="ktw-voice-err" id="ktwVoiceErr"></p>
     <div class="ktw-voice-transcript" id="ktwVoiceTranscript" style="display:none;"></div>
     <button class="ktw-voice-start" id="ktwVoiceStart" type="button">Start talking</button>
@@ -480,7 +480,7 @@ function resetPanel() {
   controls.style.display = "none";
   transcriptEl.style.display = "none"; transcriptEl.innerHTML = "";
   fab.classList.remove("live"); fabText.textContent = "Talk to us";
-  setStatus("Tap below to talk to our receptionist. She answers questions, books free calls, and takes messages.", false);
+  setStatus("Tap below to talk to our receptionist, in English or Spanish. She answers questions, books free calls, and takes messages. Toca abajo para hablar con nuestra recepcionista, en inglés o español.", false);
 }
 async function endCall() {
   if (session) { try { await session.end(); } catch (e) {} }
