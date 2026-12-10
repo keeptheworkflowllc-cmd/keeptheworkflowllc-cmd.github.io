@@ -35,6 +35,8 @@
   .nav-links a:hover { color: var(--blue); }
   .nav-cta { background: var(--blue); color: #fff !important; text-decoration: none; font-weight: 700; padding: 10px 18px; border-radius: 999px; box-shadow: 0 4px 14px rgba(37,99,235,0.35); transition: background .15s ease, transform .15s ease; }
   .nav-cta:hover { background: var(--blue-dark); transform: translateY(-1px); }
+  .lang-toggle { background: #fff; color: var(--blue-dark); border: 1.5px solid var(--line); font: inherit; font-weight: 700; font-size: 0.88rem; padding: 8px 14px; border-radius: 999px; cursor: pointer; white-space: nowrap; transition: background .15s ease, border-color .15s ease; }
+  .lang-toggle:hover { background: var(--sky); border-color: var(--blue); }
 
   /* ---------- hero ---------- */
   .hero { background: linear-gradient(160deg, #0f2a6b 0%, #1d4ed8 55%, #2563eb 100%); color: #fff; overflow: hidden; }
@@ -216,10 +218,11 @@
   <div class="wrap">
     <a class="brand" href="/"><img class="brand-logo" src="logo.png" alt="Keep The Workflow LLC logo">Keep The <span>Workflow</span> LLC</a>
     <nav class="nav-links">
-      <a href="#how">How it works</a>
-      <a href="#services">Services</a>
-      <a href="#proof">Proof</a>
-      <a class="nav-cta" href="mailto:contact@keeptheworkflow.com?subject=Free%2030-minute%20call">Book<span class="cta-extra"> a free call</span></a>
+      <a href="#how" data-i18n="nav.how">How it works</a>
+      <a href="#services" data-i18n="nav.services">Services</a>
+      <a href="#proof" data-i18n="nav.proof">Proof</a>
+      <button class="lang-toggle" id="ktwLangToggle" type="button">Español</button>
+      <a class="nav-cta" href="mailto:contact@keeptheworkflow.com?subject=Free%2030-minute%20call" data-i18n="nav.book">Book<span class="cta-extra"> a free call</span></a>
     </nav>
   </div>
 </header>
@@ -229,13 +232,13 @@
     <div>
       <img class="hero-logo" src="logo.png" alt="Keep The Workflow LLC logo">
       <span class="eyebrow">AI Automation &middot; El Paso, TX</span>
-      <h1>Your tools, <em>working harder.</em></h1>
-      <p class="lede">I set up AI and automation for small businesses in El Paso &mdash; wiring up the apps you already pay for (email, forms, calendar, invoicing) so routine work moves itself, with AI reading and sorting the messy parts. No new software to learn, no rip-and-replace.</p>
+      <h1 data-i18n="hero.h1">Your tools, <em>working harder.</em></h1>
+      <p class="lede" data-i18n="hero.lede">I set up AI and automation for small businesses in El Paso &mdash; wiring up the apps you already pay for (email, forms, calendar, invoicing) so routine work moves itself, with AI reading and sorting the messy parts. No new software to learn, no rip-and-replace.</p>
       <div class="hero-ctas">
-        <a class="btn" href="mailto:contact@keeptheworkflow.com?subject=Free%2030-minute%20call">Book a free 30-minute call</a>
+        <a class="btn" href="mailto:contact@keeptheworkflow.com?subject=Free%2030-minute%20call" data-i18n="hero.cta1">Book a free 30-minute call</a>
         <a class="btn-ghost" href="tel:+19153088954">(915) 308-8954</a>
       </div>
-      <p class="hero-note">Free 30-minute call &middot; <strong>no obligation</strong> &middot; I&rsquo;ll tell you honestly whether automation will pay for itself.</p>
+      <p class="hero-note" data-i18n="hero.note">Free 30-minute call &middot; <strong>no obligation</strong> &middot; I&rsquo;ll tell you honestly whether automation will pay for itself.</p>
     </div>
 
     <div class="phone-wrap">
@@ -243,17 +246,17 @@
         <div class="phone-screen">
           <div class="phone-bar">
             <div class="phone-avatar">S</div>
-            <div><b>Sun City Plumbing</b><small>Demo &mdash; automated reply</small></div>
+            <div><b>Sun City Plumbing</b><small data-i18n="phone.demo">Demo &mdash; automated reply</small></div>
           </div>
           <div class="phone-chat">
-            <div class="missed">Missed call &middot; 2:14 PM</div>
-            <div class="bubble out">Hi, this is Sun City Plumbing &mdash; sorry we missed your call! How can we help? Reply QUOTE for a free estimate, or BOOK to schedule a visit.<small>Sent automatically &middot; seconds after the missed call</small></div>
-            <div class="bubble in">Hi, can I get a quote for a water heater?</div>
-            <div class="bubble out">Of course! Here&rsquo;s our booking link to pick a time that works for you: [booking link]<small>Instant reply &middot; keyword detected: &ldquo;quote&rdquo;</small></div>
+            <div class="missed" data-i18n="phone.missed">Missed call &middot; 2:14 PM</div>
+            <div class="bubble out" data-i18n="phone.b1">Hi, this is Sun City Plumbing &mdash; sorry we missed your call! How can we help? Reply QUOTE for a free estimate, or BOOK to schedule a visit.<small>Sent automatically &middot; seconds after the missed call</small></div>
+            <div class="bubble in" data-i18n="phone.b2">Hi, can I get a quote for a water heater?</div>
+            <div class="bubble out" data-i18n="phone.b3">Of course! Here&rsquo;s our booking link to pick a time that works for you: [booking link]<small>Instant reply &middot; keyword detected: &ldquo;quote&rdquo;</small></div>
           </div>
         </div>
       </div>
-      <p class="phone-caption">Missed-call text-back &amp; instant lead response &mdash; demo conversation, fictional business.</p>
+      <p class="phone-caption" data-i18n="phone.caption">Missed-call text-back &amp; instant lead response &mdash; demo conversation, fictional business.</p>
     </div>
   </div>
 </div>
@@ -266,10 +269,10 @@
 
 <div class="trust">
   <div class="wrap">
-    <span><span class="tick">&#10003;</span> You own everything</span>
-    <span><span class="tick">&#10003;</span> Built on your accounts</span>
-    <span><span class="tick">&#10003;</span> No lock-in</span>
-    <span><span class="tick">&#10003;</span> Local business, El Paso</span>
+    <span data-i18n="trust.1"><span class="tick">&#10003;</span> You own everything</span>
+    <span data-i18n="trust.2"><span class="tick">&#10003;</span> Built on your accounts</span>
+    <span data-i18n="trust.3"><span class="tick">&#10003;</span> No lock-in</span>
+    <span data-i18n="trust.4"><span class="tick">&#10003;</span> Local business, El Paso</span>
   </div>
 </div>
 
@@ -277,25 +280,25 @@
   <section id="how">
     <div class="wrap">
       <div class="section-head">
-        <p class="kicker">How it works</p>
-        <h2>Three steps. No surprises.</h2>
-        <p>Start with a review, get a fixed-price build, and keep it running with a care plan &mdash; or stop after any step. The plan and the automations are yours either way.</p>
+        <p class="kicker" data-i18n="how.kicker">How it works</p>
+        <h2 data-i18n="how.h2">Three steps. No surprises.</h2>
+        <p data-i18n="how.p">Start with a review, get a fixed-price build, and keep it running with a care plan &mdash; or stop after any step. The plan and the automations are yours either way.</p>
       </div>
       <div class="steps">
         <div class="step">
           <div class="step-num">1</div>
-          <h3>Process Review</h3>
-          <p>I spend a day with your team, map how work actually flows, and hand you a written plan: what is worth automating, what it would save, and what it would cost.</p>
+          <h3 data-i18n="svc.review">Process Review</h3>
+          <p data-i18n="step1.p">I spend a day with your team, map how work actually flows, and hand you a written plan: what is worth automating, what it would save, and what it would cost.</p>
         </div>
         <div class="step">
           <div class="step-num">2</div>
-          <h3>Build</h3>
-          <p>I build the automations from the review and install them on your systems, with a walkthrough so your team can run them.</p>
+          <h3 data-i18n="svc.build">Build</h3>
+          <p data-i18n="step2.p">I build the automations from the review and install them on your systems, with a walkthrough so your team can run them.</p>
         </div>
         <div class="step">
           <div class="step-num">3</div>
-          <h3>Care Plan</h3>
-          <p>I keep it running: monitoring, fixes, small tweaks, and one new automation a month. You stay in control of everything.</p>
+          <h3 data-i18n="svc.care">Care Plan</h3>
+          <p data-i18n="step3.p">I keep it running: monitoring, fixes, small tweaks, and one new automation a month. You stay in control of everything.</p>
         </div>
       </div>
     </div>
@@ -304,42 +307,42 @@
   <section id="services" style="background:#fff; border-top:1px solid var(--line); border-bottom:1px solid var(--line);">
     <div class="wrap">
       <div class="section-head">
-        <p class="kicker">Services &amp; pricing</p>
-        <h2>Clear pricing, scoped work</h2>
-        <p>Fixed prices, agreed up front. No hourly meter running, no surprise bills.</p>
+        <p class="kicker" data-i18n="svc.kicker">Services &amp; pricing</p>
+        <h2 data-i18n="svc.h2">Clear pricing, scoped work</h2>
+        <p data-i18n="svc.p">Fixed prices, agreed up front. No hourly meter running, no surprise bills.</p>
       </div>
       <div class="cards">
         <div class="card">
           <div class="card-icon"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/><line x1="8" y1="11" x2="14" y2="11"/></svg></div>
-          <h3>Process Review</h3>
-          <p class="price">$300&ndash;$500 one-time</p>
-          <p>I spend a day with your team, map how work actually flows, and hand you a written plan: what is worth automating, what it would save, and what it would cost. You keep the plan either way.</p>
+          <h3 data-i18n="svc.review">Process Review</h3>
+          <p class="price" data-i18n="card1.price">$300&ndash;$500 one-time</p>
+          <p data-i18n="card1.p">I spend a day with your team, map how work actually flows, and hand you a written plan: what is worth automating, what it would save, and what it would cost. You keep the plan either way.</p>
           <ul>
-            <li>Written automation plan</li>
-            <li>Time and cost savings spelled out</li>
-            <li>Yours to keep, whatever you decide</li>
+            <li data-i18n="card1.li1">Written automation plan</li>
+            <li data-i18n="card1.li2">Time and cost savings spelled out</li>
+            <li data-i18n="card1.li3">Yours to keep, whatever you decide</li>
           </ul>
         </div>
         <div class="card featured">
           <div class="card-icon"><svg viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></div>
-          <h3>Build</h3>
-          <p class="price">$750&ndash;$5,000 one-time (scoped)</p>
-          <p>I build the automations from the review &mdash; email sorting and follow-ups, form-to-calendar flows, invoice chasing, daily reports. Installed and working on your systems, with a walkthrough so your team can run it.</p>
+          <h3 data-i18n="svc.build">Build</h3>
+          <p class="price" data-i18n="card2.price">$750&ndash;$5,000 one-time (scoped)</p>
+          <p data-i18n="card2.p">I build the automations from the review &mdash; email sorting and follow-ups, form-to-calendar flows, invoice chasing, daily reports. Installed and working on your systems, with a walkthrough so your team can run it.</p>
           <ul>
-            <li>Built on your own systems</li>
-            <li>Team walkthrough included</li>
-            <li>Missed-call text-back &amp; lead response</li>
+            <li data-i18n="card2.li1">Built on your own systems</li>
+            <li data-i18n="card2.li2">Team walkthrough included</li>
+            <li data-i18n="card2.li3">Missed-call text-back &amp; lead response</li>
           </ul>
         </div>
         <div class="card">
           <div class="card-icon"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
-          <h3>Care Plan</h3>
-          <p class="price">$150&ndash;$500/month</p>
-          <p>I keep it running: monitoring, fixes, small tweaks, and one new automation a month. The automations stay yours &mdash; no lock-in.</p>
+          <h3 data-i18n="svc.care">Care Plan</h3>
+          <p class="price" data-i18n="card3.price">$150&ndash;$500/month</p>
+          <p data-i18n="card3.p">I keep it running: monitoring, fixes, small tweaks, and one new automation a month. The automations stay yours &mdash; no lock-in.</p>
           <ul>
-            <li>Monitoring and fixes</li>
-            <li>One new automation a month</li>
-            <li>Cancel with 30 days&rsquo; notice</li>
+            <li data-i18n="card3.li1">Monitoring and fixes</li>
+            <li data-i18n="card3.li2">One new automation a month</li>
+            <li data-i18n="card3.li3">Cancel with 30 days&rsquo; notice</li>
           </ul>
         </div>
       </div>
@@ -349,19 +352,19 @@
   <section>
     <div class="wrap">
       <div class="section-head left">
-        <p class="kicker">Flagship offer</p>
-        <h2>Never miss a call or a lead again</h2>
+        <p class="kicker" data-i18n="flag.kicker">Flagship offer</p>
+        <h2 data-i18n="flag.h2">Never miss a call or a lead again</h2>
       </div>
       <div class="flagship-detail">
         <div class="flagship-box">
-          <span class="tag">Missed-call text-back</span>
-          <h3>When you can&rsquo;t pick up, the phone still answers</h3>
-          <p>When a customer calls and you can&rsquo;t pick up, they get a text back in seconds &mdash; not a voicemail they never check. Built on your own systems, so you own it.</p>
+          <span class="tag" data-i18n="flag1.tag">Missed-call text-back</span>
+          <h3 data-i18n="flag1.h">When you can&rsquo;t pick up, the phone still answers</h3>
+          <p data-i18n="flag1.p">When a customer calls and you can&rsquo;t pick up, they get a text back in seconds &mdash; not a voicemail they never check. Built on your own systems, so you own it.</p>
         </div>
         <div class="flagship-box">
-          <span class="tag">Instant lead response</span>
-          <h3>Every quote request gets an instant reply</h3>
-          <p>When someone texts asking for a quote, they get an instant reply with your booking link. The fastest response wins the job &mdash; and yours is automatic.</p>
+          <span class="tag" data-i18n="flag2.tag">Instant lead response</span>
+          <h3 data-i18n="flag2.h">Every quote request gets an instant reply</h3>
+          <p data-i18n="flag2.p">When someone texts asking for a quote, they get an instant reply with your booking link. The fastest response wins the job &mdash; and yours is automatic.</p>
         </div>
       </div>
     </div>
@@ -370,14 +373,14 @@
   <section id="proof" style="padding-top:0;">
     <div class="wrap">
       <div class="proof">
-        <p class="kicker" style="color:#93c5fd;">Proof it works</p>
-        <h2>I run the same setup on my own business</h2>
-        <p>10 live automations handling Gmail cleanup, system monitoring and alerts, daily backups and verification, health checks, and morning briefings &mdash; all running on my own systems, every day. Built by someone who ran a trade business, for businesses that run on their phones and their tools.</p>
+        <p class="kicker" style="color:#93c5fd;" data-i18n="proof.kicker">Proof it works</p>
+        <h2 data-i18n="proof.h2">I run the same setup on my own business</h2>
+        <p data-i18n="proof.p">10 live automations handling Gmail cleanup, system monitoring and alerts, daily backups and verification, health checks, and morning briefings &mdash; all running on my own systems, every day. Built by someone who ran a trade business, for businesses that run on their phones and their tools.</p>
         <div class="stats">
-          <div class="stat"><b>10</b><span>live automations on my own business</span></div>
-          <div class="stat"><b>24/7</b><span>running in the background, every day</span></div>
-          <div class="stat"><b>100%</b><span>yours &mdash; no lock-in, ever</span></div>
-          <div class="stat"><b>$0</b><span>new software to buy or learn</span></div>
+          <div class="stat"><b>10</b><span data-i18n="stat.1">live automations on my own business</span></div>
+          <div class="stat"><b>24/7</b><span data-i18n="stat.2">running in the background, every day</span></div>
+          <div class="stat"><b>100%</b><span data-i18n="stat.3">yours &mdash; no lock-in, ever</span></div>
+          <div class="stat"><b>$0</b><span data-i18n="stat.4">new software to buy or learn</span></div>
         </div>
       </div>
     </div>
@@ -386,11 +389,11 @@
   <div class="cta">
     <div class="wrap">
       <div class="cta-box">
-        <p class="kicker">Free 30-minute call</p>
-        <h2>Find one task that&rsquo;s eating your team&rsquo;s time</h2>
-        <p>Book a free 30-minute call. We will find one routine task that is eating your team&rsquo;s time, and I will tell you honestly whether automation will pay for itself.</p>
-        <a class="btn btn-blue" href="mailto:contact@keeptheworkflow.com?subject=Free%2030-minute%20call">Book a free 30-minute call</a>
-        <p class="or">or email <a href="mailto:contact@keeptheworkflow.com">contact@keeptheworkflow.com</a> &middot; <a href="tel:+19153088954">(915) 308-8954</a></p>
+        <p class="kicker" data-i18n="cta.kicker">Free 30-minute call</p>
+        <h2 data-i18n="cta.h2">Find one task that&rsquo;s eating your team&rsquo;s time</h2>
+        <p data-i18n="cta.p">Book a free 30-minute call. We will find one routine task that is eating your team&rsquo;s time, and I will tell you honestly whether automation will pay for itself.</p>
+        <a class="btn btn-blue" href="mailto:contact@keeptheworkflow.com?subject=Free%2030-minute%20call" data-i18n="cta.btn">Book a free 30-minute call</a>
+        <p class="or" data-i18n="cta.or">or email <a href="mailto:contact@keeptheworkflow.com">contact@keeptheworkflow.com</a> &middot; <a href="tel:+19153088954">(915) 308-8954</a></p>
       </div>
     </div>
   </div>
@@ -410,7 +413,7 @@
 <div class="ktw-voice-panel" id="ktwVoicePanel" role="dialog" aria-label="Talk to our AI receptionist">
   <div class="ktw-voice-head">
     <img src="logo.png" alt="">
-    <div><b>Keep The Workflow</b><span>AI Receptionist</span></div>
+    <div><b>Keep The Workflow</b><span data-i18n="voice.head.sub">AI Receptionist</span></div>
     <button class="ktw-voice-close" id="ktwVoiceClose" type="button" aria-label="Close">&times;</button>
   </div>
   <div class="ktw-voice-body">
@@ -420,11 +423,126 @@
     <button class="ktw-voice-start" id="ktwVoiceStart" type="button">Start talking</button>
     <div class="ktw-voice-controls" id="ktwVoiceControls" style="display:none;">
       <button class="ktw-voice-mute" id="ktwVoiceMute" type="button">Mute</button>
-      <button class="ktw-voice-end" id="ktwVoiceEnd" type="button">End call</button>
+      <button class="ktw-voice-end" id="ktwVoiceEnd" type="button" data-i18n="voice.end">End call</button>
     </div>
-    <p class="ktw-voice-alt">Prefer to call? <a href="tel:+19153088954">(915) 308-8954</a></p>
+    <p class="ktw-voice-alt" data-i18n="voice.alt">Prefer to call? <a href="tel:+19153088954">(915) 308-8954</a></p>
   </div>
 </div>
+<script>
+(function () {
+  var DICT = {
+    'nav.how': { en: 'How it works', es: 'Cómo funciona' },
+    'nav.services': { en: 'Services', es: 'Servicios' },
+    'nav.proof': { en: 'Proof', es: 'Resultados' },
+    'nav.book': { en: 'Book<span class="cta-extra"> a free call</span>', es: 'Reserva<span class="cta-extra"> una llamada gratis</span>' },
+    'hero.h1': { en: 'Your tools, <em>working harder.</em>', es: 'Tus herramientas, <em>trabajando más duro.</em>' },
+    'hero.lede': { en: 'I set up AI and automation for small businesses in El Paso &mdash; wiring up the apps you already pay for (email, forms, calendar, invoicing) so routine work moves itself, with AI reading and sorting the messy parts. No new software to learn, no rip-and-replace.', es: 'Instalo IA y automatización para pequeñas empresas en El Paso &mdash; conectando las aplicaciones que ya pagas (correo, formularios, calendario, facturación) para que el trabajo rutinario se haga solo, con la IA leyendo y ordenando las partes complicadas. Sin software nuevo que aprender, sin cambiar todo.' },
+    'hero.cta1': { en: 'Book a free 30-minute call', es: 'Reserva una llamada gratis de 30 minutos' },
+    'hero.note': { en: 'Free 30-minute call &middot; <strong>no obligation</strong> &middot; I&rsquo;ll tell you honestly whether automation will pay for itself.', es: 'Llamada gratis de 30 minutos &middot; <strong>sin compromiso</strong> &middot; Te diré con honestidad si la automatización te conviene.' },
+    'phone.demo': { en: 'Demo &mdash; automated reply', es: 'Demo &mdash; respuesta automática' },
+    'phone.missed': { en: 'Missed call &middot; 2:14 PM', es: 'Llamada perdida &middot; 2:14 PM' },
+    'phone.b1': { en: 'Hi, this is Sun City Plumbing &mdash; sorry we missed your call! How can we help? Reply QUOTE for a free estimate, or BOOK to schedule a visit.<small>Sent automatically &middot; seconds after the missed call</small>', es: 'Hola, somos Sun City Plumbing &mdash; ¡perdón que no pudimos atender tu llamada! ¿Cómo te ayudamos? Responde QUOTE para un estimado gratis, o BOOK para agendar una visita.<small>Enviado automáticamente &middot; segundos después de la llamada perdida</small>' },
+    'phone.b2': { en: 'Hi, can I get a quote for a water heater?', es: 'Hola, ¿me pueden dar un estimado para un calentador de agua?' },
+    'phone.b3': { en: 'Of course! Here&rsquo;s our booking link to pick a time that works for you: [booking link]<small>Instant reply &middot; keyword detected: &ldquo;quote&rdquo;</small>', es: '¡Claro! Aquí está nuestro enlace para agendar una hora que te convenga: [enlace de reserva]<small>Respuesta instantánea &middot; palabra clave detectada: &ldquo;quote&rdquo;</small>' },
+    'phone.caption': { en: 'Missed-call text-back &amp; instant lead response &mdash; demo conversation, fictional business.', es: 'Respuesta por texto a llamadas perdidas y respuesta instantánea a clientes &mdash; conversación de demostración, negocio ficticio.' },
+    'trust.1': { en: '<span class="tick">&#10003;</span> You own everything', es: '<span class="tick">&#10003;</span> Todo es tuyo' },
+    'trust.2': { en: '<span class="tick">&#10003;</span> Built on your accounts', es: '<span class="tick">&#10003;</span> Construido en tus cuentas' },
+    'trust.3': { en: '<span class="tick">&#10003;</span> No lock-in', es: '<span class="tick">&#10003;</span> Sin ataduras' },
+    'trust.4': { en: '<span class="tick">&#10003;</span> Local business, El Paso', es: '<span class="tick">&#10003;</span> Negocio local, El Paso' },
+    'how.kicker': { en: 'How it works', es: 'Cómo funciona' },
+    'how.h2': { en: 'Three steps. No surprises.', es: 'Tres pasos. Sin sorpresas.' },
+    'how.p': { en: 'Start with a review, get a fixed-price build, and keep it running with a care plan &mdash; or stop after any step. The plan and the automations are yours either way.', es: 'Empieza con una revisión, recibe una construcción a precio fijo y mantenla funcionando con un plan de cuidado — o detente después de cualquier paso. El plan y las automatizaciones son tuyos de cualquier forma.' },
+    'svc.review': { en: 'Process Review', es: 'Revisión de Procesos' },
+    'step1.p': { en: 'I spend a day with your team, map how work actually flows, and hand you a written plan: what is worth automating, what it would save, and what it would cost.', es: 'Paso un día con tu equipo, mapeo cómo fluye realmente el trabajo y te entrego un plan escrito: qué vale la pena automatizar, cuánto ahorraría y cuánto costaría.' },
+    'svc.build': { en: 'Build', es: 'Construcción' },
+    'step2.p': { en: 'I build the automations from the review and install them on your systems, with a walkthrough so your team can run them.', es: 'Construyo las automatizaciones de la revisión y las instalo en tus sistemas, con una demostración para que tu equipo pueda usarlas.' },
+    'svc.care': { en: 'Care Plan', es: 'Plan de Cuidado' },
+    'step3.p': { en: 'I keep it running: monitoring, fixes, small tweaks, and one new automation a month. You stay in control of everything.', es: 'Lo mantengo funcionando: monitoreo, arreglos, pequeños ajustes y una automatización nueva cada mes. Tú mantienes el control de todo.' },
+    'svc.kicker': { en: 'Services &amp; pricing', es: 'Servicios y precios' },
+    'svc.h2': { en: 'Clear pricing, scoped work', es: 'Precios claros, trabajo definido' },
+    'svc.p': { en: 'Fixed prices, agreed up front. No hourly meter running, no surprise bills.', es: 'Precios fijos, acordados por adelantado. Sin contador por hora, sin facturas sorpresa.' },
+    'card1.price': { en: '$300&ndash;$500 one-time', es: '$300&ndash;$500 pago único' },
+    'card1.p': { en: 'I spend a day with your team, map how work actually flows, and hand you a written plan: what is worth automating, what it would save, and what it would cost. You keep the plan either way.', es: 'Paso un día con tu equipo, mapeo cómo fluye realmente el trabajo y te entrego un plan escrito: qué vale la pena automatizar, cuánto ahorraría y cuánto costaría. Te quedas con el plan de cualquier forma.' },
+    'card1.li1': { en: 'Written automation plan', es: 'Plan de automatización escrito' },
+    'card1.li2': { en: 'Time and cost savings spelled out', es: 'Ahorros de tiempo y costo detallados' },
+    'card1.li3': { en: 'Yours to keep, whatever you decide', es: 'Tuyo para quedártelo, decidas lo que decidas' },
+    'card2.price': { en: '$750&ndash;$5,000 one-time (scoped)', es: '$750&ndash;$5,000 pago único (según alcance)' },
+    'card2.p': { en: 'I build the automations from the review &mdash; email sorting and follow-ups, form-to-calendar flows, invoice chasing, daily reports. Installed and working on your systems, with a walkthrough so your team can run it.', es: 'Construyo las automatizaciones de la revisión — clasificación de correos y seguimientos, formularios a calendario, cobro de facturas, reportes diarios. Instaladas y funcionando en tus sistemas, con una demostración para que tu equipo pueda usarlas.' },
+    'card2.li1': { en: 'Built on your own systems', es: 'Construido en tus propios sistemas' },
+    'card2.li2': { en: 'Team walkthrough included', es: 'Demostración para tu equipo incluida' },
+    'card2.li3': { en: 'Missed-call text-back &amp; lead response', es: 'Respuesta por texto a llamadas perdidas y a clientes' },
+    'card3.price': { en: '$150&ndash;$500/month', es: '$150&ndash;$500 al mes' },
+    'card3.p': { en: 'I keep it running: monitoring, fixes, small tweaks, and one new automation a month. The automations stay yours &mdash; no lock-in.', es: 'Lo mantengo funcionando: monitoreo, arreglos, pequeños ajustes y una automatización nueva cada mes. Las automatizaciones siguen siendo tuyas — sin ataduras.' },
+    'card3.li1': { en: 'Monitoring and fixes', es: 'Monitoreo y arreglos' },
+    'card3.li2': { en: 'One new automation a month', es: 'Una automatización nueva cada mes' },
+    'card3.li3': { en: 'Cancel with 30 days&rsquo; notice', es: 'Cancela con 30 días de aviso' },
+    'flag.kicker': { en: 'Flagship offer', es: 'Oferta principal' },
+    'flag.h2': { en: 'Never miss a call or a lead again', es: 'Nunca pierdas una llamada o un cliente' },
+    'flag1.tag': { en: 'Missed-call text-back', es: 'Respuesta por texto a llamadas perdidas' },
+    'flag1.h': { en: 'When you can&rsquo;t pick up, the phone still answers', es: 'Cuando no puedes contestar, el teléfono responde por ti' },
+    'flag1.p': { en: 'When a customer calls and you can&rsquo;t pick up, they get a text back in seconds &mdash; not a voicemail they never check. Built on your own systems, so you own it.', es: 'Cuando un cliente llama y no puedes contestar, recibe un texto en segundos — no un buzón de voz que nunca revisa. Construido en tus propios sistemas, así que es tuyo.' },
+    'flag2.tag': { en: 'Instant lead response', es: 'Respuesta instantánea a clientes' },
+    'flag2.h': { en: 'Every quote request gets an instant reply', es: 'Cada solicitud de estimado recibe respuesta al instante' },
+    'flag2.p': { en: 'When someone texts asking for a quote, they get an instant reply with your booking link. The fastest response wins the job &mdash; and yours is automatic.', es: 'Cuando alguien escribe pidiendo un estimado, recibe una respuesta al instante con tu enlace de reserva. La respuesta más rápida gana el trabajo — y la tuya es automática.' },
+    'proof.kicker': { en: 'Proof it works', es: 'Prueba de que funciona' },
+    'proof.h2': { en: 'I run the same setup on my own business', es: 'Uso el mismo sistema en mi propio negocio' },
+    'proof.p': { en: '10 live automations handling Gmail cleanup, system monitoring and alerts, daily backups and verification, health checks, and morning briefings &mdash; all running on my own systems, every day. Built by someone who ran a trade business, for businesses that run on their phones and their tools.', es: '10 automatizaciones activas que se encargan de la limpieza de Gmail, monitoreo y alertas del sistema, respaldos diarios y verificación, chequeos de salud y resúmenes matutinos — todas corriendo en mis propios sistemas, todos los días. Construido por alguien que tuvo un negocio de oficio, para negocios que funcionan desde sus teléfonos y sus herramientas.' },
+    'stat.1': { en: 'live automations on my own business', es: 'automatizaciones activas en mi propio negocio' },
+    'stat.2': { en: 'running in the background, every day', es: 'corriendo en segundo plano, todos los días' },
+    'stat.3': { en: 'yours &mdash; no lock-in, ever', es: 'tuyas &mdash; sin ataduras, siempre' },
+    'stat.4': { en: 'new software to buy or learn', es: 'software nuevo que comprar o aprender' },
+    'cta.kicker': { en: 'Free 30-minute call', es: 'Llamada gratis de 30 minutos' },
+    'cta.h2': { en: 'Find one task that&rsquo;s eating your team&rsquo;s time', es: 'Encuentra una tarea que le está comiendo el tiempo a tu equipo' },
+    'cta.p': { en: 'Book a free 30-minute call. We will find one routine task that is eating your team&rsquo;s time, and I will tell you honestly whether automation will pay for itself.', es: 'Reserva una llamada gratis de 30 minutos. Encontraremos una tarea rutinaria que le está comiendo el tiempo a tu equipo, y te diré con honestidad si la automatización vale la pena.' },
+    'cta.btn': { en: 'Book a free 30-minute call', es: 'Reserva una llamada gratis de 30 minutos' },
+    'cta.or': { en: 'or email <a href="mailto:contact@keeptheworkflow.com">contact@keeptheworkflow.com</a> &middot; <a href="tel:+19153088954">(915) 308-8954</a>', es: 'o escribe a <a href="mailto:contact@keeptheworkflow.com">contact@keeptheworkflow.com</a> &middot; <a href="tel:+19153088954">(915) 308-8954</a>' },
+    'voice.head.sub': { en: 'AI Receptionist', es: 'Recepcionista de IA' },
+    'voice.end': { en: 'End call', es: 'Terminar llamada' },
+    'voice.alt': { en: 'Prefer to call? <a href="tel:+19153088954">(915) 308-8954</a>', es: '¿Prefieres llamar? <a href="tel:+19153088954">(915) 308-8954</a>' },
+    'voice.fab': { en: 'Talk to us', es: 'Háblanos' },
+    'voice.fab.live': { en: 'On call', es: 'En llamada' },
+    'voice.start': { en: 'Start talking', es: 'Hablar' },
+    'voice.mute': { en: 'Mute', es: 'Silencio' },
+    'voice.unmute': { en: 'Unmute', es: 'Quitar silencio' },
+    'voice.status.idle': { en: 'Tap below to talk to our receptionist, in English or Spanish. She answers questions, books free calls, and takes messages.', es: 'Toca abajo para hablar con nuestra recepcionista, en inglés o español. Responde preguntas, agenda llamadas gratuitas y toma mensajes.' },
+    'voice.status.connecting': { en: 'Connecting…', es: 'Conectando…' },
+    'voice.status.live': { en: 'You\'re live — go ahead, she\'s listening.', es: 'Estás en vivo — adelante, te está escuchando.' },
+    'voice.status.speaking': { en: 'Receptionist is speaking…', es: 'La recepcionista está hablando…' },
+    'voice.status.listening': { en: 'Listening…', es: 'Escuchando…' },
+    'voice.err.generic': { en: 'Something went wrong with the call. You can also call (915) 308-8954.', es: 'Algo salió mal con la llamada. También puedes llamar al (915) 308-8954.' },
+    'doc.title': { en: 'Keep The Workflow LLC — AI Automation for Small Businesses in El Paso', es: 'Keep The Workflow LLC — Automatización con IA para pequeñas empresas en El Paso' }
+  };
+  var toggle = document.getElementById('ktwLangToggle');
+  function getLang() {
+    try { return localStorage.getItem('ktw-lang') || 'en'; } catch (e) { return 'en'; }
+  }
+  var lang = getLang();
+  function t(key) {
+    var entry = DICT[key];
+    if (!entry) return null;
+    return entry[lang] || entry.en;
+  }
+  window.KTW_T = function (key) { var v = t(key); return v == null ? key : v; };
+  window.KTW_LANG = function () { return lang; };
+  function applyLang(next) {
+    lang = next;
+    try { localStorage.setItem('ktw-lang', lang); } catch (e) {}
+    document.documentElement.lang = lang;
+    var title = t('doc.title');
+    if (title) document.title = title;
+    var els = document.querySelectorAll('[data-i18n]');
+    for (var i = 0; i < els.length; i++) {
+      var val = t(els[i].getAttribute('data-i18n'));
+      if (val != null) els[i].innerHTML = val;
+    }
+    if (toggle) toggle.textContent = lang === 'es' ? 'English' : 'Español';
+    if (window.KTW_VOICE_REFRESH) { try { window.KTW_VOICE_REFRESH(); } catch (e) {} }
+  }
+  window.KTW_SET_LANG = applyLang;
+  if (toggle) toggle.addEventListener('click', function () { applyLang(lang === 'es' ? 'en' : 'es'); });
+  if (lang === 'es') applyLang('es');
+})();
+</script>
 <script type="module">
 const KTW_PUBLIC_KEY = "public_key_483c36a34a5013b0ac7c0";
 const KTW_AGENT_ID = "agent_5d6acbadc083f0b3f83113a421";
@@ -445,8 +563,21 @@ let RetellClient = null;
 let session = null;
 let muted = false;
 let starting = false;
-function setStatus(text, live) {
-  statusEl.textContent = text;
+function tr(key, fallback) {
+  try { if (window.KTW_T) return window.KTW_T(key); } catch (e) {}
+  return fallback;
+}
+var STATUS_FALLBACK = {
+  "voice.status.idle": "Tap below to talk to our receptionist, in English or Spanish. She answers questions, books free calls, and takes messages.",
+  "voice.status.connecting": "Connecting…",
+  "voice.status.live": "You're live — go ahead, she's listening.",
+  "voice.status.speaking": "Receptionist is speaking…",
+  "voice.status.listening": "Listening…"
+};
+var statusKey = "voice.status.idle";
+function setStatusKey(key, live) {
+  statusKey = key;
+  statusEl.textContent = tr(key, STATUS_FALLBACK[key] || "");
   dot.classList.toggle("on", !!live);
 }
 function showError(msg) {
@@ -475,12 +606,12 @@ function renderTranscript(items) {
 }
 function resetPanel() {
   session = null; muted = false; starting = false;
-  muteBtn.textContent = "Mute";
-  startBtn.disabled = false; startBtn.style.display = "block"; startBtn.textContent = "Start talking";
+  muteBtn.textContent = tr("voice.mute", "Mute");
+  startBtn.disabled = false; startBtn.style.display = "block"; startBtn.textContent = tr("voice.start", "Start talking");
   controls.style.display = "none";
   transcriptEl.style.display = "none"; transcriptEl.innerHTML = "";
-  fab.classList.remove("live"); fabText.textContent = "Talk to us";
-  setStatus("Tap below to talk to our receptionist, in English or Spanish. She answers questions, books free calls, and takes messages. Toca abajo para hablar con nuestra recepcionista, en inglés o español.", false);
+  fab.classList.remove("live"); fabText.textContent = tr("voice.fab", "Talk to us");
+  setStatusKey("voice.status.idle", false);
 }
 async function endCall() {
   if (session) { try { await session.end(); } catch (e) {} }
@@ -489,8 +620,8 @@ async function endCall() {
 async function startCall() {
   if (starting || session) return;
   starting = true; hideError();
-  startBtn.disabled = true; startBtn.textContent = "Connecting…";
-  setStatus("Connecting…", false);
+  startBtn.disabled = true; startBtn.textContent = tr("voice.status.connecting", "Connecting…");
+  setStatusKey("voice.status.connecting", false);
   try {
     if (!RetellClient) {
       const mod = await import(KTW_SDK_URL);
@@ -503,17 +634,16 @@ async function startCall() {
       hooks: {
         onStatus: function (status) {
           if (status === "live") {
-            setStatus("You're live — go ahead, she's listening.", true);
-            fab.classList.add("live"); fabText.textContent = "On call";
+            setStatusKey("voice.status.live", true);
+            fab.classList.add("live"); fabText.textContent = tr("voice.fab.live", "On call");
           }
         },
-        onAgentStartTalking: function () { setStatus("Receptionist is speaking…", true); },
-        onAgentStopTalking: function () { setStatus("Listening…", true); },
+        onAgentStartTalking: function () { setStatusKey("voice.status.speaking", true); },
+        onAgentStopTalking: function () { setStatusKey("voice.status.listening", true); },
         onTranscript: function (items) { renderTranscript(items); },
         onEnd: function () { resetPanel(); },
         onError: function (err) {
-          const msg = (err && err.message) || "Something went wrong with the call.";
-          showError(msg + " You can also call (915) 308-8954.");
+          showError(tr("voice.err.generic", "Something went wrong with the call. You can also call (915) 308-8954."));
           resetPanel();
         }
       }
@@ -521,7 +651,7 @@ async function startCall() {
     startBtn.style.display = "none";
     controls.style.display = "flex";
   } catch (e) {
-    showError("Couldn't start the call (" + ((e && e.message) || "connection error") + "). You can also call (915) 308-8954.");
+    showError(tr("voice.err.generic", "Something went wrong with the call. You can also call (915) 308-8954."));
     resetPanel();
   } finally {
     starting = false;
@@ -535,8 +665,16 @@ muteBtn.addEventListener("click", function () {
   if (!session) return;
   muted = !muted;
   try { if (muted) { session.mute(); } else { session.unmute(); } } catch (e) {}
-  muteBtn.textContent = muted ? "Unmute" : "Mute";
+  muteBtn.textContent = muted ? tr("voice.unmute", "Unmute") : tr("voice.mute", "Mute");
 });
+window.KTW_VOICE_REFRESH = function () {
+  fabText.textContent = session ? tr("voice.fab.live", "On call") : tr("voice.fab", "Talk to us");
+  fab.classList.toggle("live", !!session);
+  muteBtn.textContent = muted ? tr("voice.unmute", "Unmute") : tr("voice.mute", "Mute");
+  startBtn.textContent = tr("voice.start", "Start talking");
+  setStatusKey(statusKey, dot.classList.contains("on"));
+};
+setStatusKey("voice.status.idle", false);
 </script>
 </body>
 </html>
