@@ -5,7 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Keep The Workflow LLC — AI Automation for Small Businesses in El Paso</title>
 <meta name="description" content="AI and automation for small businesses in El Paso. Missed-call text-back, instant lead response, and automations built on the tools you already pay for. Free 30-minute call.">
-<script id="retell-widget" src="https://dashboard.retellai.com/retell-widget.js" data-voice-public-key="public_key_483c36a34a5013b0ac7c0" data-voice-agent-id="agent_5d6acbadc083f0b3f83113a421" data-title="Keep The Workflow" data-logo-url="https://keeptheworkflow.com/logo.png" data-fab-text="Talk to us" data-color="#2563eb"></script>
 <!-- KTW-REDESIGN-V2 -->
 <style>
   :root {
@@ -171,6 +170,44 @@
     .brand { font-size: 0.88rem; }
     .brand-logo { width: 30px; height: 30px; }
     .nav-cta { padding: 6px 10px; font-size: 0.8rem; }
+  }
+
+  /* ---------- voice call button ---------- */
+  .ktw-voice-fab { position: fixed; right: 20px; bottom: 20px; z-index: 9999; display: flex; align-items: center; gap: 9px; background: var(--blue); color: #fff; border: 0; cursor: pointer; font: inherit; font-weight: 700; font-size: 0.95rem; padding: 13px 18px 13px 14px; border-radius: 999px; box-shadow: 0 10px 28px rgba(37,99,235,0.45); transition: transform .15s ease, background .15s ease; }
+  .ktw-voice-fab:hover { background: var(--blue-dark); transform: translateY(-2px); }
+  .ktw-voice-fab svg { width: 20px; height: 20px; flex-shrink: 0; }
+  .ktw-voice-fab.live { background: #16a34a; }
+  .ktw-voice-panel { position: fixed; right: 20px; bottom: 84px; z-index: 9999; width: 340px; max-width: calc(100vw - 32px); background: #fff; border-radius: 18px; box-shadow: 0 24px 60px rgba(15,23,42,0.28); overflow: hidden; display: none; }
+  .ktw-voice-panel.open { display: block; }
+  .ktw-voice-head { display: flex; align-items: center; gap: 10px; padding: 14px 16px; background: var(--blue-deep); color: #fff; }
+  .ktw-voice-head img { width: 36px; height: 36px; border-radius: 50%; object-fit: cover; }
+  .ktw-voice-head b { display: block; font-size: 0.98rem; line-height: 1.25; }
+  .ktw-voice-head span { font-size: 0.8rem; opacity: 0.85; }
+  .ktw-voice-close { margin-left: auto; background: transparent; border: 0; color: #fff; font-size: 1.3rem; line-height: 1; cursor: pointer; padding: 4px 6px; }
+  .ktw-voice-body { padding: 14px 16px 16px; }
+  .ktw-voice-status { display: flex; align-items: center; gap: 8px; font-size: 0.92rem; color: var(--muted); margin: 0 0 10px; }
+  .ktw-voice-dot { width: 10px; height: 10px; border-radius: 50%; background: #cbd5e1; flex-shrink: 0; }
+  .ktw-voice-dot.on { background: #16a34a; animation: ktw-pulse 1.2s ease-in-out infinite; }
+  @keyframes ktw-pulse { 0%,100% { box-shadow: 0 0 0 0 rgba(22,163,74,0.45); } 50% { box-shadow: 0 0 0 6px rgba(22,163,74,0); } }
+  .ktw-voice-transcript { max-height: 180px; overflow-y: auto; border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; background: var(--bg); font-size: 0.88rem; line-height: 1.5; margin-bottom: 12px; }
+  .ktw-voice-transcript p { margin: 0 0 8px; }
+  .ktw-voice-transcript p:last-child { margin-bottom: 0; }
+  .ktw-voice-transcript b { color: var(--blue-dark); }
+  .ktw-voice-transcript .you b { color: var(--ink); }
+  .ktw-voice-controls { display: flex; gap: 8px; }
+  .ktw-voice-controls button { flex: 1; border: 0; cursor: pointer; font: inherit; font-weight: 700; font-size: 0.9rem; padding: 11px 10px; border-radius: 999px; }
+  .ktw-voice-mute { background: var(--sky); color: var(--blue-dark); }
+  .ktw-voice-end { background: #dc2626; color: #fff; }
+  .ktw-voice-start { width: 100%; border: 0; cursor: pointer; font: inherit; font-weight: 700; font-size: 0.95rem; padding: 12px; border-radius: 999px; background: var(--blue); color: #fff; }
+  .ktw-voice-start:hover { background: var(--blue-dark); }
+  .ktw-voice-start:disabled { opacity: 0.6; cursor: default; }
+  .ktw-voice-err { color: #b91c1c; font-size: 0.88rem; margin: 0 0 10px; display: none; }
+  .ktw-voice-err.show { display: block; }
+  .ktw-voice-alt { text-align: center; font-size: 0.85rem; color: var(--faint); margin: 10px 0 0; }
+  .ktw-voice-alt a { color: var(--blue); font-weight: 600; }
+  @media (max-width: 480px) {
+    .ktw-voice-fab { right: 14px; bottom: 14px; }
+    .ktw-voice-panel { right: 14px; bottom: 76px; }
   }
 </style>
 </head>
@@ -365,5 +402,141 @@
     <span><a href="mailto:contact@keeptheworkflow.com">contact@keeptheworkflow.com</a> &middot; <a href="tel:+19153088954">(915) 308-8954</a></span>
   </div>
 </footer>
+
+<button class="ktw-voice-fab" id="ktwVoiceFab" type="button" aria-label="Talk to our AI receptionist">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v1a7 7 0 0 1-14 0v-1"/><path d="M12 18v4"/></svg>
+  <span id="ktwVoiceFabText">Talk to us</span>
+</button>
+<div class="ktw-voice-panel" id="ktwVoicePanel" role="dialog" aria-label="Talk to our AI receptionist">
+  <div class="ktw-voice-head">
+    <img src="logo.png" alt="">
+    <div><b>Keep The Workflow</b><span>AI Receptionist</span></div>
+    <button class="ktw-voice-close" id="ktwVoiceClose" type="button" aria-label="Close">&times;</button>
+  </div>
+  <div class="ktw-voice-body">
+    <p class="ktw-voice-status"><span class="ktw-voice-dot" id="ktwVoiceDot"></span><span id="ktwVoiceStatus">Tap below to talk to our receptionist. She answers questions, books free calls, and takes messages.</span></p>
+    <p class="ktw-voice-err" id="ktwVoiceErr"></p>
+    <div class="ktw-voice-transcript" id="ktwVoiceTranscript" style="display:none;"></div>
+    <button class="ktw-voice-start" id="ktwVoiceStart" type="button">Start talking</button>
+    <div class="ktw-voice-controls" id="ktwVoiceControls" style="display:none;">
+      <button class="ktw-voice-mute" id="ktwVoiceMute" type="button">Mute</button>
+      <button class="ktw-voice-end" id="ktwVoiceEnd" type="button">End call</button>
+    </div>
+    <p class="ktw-voice-alt">Prefer to call? <a href="tel:+19153088954">(915) 308-8954</a></p>
+  </div>
+</div>
+<script type="module">
+const KTW_PUBLIC_KEY = "public_key_483c36a34a5013b0ac7c0";
+const KTW_AGENT_ID = "agent_5d6acbadc083f0b3f83113a421";
+const KTW_SDK_URL = "https://cdn.jsdelivr.net/npm/retell-client-js-sdk@3.0.4/+esm";
+const fab = document.getElementById("ktwVoiceFab");
+const fabText = document.getElementById("ktwVoiceFabText");
+const panel = document.getElementById("ktwVoicePanel");
+const closeBtn = document.getElementById("ktwVoiceClose");
+const statusEl = document.getElementById("ktwVoiceStatus");
+const dot = document.getElementById("ktwVoiceDot");
+const errEl = document.getElementById("ktwVoiceErr");
+const transcriptEl = document.getElementById("ktwVoiceTranscript");
+const startBtn = document.getElementById("ktwVoiceStart");
+const controls = document.getElementById("ktwVoiceControls");
+const muteBtn = document.getElementById("ktwVoiceMute");
+const endBtn = document.getElementById("ktwVoiceEnd");
+let RetellClient = null;
+let session = null;
+let muted = false;
+let starting = false;
+function setStatus(text, live) {
+  statusEl.textContent = text;
+  dot.classList.toggle("on", !!live);
+}
+function showError(msg) {
+  errEl.textContent = msg;
+  errEl.classList.add("show");
+}
+function hideError() { errEl.classList.remove("show"); errEl.textContent = ""; }
+function escapeHtml(s) {
+  return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+}
+function renderTranscript(items) {
+  if (!Array.isArray(items) || !items.length) return;
+  const rows = items.slice(-6).map(function (it) {
+    const role = String(it.role || it.speaker || "").toLowerCase();
+    const who = role === "agent" ? "Receptionist" : role === "user" ? "You" : "Receptionist";
+    const text = it.content || it.text || "";
+    if (!text) return "";
+    const cls = who === "You" ? ' class="you"' : "";
+    return "<p" + cls + "><b>" + who + ":</b> " + escapeHtml(String(text)) + "</p>";
+  }).filter(Boolean).join("");
+  if (rows) {
+    transcriptEl.innerHTML = rows;
+    transcriptEl.style.display = "block";
+    transcriptEl.scrollTop = transcriptEl.scrollHeight;
+  }
+}
+function resetPanel() {
+  session = null; muted = false; starting = false;
+  muteBtn.textContent = "Mute";
+  startBtn.disabled = false; startBtn.style.display = "block"; startBtn.textContent = "Start talking";
+  controls.style.display = "none";
+  transcriptEl.style.display = "none"; transcriptEl.innerHTML = "";
+  fab.classList.remove("live"); fabText.textContent = "Talk to us";
+  setStatus("Tap below to talk to our receptionist. She answers questions, books free calls, and takes messages.", false);
+}
+async function endCall() {
+  if (session) { try { await session.end(); } catch (e) {} }
+  resetPanel();
+}
+async function startCall() {
+  if (starting || session) return;
+  starting = true; hideError();
+  startBtn.disabled = true; startBtn.textContent = "Connecting…";
+  setStatus("Connecting…", false);
+  try {
+    if (!RetellClient) {
+      const mod = await import(KTW_SDK_URL);
+      RetellClient = mod.RetellClient;
+    }
+    const client = new RetellClient({ key: KTW_PUBLIC_KEY });
+    session = client.createWebCall({
+      agent_id: KTW_AGENT_ID,
+      transcript: true,
+      hooks: {
+        onStatus: function (status) {
+          if (status === "live") {
+            setStatus("You're live — go ahead, she's listening.", true);
+            fab.classList.add("live"); fabText.textContent = "On call";
+          }
+        },
+        onAgentStartTalking: function () { setStatus("Receptionist is speaking…", true); },
+        onAgentStopTalking: function () { setStatus("Listening…", true); },
+        onTranscript: function (items) { renderTranscript(items); },
+        onEnd: function () { resetPanel(); },
+        onError: function (err) {
+          const msg = (err && err.message) || "Something went wrong with the call.";
+          showError(msg + " You can also call (915) 308-8954.");
+          resetPanel();
+        }
+      }
+    });
+    startBtn.style.display = "none";
+    controls.style.display = "flex";
+  } catch (e) {
+    showError("Couldn't start the call (" + ((e && e.message) || "connection error") + "). You can also call (915) 308-8954.");
+    resetPanel();
+  } finally {
+    starting = false;
+  }
+}
+fab.addEventListener("click", function () { panel.classList.toggle("open"); });
+closeBtn.addEventListener("click", function () { endCall(); panel.classList.remove("open"); });
+startBtn.addEventListener("click", startCall);
+endBtn.addEventListener("click", endCall);
+muteBtn.addEventListener("click", function () {
+  if (!session) return;
+  muted = !muted;
+  try { if (muted) { session.mute(); } else { session.unmute(); } } catch (e) {}
+  muteBtn.textContent = muted ? "Unmute" : "Mute";
+});
+</script>
 </body>
 </html>
