@@ -399,7 +399,7 @@
       <h2 data-i18n="video.h2">See the missed-call text-back in action.</h2>
       <p data-i18n="video.p">Two minutes, start to finish: a missed call gets an instant text-back, and a text asking for a quote gets an instant answer. Fictional business, simulated demo &mdash; nothing is sent for real.</p>
     </div>
-    <video class="demo-video" controls preload="metadata" playsinline src="assets/demo-missed-call.mp4">Your browser does not support the video tag.</video>
+    <video id="demoVideo" class="demo-video" controls preload="metadata" playsinline src="assets/demo-missed-call.mp4">Your browser does not support the video tag.</video>
     <p class="video-note" data-i18n="video.note">And the Talk to us button on this site is a live demo of the AI receptionist we build &mdash; try it yourself.</p>
   </div>
 </section>
@@ -907,6 +907,11 @@
     }
     if (toggle) toggle.textContent = lang === 'es' ? 'English' : 'Español';
     if (window.KTW_VOICE_REFRESH) { try { window.KTW_VOICE_REFRESH(); } catch (e) {} }
+    var vid = document.getElementById('demoVideo');
+    if (vid) {
+      var want = lang === 'es' ? 'assets/demo-missed-call-es.mp4' : 'assets/demo-missed-call.mp4';
+      if (vid.getAttribute('src') !== want) { vid.setAttribute('src', want); vid.load(); }
+    }
   }
   window.KTW_SET_LANG = applyLang;
   if (toggle) toggle.addEventListener('click', function () { applyLang(lang === 'es' ? 'en' : 'es'); });
