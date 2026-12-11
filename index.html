@@ -5,6 +5,22 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Keep The Workflow — AI Automation for Small Businesses in El Paso</title>
 <meta name="description" content="AI and automation for small businesses in El Paso. Missed-call text-back, instant lead response, and automations built on the tools you already pay for. Free 30-minute call.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    { "@type": "Question", "name": "Will callers think it's spam?", "acceptedAnswer": { "@type": "Answer", "text": "No. The text comes from your own business number, it only replies when someone calls or texts you first, and it says who you are right away." } },
+    { "@type": "Question", "name": "Can I change the wording?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. The messages are yours — I set the wording with you, and you can change it any time." } },
+    { "@type": "Question", "name": "What are the running costs?", "acceptedAnswer": { "@type": "Answer", "text": "A small monthly cost for the phone number, plus per-message carrier fees for texts. I spell out the exact running costs in the Process Review, before you commit to anything." } },
+    { "@type": "Question", "name": "What happens if I cancel?", "acceptedAnswer": { "@type": "Answer", "text": "You keep everything — the plan, the automations, and your accounts. The Care Plan cancels with 30 days' notice." } },
+    { "@type": "Question", "name": "Do you keep my data?", "acceptedAnswer": { "@type": "Answer", "text": "No. Everything is built on your own accounts — I don't keep your customer data." } },
+    { "@type": "Question", "name": "What happens on the free call?", "acceptedAnswer": { "@type": "Answer", "text": "I'll find one routine task eating your team's time, and tell you honestly whether automation will pay for itself." } },
+    { "@type": "Question", "name": "Will it work with the tools I already use?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. It's built on the tools you already pay for — email, forms, calendar, invoicing. No new software to buy or learn." } },
+    { "@type": "Question", "name": "What do you need from me to start?", "acceptedAnswer": { "@type": "Answer", "text": "Access to the tools you already use, and a walkthrough of how work flows — that's what the Process Review is for." } }
+  ]
+}
+</script>
 <!-- KTW-REDESIGN-V2 -->
 <style>
   :root {
@@ -211,6 +227,81 @@
     .ktw-voice-fab { right: 14px; bottom: 14px; }
     .ktw-voice-panel { right: 14px; bottom: 76px; }
   }
+
+  /* ---------- demo tabs + replay (hero phone) ---------- */
+  .demo-tabs { display: flex; gap: 8px; justify-content: center; margin-bottom: 12px; }
+  .demo-tab { border: 1.5px solid rgba(255,255,255,0.45); background: transparent; color: #dbeafe; font: inherit; font-weight: 700; font-size: 0.85rem; padding: 7px 16px; border-radius: 999px; cursor: pointer; transition: background .15s ease, color .15s ease; }
+  .demo-tab.active { background: #fff; color: var(--blue-deep); border-color: #fff; }
+  .demo-chat { display: none; }
+  .demo-chat.active { display: flex; }
+  .js-demo .demo-step { opacity: 0; transform: translateY(8px); transition: opacity .45s ease, transform .45s ease; }
+  .js-demo .demo-step.show { opacity: 1; transform: none; }
+  .demo-label { align-self: center; color: var(--faint); font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; margin: 2px 0 0; text-align: center; }
+  .demo-replay { margin-top: 12px; background: transparent; border: 1.5px solid rgba(255,255,255,0.55); color: #fff; font: inherit; font-weight: 700; font-size: 0.88rem; padding: 8px 18px; border-radius: 999px; cursor: pointer; transition: background .15s ease; }
+  .demo-replay:hover { background: rgba(255,255,255,0.14); }
+  .demo-trycall { color: #bfdbfe; font-size: 0.9rem; margin: 10px 0 0; text-align: center; }
+  .demo-trycall a { color: #fff; font-weight: 700; }
+
+  /* ---------- ROI calculator ---------- */
+  .calc { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 32px; box-shadow: var(--shadow); }
+  .calc label { display: block; margin-bottom: 22px; font-weight: 700; }
+  .calc label:last-child { margin-bottom: 0; }
+  .calc label span { display: block; margin-bottom: 6px; }
+  .calc label b { color: var(--blue); }
+  .calc input[type="range"] { width: 100%; accent-color: var(--blue); height: 28px; }
+  .calc-results { background: var(--sky-soft); border: 1px solid #bfdbfe; border-radius: 14px; padding: 24px; }
+  .calc-result { margin-bottom: 20px; }
+  .calc-result b { display: block; font-size: 2.2rem; letter-spacing: -0.02em; line-height: 1.1; color: var(--blue-deep); }
+  .calc-result span { color: var(--muted); font-size: 0.98rem; }
+  .calc-formula { font-size: 0.9rem; color: var(--muted); margin: 0 0 10px; }
+  .calc-note { font-size: 0.9rem; color: var(--muted); margin: 0; font-weight: 700; }
+
+  /* ---------- proof automations list ---------- */
+  .proof-autos-h { color: #fff; font-size: 1.05rem; margin: 30px 0 0; }
+  .proof-autos { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 0; padding: 0; }
+  .proof-autos li { background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.25); border-radius: 999px; padding: 6px 14px; font-size: 0.88rem; color: #dbeafe; }
+
+  /* ---------- owner ---------- */
+  .owner { display: grid; grid-template-columns: 200px 1fr; gap: 32px; align-items: start; }
+  .owner-photo { width: 200px; max-width: 100%; height: 200px; object-fit: cover; border-radius: 20px; box-shadow: var(--shadow); display: block; }
+  .owner h2 { margin-bottom: 12px; }
+  .owner p { color: var(--muted); margin: 0 0 14px; }
+  .owner p:last-child { margin-bottom: 0; }
+  .founding { background: var(--sky-soft); border: 1px solid #bfdbfe; border-radius: var(--radius); padding: 28px; margin-top: 32px; }
+  .founding h3 { margin: 0 0 10px; font-size: 1.25rem; }
+  .founding p { color: var(--muted); margin: 0 0 14px; }
+  .founding p:last-child { margin-bottom: 0; }
+  .founding .guarantee { font-weight: 800; color: var(--ink); background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; }
+  .cantdo { margin-top: 32px; }
+  .cantdo h3 { margin: 0 0 10px; font-size: 1.25rem; }
+  .cantdo ul { margin: 0; padding-left: 22px; color: var(--muted); }
+  .cantdo li { padding: 4px 0; }
+
+  /* ---------- FAQ + comparison ---------- */
+  .faq details { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px 20px; margin-bottom: 12px; }
+  .faq summary { font-weight: 700; cursor: pointer; }
+  .faq p { color: var(--muted); margin: 10px 0 0; }
+  .cmp-wrap { overflow-x: auto; margin-top: 28px; }
+  .cmp-wrap h3 { margin: 0 0 14px; font-size: 1.25rem; }
+  table.cmp { width: 100%; min-width: 560px; border-collapse: collapse; background: #fff; }
+  table.cmp th, table.cmp td { border: 1px solid var(--line); padding: 12px 14px; text-align: left; font-size: 0.95rem; }
+  table.cmp thead th { background: var(--sky-soft); }
+  table.cmp th:first-child, table.cmp td:first-child { font-weight: 700; }
+  table.cmp td.yes { color: var(--green); font-weight: 800; text-align: center; }
+  table.cmp td.no { color: var(--faint); text-align: center; }
+
+  @media (max-width: 860px) {
+    .calc { grid-template-columns: 1fr; padding: 24px; }
+  }
+  @media (max-width: 700px) {
+    .owner { grid-template-columns: 1fr; gap: 20px; }
+    .owner-photo { margin: 0 auto; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .js-demo .demo-step { opacity: 1; transform: none; transition: none; }
+    .ktw-voice-dot.on { animation: none; }
+  }
 </style>
 </head>
 <body>
@@ -242,21 +333,35 @@
     </div>
 
     <div class="phone-wrap">
+      <div class="demo-tabs" role="tablist" aria-label="Demo business">
+        <button class="demo-tab active" type="button" data-demo="1" data-i18n="demo.tab1">Plumbing</button>
+        <button class="demo-tab" type="button" data-demo="2" data-i18n="demo.tab2">Dental</button>
+      </div>
       <div class="phone" role="img" aria-label="Demo: a missed call is answered automatically with a text back">
         <div class="phone-screen">
           <div class="phone-bar">
-            <div class="phone-avatar">S</div>
-            <div><b>Sun City Plumbing</b><small data-i18n="phone.demo">Demo &mdash; automated reply</small></div>
+            <div class="phone-avatar" id="demoAvatar">S</div>
+            <div><b id="demoBizName">Sun City Plumbing</b><small data-i18n="phone.demo">Demo &mdash; automated reply</small></div>
           </div>
-          <div class="phone-chat">
-            <div class="missed" data-i18n="phone.missed">Missed call &middot; 2:14 PM</div>
-            <div class="bubble out" data-i18n="phone.b1">Hi, this is Sun City Plumbing &mdash; sorry we missed your call! How can we help? Reply QUOTE for a free estimate, or BOOK to schedule a visit.<small>Sent automatically &middot; seconds after the missed call</small></div>
-            <div class="bubble in" data-i18n="phone.b2">Hi, can I get a quote for a water heater?</div>
-            <div class="bubble out" data-i18n="phone.b3">Of course! Here&rsquo;s our booking link to pick a time that works for you: [booking link]<small>Instant reply &middot; keyword detected: &ldquo;quote&rdquo;</small></div>
+          <div class="phone-chat demo-chat active" id="demoChat1">
+            <div class="missed demo-step" data-i18n="phone.missed">Missed call &middot; 2:14 PM</div>
+            <div class="bubble out demo-step" data-i18n="phone.b1">Hi, this is Sun City Plumbing &mdash; sorry we missed your call! How can we help? Reply QUOTE for a free estimate, or BOOK to schedule a visit.<small>2:14:04 PM &middot; Sent automatically &middot; seconds after the missed call</small></div>
+            <div class="bubble in demo-step" data-i18n="phone.b2">Hi, can I get a quote for a water heater?<small>2:15 PM</small></div>
+            <div class="bubble out demo-step" data-i18n="phone.b3">Of course! Here&rsquo;s our booking link to pick a time that works for you: [booking link]<small>2:15 PM &middot; Instant reply &middot; keyword detected: &ldquo;quote&rdquo;</small></div>
+            <p class="demo-label" data-i18n="demo.label">Fictional business &mdash; simulated demo</p>
+          </div>
+          <div class="phone-chat demo-chat" id="demoChat2">
+            <div class="missed demo-step" data-i18n="demo2.missed">Missed call &middot; 9:03 AM</div>
+            <div class="bubble out demo-step" data-i18n="demo2.b1">Hi, this is Bright Smile Dental &mdash; sorry we missed your call! Reply BOOK to schedule a cleaning, or HOURS for our hours.<small>9:03:05 AM &middot; Sent automatically &middot; seconds after the missed call</small></div>
+            <div class="bubble in demo-step" data-i18n="demo2.b2">Hi, I&rsquo;d like to book a cleaning next week.<small>9:04 AM</small></div>
+            <div class="bubble out demo-step" data-i18n="demo2.b3">Great! Here&rsquo;s our booking link to pick a time: [booking link]<small>9:04 AM &middot; Instant reply &middot; keyword detected: &ldquo;book&rdquo;</small></div>
+            <p class="demo-label" data-i18n="demo.label">Fictional business &mdash; simulated demo</p>
           </div>
         </div>
       </div>
       <p class="phone-caption" data-i18n="phone.caption">Missed-call text-back &amp; instant lead response &mdash; demo conversation, fictional business.</p>
+      <button class="demo-replay" id="demoReplay" type="button" data-i18n="demo.replay">Replay demo</button>
+      <p class="demo-trycall" data-i18n="demo.trycall">Try it on your own phone &mdash; call <a href="tel:+19153088954">(915) 308-8954</a></p>
     </div>
   </div>
 </div>
@@ -370,6 +475,38 @@
     </div>
   </section>
 
+  <section id="calculator" style="background:#fff; border-top:1px solid var(--line); border-bottom:1px solid var(--line);">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker" data-i18n="calc.kicker">Missed-call calculator</p>
+        <h2 data-i18n="calc.h2">What are your missed calls worth?</h2>
+        <p data-i18n="calc.p">Move the sliders to your own numbers. No email needed, nothing is sent anywhere.</p>
+      </div>
+      <div class="calc">
+        <div class="calc-inputs">
+          <label>
+            <span><span data-i18n="calc.l1">Missed calls per week</span>: <b id="calcV1">5</b></span>
+            <input type="range" id="calcMissed" min="0" max="50" step="1" value="5" aria-label="Missed calls per week">
+          </label>
+          <label>
+            <span><span data-i18n="calc.l2">Average job value</span>: <b id="calcV2">$150</b></span>
+            <input type="range" id="calcValue" min="25" max="1000" step="25" value="150" aria-label="Average job value">
+          </label>
+          <label>
+            <span><span data-i18n="calc.l3">% who would book if reached</span>: <b id="calcV3">50%</b></span>
+            <input type="range" id="calcPct" min="10" max="100" step="5" value="50" aria-label="Percent who would book if reached">
+          </label>
+        </div>
+        <div class="calc-results">
+          <div class="calc-result"><b id="calcMonthly">&asymp; $1,624</b><span data-i18n="calc.r1">estimated value of missed calls you&rsquo;d win back, per month</span></div>
+          <div class="calc-result"><b id="calcCover">5</b><span data-i18n="calc.r2">recovered customers would pay for the $750 starting Build price</span></div>
+          <p class="calc-formula" data-i18n="calc.formula">How it works: monthly value = missed calls per week &times; 4.33 weeks &times; average job value &times; % who book.</p>
+          <p class="calc-note" data-i18n="calc.note">An estimate from your numbers &mdash; not a promise.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section id="proof" style="padding-top:0;">
     <div class="wrap">
       <div class="proof">
@@ -382,6 +519,106 @@
           <div class="stat"><b>100%</b><span data-i18n="stat.3">yours &mdash; no lock-in, ever</span></div>
           <div class="stat"><b>$0</b><span data-i18n="stat.4">new software to buy or learn</span></div>
         </div>
+        <h3 class="proof-autos-h" data-i18n="proof.autos.h">What&rsquo;s running on my business right now</h3>
+        <ul class="proof-autos">
+          <li data-i18n="proof.auto1">Gmail cleanup</li>
+          <li data-i18n="proof.auto2">Monitoring &amp; alerts</li>
+          <li data-i18n="proof.auto3">Daily backups</li>
+          <li data-i18n="proof.auto4">Health checks</li>
+          <li data-i18n="proof.auto5">Morning briefing</li>
+          <li data-i18n="proof.auto6">Disk space alerts</li>
+          <li data-i18n="proof.auto7">Phone-triggered actions</li>
+          <li data-i18n="proof.auto8">Status digest</li>
+          <li data-i18n="proof.auto9">Backup verification</li>
+          <li data-i18n="proof.auto10">Gmail trash &amp; label</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="owner">
+    <div class="wrap">
+      <div class="owner">
+        <img class="owner-photo" src="assets/owner.jpg" alt="Ivan, owner of Keep The Workflow">
+        <div>
+          <p class="kicker" data-i18n="owner.kicker">Meet the owner</p>
+          <h2 data-i18n="owner.h2">Hi, I&rsquo;m Ivan.</h2>
+          <p data-i18n="owner.p1">I run Keep The Workflow from El Paso. Before this, I ran a trade business &mdash; plumbing and facilities maintenance &mdash; so I know what it&rsquo;s like when the phone rings while your hands are full.</p>
+          <p data-i18n="owner.p2">I build the same automations I run on my own business, on your own accounts. When you call or write, you talk to me &mdash; not an account rep.</p>
+          <p><a href="https://www.facebook.com/people/Keep-The-Workflow/61597421220673/" target="_blank" rel="noopener" data-i18n="owner.fb">Find me on Facebook</a></p>
+        </div>
+      </div>
+      <div class="founding">
+        <h3 data-i18n="found.h">Founding clients &mdash; first 5 El Paso businesses</h3>
+        <p data-i18n="found.p">I&rsquo;m new, and my first 5 El Paso clients get the Process Review at the $300 founding rate &mdash; the low end of the $300&ndash;$500 range. I&rsquo;ll document the build with your permission, so you get extra attention and I can show real work. After the 5 spots fill, the Process Review goes back to the full $300&ndash;$500 range.</p>
+        <p class="guarantee" data-i18n="found.guarantee">If the Process Review doesn&rsquo;t find at least one automation worth more than the review fee, I&rsquo;ll tell you so and you keep the plan.</p>
+      </div>
+      <div class="cantdo">
+        <h3 data-i18n="cantdo.h">What it can&rsquo;t do</h3>
+        <ul>
+          <li data-i18n="cantdo.1">It can&rsquo;t text a landline &mdash; only mobile numbers.</li>
+          <li data-i18n="cantdo.2">It doesn&rsquo;t hold a full conversation &mdash; it answers, books, and takes messages.</li>
+          <li data-i18n="cantdo.3">It needs a phone line it can watch for missed calls.</li>
+          <li data-i18n="cantdo.4">US business texting needs carrier registration &mdash; I handle that with you.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" style="background:#fff; border-top:1px solid var(--line);">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker" data-i18n="faq.kicker">Questions</p>
+        <h2 data-i18n="faq.h2">Asked before you ask</h2>
+      </div>
+      <div class="faq">
+        <details>
+          <summary data-i18n="faq.q1">Will callers think it&rsquo;s spam?</summary>
+          <p data-i18n="faq.a1">No. The text comes from your own business number, it only replies when someone calls or texts you first, and it says who you are right away.</p>
+        </details>
+        <details>
+          <summary data-i18n="faq.q2">Can I change the wording?</summary>
+          <p data-i18n="faq.a2">Yes. The messages are yours &mdash; I set the wording with you, and you can change it any time.</p>
+        </details>
+        <details>
+          <summary data-i18n="faq.q3">What are the running costs?</summary>
+          <p data-i18n="faq.a3">A small monthly cost for the phone number, plus per-message carrier fees for texts. I spell out the exact running costs in the Process Review, before you commit to anything.</p>
+        </details>
+        <details>
+          <summary data-i18n="faq.q4">What happens if I cancel?</summary>
+          <p data-i18n="faq.a4">You keep everything &mdash; the plan, the automations, and your accounts. The Care Plan cancels with 30 days&rsquo; notice.</p>
+        </details>
+        <details>
+          <summary data-i18n="faq.q5">Do you keep my data?</summary>
+          <p data-i18n="faq.a5">No. Everything is built on your own accounts &mdash; I don&rsquo;t keep your customer data.</p>
+        </details>
+        <details>
+          <summary data-i18n="faq.q6">What happens on the free call?</summary>
+          <p data-i18n="faq.a6">I&rsquo;ll find one routine task eating your team&rsquo;s time, and tell you honestly whether automation will pay for itself.</p>
+        </details>
+        <details>
+          <summary data-i18n="faq.q7">Will it work with the tools I already use?</summary>
+          <p data-i18n="faq.a7">Yes. It&rsquo;s built on the tools you already pay for &mdash; email, forms, calendar, invoicing. No new software to buy or learn.</p>
+        </details>
+        <details>
+          <summary data-i18n="faq.q8">What do you need from me to start?</summary>
+          <p data-i18n="faq.a8">Access to the tools you already use, and a walkthrough of how work flows &mdash; that&rsquo;s what the Process Review is for.</p>
+        </details>
+      </div>
+      <div class="cmp-wrap">
+        <h3 data-i18n="cmp.h">Keep The Workflow vs the alternatives</h3>
+        <table class="cmp">
+          <thead>
+            <tr><th></th><th data-i18n="cmp.th1">Keep The Workflow</th><th data-i18n="cmp.th2">Voicemail</th><th data-i18n="cmp.th3">Answering service</th><th data-i18n="cmp.th4">Doing nothing</th></tr>
+          </thead>
+          <tbody>
+            <tr><td data-i18n="cmp.r1">Replies in seconds</td><td class="yes">&#10003;</td><td class="no">&times;</td><td data-i18n="cmp.min">In minutes</td><td class="no">&times;</td></tr>
+            <tr><td data-i18n="cmp.r2">Sends your booking link</td><td class="yes">&#10003;</td><td class="no">&times;</td><td data-i18n="cmp.some">Sometimes</td><td class="no">&times;</td></tr>
+            <tr><td data-i18n="cmp.r3">Replies after hours</td><td class="yes">&#10003;</td><td class="no">&times;</td><td class="yes">&#10003;</td><td class="no">&times;</td></tr>
+            <tr><td data-i18n="cmp.r4">You own the system</td><td class="yes">&#10003;</td><td class="no">&mdash;</td><td class="no">&times;</td><td class="no">&mdash;</td></tr>
+            <tr><td data-i18n="cmp.r5">Fixed price, no hourly meter</td><td class="yes">&#10003;</td><td class="no">&mdash;</td><td data-i18n="cmp.fee">Monthly fee</td><td class="no">&mdash;</td></tr>
+          </tbody>
+        </table>
       </div>
     </div>
   </section>
@@ -441,9 +678,9 @@
     'hero.note': { en: 'Free 30-minute call &middot; <strong>no obligation</strong> &middot; I&rsquo;ll tell you honestly whether automation will pay for itself.', es: 'Llamada gratis de 30 minutos &middot; <strong>sin compromiso</strong> &middot; Te diré con honestidad si la automatización te conviene.' },
     'phone.demo': { en: 'Demo &mdash; automated reply', es: 'Demo &mdash; respuesta automática' },
     'phone.missed': { en: 'Missed call &middot; 2:14 PM', es: 'Llamada perdida &middot; 2:14 PM' },
-    'phone.b1': { en: 'Hi, this is Sun City Plumbing &mdash; sorry we missed your call! How can we help? Reply QUOTE for a free estimate, or BOOK to schedule a visit.<small>Sent automatically &middot; seconds after the missed call</small>', es: 'Hola, somos Sun City Plumbing &mdash; ¡perdón que no pudimos atender tu llamada! ¿En qué te ayudamos? Responde QUOTE para un estimado gratis, o BOOK para agendar una visita.<small>Enviado automáticamente &middot; segundos después de la llamada perdida</small>' },
-    'phone.b2': { en: 'Hi, can I get a quote for a water heater?', es: 'Hola, ¿me pueden dar un estimado para un calentador de agua?' },
-    'phone.b3': { en: 'Of course! Here&rsquo;s our booking link to pick a time that works for you: [booking link]<small>Instant reply &middot; keyword detected: &ldquo;quote&rdquo;</small>', es: '¡Claro! Aquí tienes el enlace para agendar una hora que te convenga: [enlace de reserva]<small>Respuesta instantánea &middot; palabra clave detectada: &ldquo;quote&rdquo;</small>' },
+    'phone.b1': { en: 'Hi, this is Sun City Plumbing &mdash; sorry we missed your call! How can we help? Reply QUOTE for a free estimate, or BOOK to schedule a visit.<small>2:14:04 PM &middot; Sent automatically &middot; seconds after the missed call</small>', es: 'Hola, somos Sun City Plumbing &mdash; ¡perdón que no pudimos atender tu llamada! ¿En qué te ayudamos? Responde QUOTE para un estimado gratis, o BOOK para agendar una visita.<small>2:14:04 PM &middot; Enviado automáticamente &middot; segundos después de la llamada perdida</small>' },
+    'phone.b2': { en: 'Hi, can I get a quote for a water heater?<small>2:15 PM</small>', es: 'Hola, ¿me pueden dar un estimado para un calentador de agua?<small>2:15 PM</small>' },
+    'phone.b3': { en: 'Of course! Here&rsquo;s our booking link to pick a time that works for you: [booking link]<small>2:15 PM &middot; Instant reply &middot; keyword detected: &ldquo;quote&rdquo;</small>', es: '¡Claro! Aquí tienes el enlace para agendar una hora que te convenga: [enlace de reserva]<small>2:15 PM &middot; Respuesta instantánea &middot; palabra clave detectada: &ldquo;quote&rdquo;</small>' },
     'phone.caption': { en: 'Missed-call text-back &amp; instant lead response &mdash; demo conversation, fictional business.', es: 'Respuesta por texto a llamadas perdidas y respuesta instantánea a clientes &mdash; conversación de demostración, negocio ficticio.' },
     'trust.1': { en: '<span class="tick">&#10003;</span> You own everything', es: '<span class="tick">&#10003;</span> Todo es tuyo' },
     'trust.2': { en: '<span class="tick">&#10003;</span> Built on your accounts', es: '<span class="tick">&#10003;</span> Creado en tus cuentas' },
@@ -510,7 +747,81 @@
     'voice.status.speaking': { en: 'Receptionist is speaking…', es: 'La recepcionista está hablando…' },
     'voice.status.listening': { en: 'Listening…', es: 'Escuchando…' },
     'voice.err.generic': { en: 'Something went wrong with the call. You can also call (915) 308-8954.', es: 'Algo salió mal con la llamada. También puedes llamar al (915) 308-8954.' },
-    'doc.title': { en: 'Keep The Workflow — AI Automation for Small Businesses in El Paso', es: 'Keep The Workflow — Automatización con IA para pequeñas empresas en El Paso' }
+    'doc.title': { en: 'Keep The Workflow — AI Automation for Small Businesses in El Paso', es: 'Keep The Workflow — Automatización con IA para pequeñas empresas en El Paso' },
+    'demo.tab1': { en: 'Plumbing', es: 'Plomería' },
+    'demo.tab2': { en: 'Dental', es: 'Dental' },
+    'demo.replay': { en: 'Replay demo', es: 'Ver demo otra vez' },
+    'demo.trycall': { en: 'Try it on your own phone &mdash; call <a href="tel:+19153088954">(915) 308-8954</a>', es: 'Pruébalo en tu propio teléfono &mdash; llama al <a href="tel:+19153088954">(915) 308-8954</a>' },
+    'demo.label': { en: 'Fictional business &mdash; simulated demo', es: 'Negocio ficticio &mdash; demo simulada' },
+    'demo2.missed': { en: 'Missed call &middot; 9:03 AM', es: 'Llamada perdida &middot; 9:03 AM' },
+    'demo2.b1': { en: 'Hi, this is Bright Smile Dental &mdash; sorry we missed your call! Reply BOOK to schedule a cleaning, or HOURS for our hours.<small>9:03:05 AM &middot; Sent automatically &middot; seconds after the missed call</small>', es: 'Hola, somos Bright Smile Dental &mdash; ¡perdón que no pudimos atender tu llamada! Responde BOOK para agendar una limpieza, o HOURS para ver nuestros horarios.<small>9:03:05 AM &middot; Enviado automáticamente &middot; segundos después de la llamada perdida</small>' },
+    'demo2.b2': { en: 'Hi, I&rsquo;d like to book a cleaning next week.<small>9:04 AM</small>', es: 'Hola, quiero agendar una limpieza para la próxima semana.<small>9:04 AM</small>' },
+    'demo2.b3': { en: 'Great! Here&rsquo;s our booking link to pick a time: [booking link]<small>9:04 AM &middot; Instant reply &middot; keyword detected: &ldquo;book&rdquo;</small>', es: '¡Perfecto! Aquí tienes el enlace para agendar una hora: [enlace de reserva]<small>9:04 AM &middot; Respuesta instantánea &middot; palabra clave detectada: &ldquo;book&rdquo;</small>' },
+    'calc.kicker': { en: 'Missed-call calculator', es: 'Calculadora de llamadas perdidas' },
+    'calc.h2': { en: 'What are your missed calls worth?', es: '¿Cuánto valen tus llamadas perdidas?' },
+    'calc.p': { en: 'Move the sliders to your own numbers. No email needed, nothing is sent anywhere.', es: 'Mueve los controles a tus números. No necesitas correo, no se envía nada a ningún lado.' },
+    'calc.l1': { en: 'Missed calls per week', es: 'Llamadas perdidas por semana' },
+    'calc.l2': { en: 'Average job value', es: 'Valor promedio de un trabajo' },
+    'calc.l3': { en: '% who would book if reached', es: '% que agendaría si le contestas' },
+    'calc.r1': { en: 'estimated value of missed calls you&rsquo;d win back, per month', es: 'valor estimado de las llamadas perdidas que recuperarías, por mes' },
+    'calc.r2': { en: 'recovered customers would pay for the $750 starting Build price', es: 'clientes recuperados pagarían el precio inicial de Creación de $750' },
+    'calc.formula': { en: 'How it works: monthly value = missed calls per week &times; 4.33 weeks &times; average job value &times; % who book.', es: 'Cómo funciona: valor mensual = llamadas perdidas por semana &times; 4.33 semanas &times; valor promedio del trabajo &times; % que agenda.' },
+    'calc.note': { en: 'An estimate from your numbers &mdash; not a promise.', es: 'Un estimado con tus números &mdash; no es una promesa.' },
+    'proof.autos.h': { en: 'What&rsquo;s running on my business right now', es: 'Lo que está funcionando en mi negocio ahora mismo' },
+    'proof.auto1': { en: 'Gmail cleanup', es: 'Limpieza de Gmail' },
+    'proof.auto2': { en: 'Monitoring &amp; alerts', es: 'Monitoreo y alertas' },
+    'proof.auto3': { en: 'Daily backups', es: 'Respaldos diarios' },
+    'proof.auto4': { en: 'Health checks', es: 'Revisiones del sistema' },
+    'proof.auto5': { en: 'Morning briefing', es: 'Resumen de la mañana' },
+    'proof.auto6': { en: 'Disk space alerts', es: 'Alertas de espacio en disco' },
+    'proof.auto7': { en: 'Phone-triggered actions', es: 'Acciones desde el teléfono' },
+    'proof.auto8': { en: 'Status digest', es: 'Resumen de estado' },
+    'proof.auto9': { en: 'Backup verification', es: 'Verificación de respaldos' },
+    'proof.auto10': { en: 'Gmail trash &amp; label', es: 'Basura y etiquetas de Gmail' },
+    'owner.kicker': { en: 'Meet the owner', es: 'Conoce al dueño' },
+    'owner.h2': { en: 'Hi, I&rsquo;m Ivan.', es: 'Hola, soy Ivan.' },
+    'owner.p1': { en: 'I run Keep The Workflow from El Paso. Before this, I ran a trade business &mdash; plumbing and facilities maintenance &mdash; so I know what it&rsquo;s like when the phone rings while your hands are full.', es: 'Yo manejo Keep The Workflow desde El Paso. Antes de esto, tuve un negocio de oficios &mdash; plomería y mantenimiento de instalaciones &mdash; así que sé lo que es que suene el teléfono cuando tienes las manos ocupadas.' },
+    'owner.p2': { en: 'I build the same automations I run on my own business, on your own accounts. When you call or write, you talk to me &mdash; not an account rep.', es: 'Armo las mismas automatizaciones que uso en mi propio negocio, en tus propias cuentas. Cuando llamas o escribes, hablas conmigo &mdash; no con un representante.' },
+    'owner.fb': { en: 'Find me on Facebook', es: 'Búscame en Facebook' },
+    'found.h': { en: 'Founding clients &mdash; first 5 El Paso businesses', es: 'Clientes fundadores &mdash; los primeros 5 negocios de El Paso' },
+    'found.p': { en: 'I&rsquo;m new, and my first 5 El Paso clients get the Process Review at the $300 founding rate &mdash; the low end of the $300&ndash;$500 range. I&rsquo;ll document the build with your permission, so you get extra attention and I can show real work. After the 5 spots fill, the Process Review goes back to the full $300&ndash;$500 range.', es: 'Soy nuevo, y mis primeros 5 clientes de El Paso reciben la Revisión de Procesos a la tarifa fundadora de $300 &mdash; el precio más bajo del rango de $300&ndash;$500. Documentaré la creación con tu permiso, así recibes atención extra y yo puedo mostrar trabajo real. Cuando se llenen los 5 lugares, la Revisión de Procesos vuelve al rango completo de $300&ndash;$500.' },
+    'found.guarantee': { en: 'If the Process Review doesn&rsquo;t find at least one automation worth more than the review fee, I&rsquo;ll tell you so and you keep the plan.', es: 'Si la Revisión de Procesos no encuentra al menos una automatización que valga más que el costo de la revisión, te lo diré y te quedas con el plan.' },
+    'cantdo.h': { en: 'What it can&rsquo;t do', es: 'Lo que no puede hacer' },
+    'cantdo.1': { en: 'It can&rsquo;t text a landline &mdash; only mobile numbers.', es: 'No puede mandar textos a un teléfono fijo &mdash; solo a celulares.' },
+    'cantdo.2': { en: 'It doesn&rsquo;t hold a full conversation &mdash; it answers, books, and takes messages.', es: 'No mantiene una conversación completa &mdash; responde, agenda y toma mensajes.' },
+    'cantdo.3': { en: 'It needs a phone line it can watch for missed calls.', es: 'Necesita una línea telefónica que pueda vigilar para detectar llamadas perdidas.' },
+    'cantdo.4': { en: 'US business texting needs carrier registration &mdash; I handle that with you.', es: 'Los textos de negocios en EE. UU. necesitan registro con las compañías telefónicas &mdash; yo me encargo de eso contigo.' },
+    'faq.kicker': { en: 'Questions', es: 'Preguntas' },
+    'faq.h2': { en: 'Asked before you ask', es: 'Preguntas frecuentes' },
+    'faq.q1': { en: 'Will callers think it&rsquo;s spam?', es: '¿Los clientes van a pensar que es spam?' },
+    'faq.a1': { en: 'No. The text comes from your own business number, it only replies when someone calls or texts you first, and it says who you are right away.', es: 'No. El texto sale de tu propio número de negocio, solo responde cuando alguien te llama o te escribe primero, y dice quién eres desde el principio.' },
+    'faq.q2': { en: 'Can I change the wording?', es: '¿Puedo cambiar el texto de los mensajes?' },
+    'faq.a2': { en: 'Yes. The messages are yours &mdash; I set the wording with you, and you can change it any time.', es: 'Sí. Los mensajes son tuyos &mdash; yo preparo el texto contigo, y lo puedes cambiar cuando quieras.' },
+    'faq.q3': { en: 'What are the running costs?', es: '¿Cuánto cuesta mantenerlo funcionando?' },
+    'faq.a3': { en: 'A small monthly cost for the phone number, plus per-message carrier fees for texts. I spell out the exact running costs in the Process Review, before you commit to anything.', es: 'Un costo mensual pequeño por el número de teléfono, más las tarifas de las compañías por cada mensaje de texto. Te detallo los costos exactos en la Revisión de Procesos, antes de que te comprometas a nada.' },
+    'faq.q4': { en: 'What happens if I cancel?', es: '¿Qué pasa si cancelo?' },
+    'faq.a4': { en: 'You keep everything &mdash; the plan, the automations, and your accounts. The Care Plan cancels with 30 days&rsquo; notice.', es: 'Te quedas con todo &mdash; el plan, las automatizaciones y tus cuentas. El Plan de Soporte se cancela con 30 días de aviso.' },
+    'faq.q5': { en: 'Do you keep my data?', es: '¿Te quedas con mis datos?' },
+    'faq.a5': { en: 'No. Everything is built on your own accounts &mdash; I don&rsquo;t keep your customer data.', es: 'No. Todo se crea en tus propias cuentas &mdash; yo no me quedo con los datos de tus clientes.' },
+    'faq.q6': { en: 'What happens on the free call?', es: '¿Qué pasa en la llamada gratis?' },
+    'faq.a6': { en: 'I&rsquo;ll find one routine task eating your team&rsquo;s time, and tell you honestly whether automation will pay for itself.', es: 'Encontraré una tarea rutinaria que le está comiendo el tiempo a tu equipo, y te diré con honestidad si la automatización vale la pena.' },
+    'faq.q7': { en: 'Will it work with the tools I already use?', es: '¿Funciona con las herramientas que ya uso?' },
+    'faq.a7': { en: 'Yes. It&rsquo;s built on the tools you already pay for &mdash; email, forms, calendar, invoicing. No new software to buy or learn.', es: 'Sí. Se crea con las herramientas que ya pagas &mdash; correo, formularios, calendario, facturación. Sin software nuevo que comprar o aprender.' },
+    'faq.q8': { en: 'What do you need from me to start?', es: '¿Qué necesitas de mí para empezar?' },
+    'faq.a8': { en: 'Access to the tools you already use, and a walkthrough of how work flows &mdash; that&rsquo;s what the Process Review is for.', es: 'Acceso a las herramientas que ya usas y una explicación de cómo fluye el trabajo &mdash; para eso es la Revisión de Procesos.' },
+    'cmp.h': { en: 'Keep The Workflow vs the alternatives', es: 'Keep The Workflow vs las alternativas' },
+    'cmp.th1': { en: 'Keep The Workflow', es: 'Keep The Workflow' },
+    'cmp.th2': { en: 'Voicemail', es: 'Buzón de voz' },
+    'cmp.th3': { en: 'Answering service', es: 'Servicio de contestación' },
+    'cmp.th4': { en: 'Doing nothing', es: 'No hacer nada' },
+    'cmp.r1': { en: 'Replies in seconds', es: 'Responde en segundos' },
+    'cmp.r2': { en: 'Sends your booking link', es: 'Manda tu enlace de reserva' },
+    'cmp.r3': { en: 'Replies after hours', es: 'Responde fuera de horario' },
+    'cmp.r4': { en: 'You own the system', es: 'El sistema es tuyo' },
+    'cmp.r5': { en: 'Fixed price, no hourly meter', es: 'Precio fijo, no cobro por hora' },
+    'cmp.min': { en: 'In minutes', es: 'En minutos' },
+    'cmp.some': { en: 'Sometimes', es: 'A veces' },
+    'cmp.fee': { en: 'Monthly fee', es: 'Cuota mensual' }
   };
   var toggle = document.getElementById('ktwLangToggle');
   function getLang() {
@@ -541,6 +852,74 @@
   window.KTW_SET_LANG = applyLang;
   if (toggle) toggle.addEventListener('click', function () { applyLang(lang === 'es' ? 'en' : 'es'); });
   if (lang === 'es') applyLang('es');
+})();
+</script>
+<!-- TODO: Typebot chatbot embed + Cal.com booking embed go here (setup in progress — do not invent embed codes) -->
+<script>
+/* ROI calculator + playable demo */
+(function () {
+  /* --- calculator --- */
+  var missed = document.getElementById('calcMissed');
+  var val = document.getElementById('calcValue');
+  var pct = document.getElementById('calcPct');
+  function fmt(n) { return '$' + Math.round(n).toLocaleString('en-US'); }
+  function updateCalc() {
+    if (!missed || !val || !pct) return;
+    var m = +missed.value, v = +val.value, p = +pct.value;
+    var v1 = document.getElementById('calcV1'); if (v1) v1.textContent = m;
+    var v2 = document.getElementById('calcV2'); if (v2) v2.textContent = fmt(v);
+    var v3 = document.getElementById('calcV3'); if (v3) v3.textContent = p + '%';
+    var monthly = m * 4.33 * v * (p / 100);
+    var outM = document.getElementById('calcMonthly'); if (outM) outM.textContent = '\u2248 ' + fmt(monthly);
+    var outC = document.getElementById('calcCover'); if (outC) outC.textContent = v > 0 ? Math.ceil(750 / v) : '\u2014';
+  }
+  if (missed && val && pct) {
+    [missed, val, pct].forEach(function (el) { el.addEventListener('input', updateCalc); });
+    updateCalc();
+  }
+
+  /* --- playable demo --- */
+  var phone = document.querySelector('.phone');
+  if (!phone) return;
+  phone.classList.add('js-demo');
+  var chat1 = document.getElementById('demoChat1');
+  var chat2 = document.getElementById('demoChat2');
+  var biz = document.getElementById('demoBizName');
+  var av = document.getElementById('demoAvatar');
+  var timers = [];
+  function clearTimers() { timers.forEach(function (id) { clearTimeout(id); }); timers = []; }
+  function play(chat) {
+    if (!chat) return;
+    clearTimers();
+    var steps = chat.querySelectorAll('.demo-step');
+    steps.forEach(function (s) { s.classList.remove('show'); });
+    steps.forEach(function (s, i) {
+      timers.push(setTimeout(function () { s.classList.add('show'); }, 500 + i * 700));
+    });
+  }
+  function activeChat() { return (chat2 && chat2.classList.contains('active')) ? chat2 : chat1; }
+  var tabs = document.querySelectorAll('.demo-tab');
+  tabs.forEach(function (t) {
+    t.addEventListener('click', function () {
+      var second = t.getAttribute('data-demo') === '2';
+      tabs.forEach(function (x) { x.classList.toggle('active', x === t); });
+      if (chat1) chat1.classList.toggle('active', !second);
+      if (chat2) chat2.classList.toggle('active', second);
+      if (biz) biz.textContent = second ? 'Bright Smile Dental' : 'Sun City Plumbing';
+      if (av) av.textContent = second ? 'B' : 'S';
+      play(second ? chat2 : chat1);
+    });
+  });
+  var replay = document.getElementById('demoReplay');
+  if (replay) replay.addEventListener('click', function () { play(activeChat()); });
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) { play(chat1); io.disconnect(); } });
+    }, { threshold: 0.3 });
+    io.observe(phone);
+  } else {
+    play(chat1);
+  }
 })();
 </script>
 <script type="module">
