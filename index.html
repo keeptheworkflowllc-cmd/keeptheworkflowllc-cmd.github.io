@@ -297,10 +297,21 @@
     .owner { grid-template-columns: 1fr; gap: 20px; }
     .owner-photo { margin: 0 auto; }
   }
+  .status-head { display: flex; align-items: center; gap: 12px; }
+  .status-head h2 { margin: 0; }
+  .status-dot { width: 14px; height: 14px; border-radius: 50%; background: var(--green); box-shadow: 0 0 0 4px var(--green-soft); flex-shrink: 0; animation: status-pulse 2s ease-in-out infinite; }
+  @keyframes status-pulse { 0%, 100% { box-shadow: 0 0 0 4px var(--green-soft); } 50% { box-shadow: 0 0 0 8px var(--green-soft); } }
+  .status-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 16px 0; border-top: 1px solid var(--line); }
+  .status-row:first-of-type { margin-top: 8px; }
+  .status-pill { background: var(--green-soft); color: var(--green); font-weight: 800; font-size: 0.85rem; padding: 6px 14px; border-radius: 999px; white-space: nowrap; }
+  .status-note { color: var(--muted); font-size: 0.92rem; margin: 14px 0 0; }
+  .demo-video { width: 100%; max-width: 960px; display: block; margin: 0 auto; border-radius: 16px; border: 1px solid var(--line); background: #0a2540; }
+  .video-note { text-align: center; color: var(--muted); margin: 16px 0 0; }
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
     .js-demo .demo-step { opacity: 1; transform: none; transition: none; }
     .ktw-voice-dot.on { animation: none; }
+    .status-dot { animation: none; }
   }
 </style>
 </head>
@@ -380,6 +391,18 @@
     <span data-i18n="trust.4"><span class="tick">&#10003;</span> Local business, El Paso</span>
   </div>
 </div>
+
+<section id="video" style="background:#fff; border-top:1px solid var(--line);">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="kicker" data-i18n="video.kicker">Watch it work</p>
+      <h2 data-i18n="video.h2">See the missed-call text-back in action.</h2>
+      <p data-i18n="video.p">Two minutes, start to finish: a missed call gets an instant text-back, and a text asking for a quote gets an instant answer. Fictional business, simulated demo &mdash; nothing is sent for real.</p>
+    </div>
+    <video class="demo-video" controls preload="metadata" playsinline src="assets/demo-missed-call.mp4">Your browser does not support the video tag.</video>
+    <p class="video-note" data-i18n="video.note">And the Talk to us button on this site is a live demo of the AI receptionist we build &mdash; try it yourself.</p>
+  </div>
+</section>
 
 <main>
   <section id="how">
@@ -565,6 +588,31 @@
     </div>
   </section>
 
+  <!-- STATUS SECTION HIDDEN until the Better Stack public status page URL is ready. Restore by removing these comment markers, then replace __STATUS_PAGE_URL__ with the real URL. -->
+  <!--
+  <section id="status" style="background:#fff; border-top:1px solid var(--line);">
+    <div class="wrap">
+      <div class="card">
+        <div class="status-head">
+          <span class="status-dot" aria-hidden="true"></span>
+          <h2 data-i18n="status.h2">All systems operational</h2>
+        </div>
+        <p data-i18n="status.p">Our website and automations are monitored around the clock. See live status anytime.</p>
+        <div class="status-row">
+          <span data-i18n="status.mon1">Business website</span>
+          <span class="status-pill" data-i18n="status.op">Operational</span>
+        </div>
+        <div class="status-row">
+          <span data-i18n="status.mon2">Automation system</span>
+          <span class="status-pill" data-i18n="status.op">Operational</span>
+        </div>
+        <p style="margin:24px 0 0;"><a class="btn btn-blue" href="__STATUS_PAGE_URL__" target="_blank" rel="noopener" data-i18n="status.btn">View live status</a></p>
+        <p class="status-note" data-i18n="status.note">Live status, updated every minute on our status page.</p>
+      </div>
+    </div>
+  </section>
+  -->
+
   <section id="faq" style="background:#fff; border-top:1px solid var(--line);">
     <div class="wrap">
       <div class="section-head">
@@ -686,6 +734,10 @@
     'trust.2': { en: '<span class="tick">&#10003;</span> Built on your accounts', es: '<span class="tick">&#10003;</span> Creado en tus cuentas' },
     'trust.3': { en: '<span class="tick">&#10003;</span> No lock-in', es: '<span class="tick">&#10003;</span> Sin ataduras' },
     'trust.4': { en: '<span class="tick">&#10003;</span> Local business, El Paso', es: '<span class="tick">&#10003;</span> Negocio local, El Paso' },
+    'video.kicker': { en: 'Watch it work', es: 'Míralo en acción' },
+    'video.h2': { en: 'See the missed-call text-back in action.', es: 'Mira la respuesta a llamadas perdidas en acción.' },
+    'video.p': { en: 'Two minutes, start to finish: a missed call gets an instant text-back, and a text asking for a quote gets an instant answer. Fictional business, simulated demo &mdash; nothing is sent for real.', es: 'Dos minutos, de principio a fin: una llamada perdida recibe un mensaje de texto al instante, y un mensaje pidiendo un estimado recibe una respuesta inmediata. Negocio ficticio, demostración simulada — no se envía nada de verdad.' },
+    'video.note': { en: 'And the Talk to us button on this site is a live demo of the AI receptionist we build &mdash; try it yourself.', es: 'Y el botón Háblanos de este sitio es una demostración en vivo de la recepcionista de IA que creamos — pruébalo tú mismo.' },
     'how.kicker': { en: 'How it works', es: 'Cómo funciona' },
     'how.h2': { en: 'Three steps. No surprises.', es: 'Tres pasos. Sin sorpresas.' },
     'how.p': { en: 'Start with a review, get a fixed-price build, and keep it running with a care plan &mdash; or stop after any step. The plan and the automations are yours either way.', es: 'Empieza con una revisión, luego la creación a precio fijo, y mantenlo funcionando con un plan de soporte — o párate después de cualquier paso. El plan y las automatizaciones son tuyos de todos modos.' },
@@ -791,6 +843,13 @@
     'cantdo.2': { en: 'It doesn&rsquo;t hold a full conversation &mdash; it answers, books, and takes messages.', es: 'No mantiene una conversación completa &mdash; responde, agenda y toma mensajes.' },
     'cantdo.3': { en: 'It needs a phone line it can watch for missed calls.', es: 'Necesita una línea telefónica que pueda vigilar para detectar llamadas perdidas.' },
     'cantdo.4': { en: 'US business texting needs carrier registration &mdash; I handle that with you.', es: 'Los textos de negocios en EE. UU. necesitan registro con las compañías telefónicas &mdash; yo me encargo de eso contigo.' },
+    'status.h2': { en: 'All systems operational', es: 'Todos los sistemas funcionan' },
+    'status.p': { en: 'Our website and automations are monitored around the clock. See live status anytime.', es: 'Nuestro sitio web y automatizaciones se monitorean las 24 horas. Consulta el estado en vivo en cualquier momento.' },
+    'status.mon1': { en: 'Business website', es: 'Sitio web del negocio' },
+    'status.mon2': { en: 'Automation system', es: 'Sistema de automatización' },
+    'status.op': { en: 'Operational', es: 'Operativo' },
+    'status.btn': { en: 'View live status', es: 'Ver estado en vivo' },
+    'status.note': { en: 'Live status, updated every minute on our status page.', es: 'Estado en vivo, actualizado cada minuto en nuestra página de estado.' },
     'faq.kicker': { en: 'Questions', es: 'Preguntas' },
     'faq.h2': { en: 'Asked before you ask', es: 'Preguntas frecuentes' },
     'faq.q1': { en: 'Will callers think it&rsquo;s spam?', es: '¿Los clientes van a pensar que es spam?' },
