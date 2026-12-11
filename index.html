@@ -355,12 +355,12 @@
       <div class="phone" role="img" aria-label="Demo: a missed call is answered automatically with a text back">
         <div class="phone-screen">
           <div class="phone-bar">
-            <div class="phone-avatar" id="demoAvatar">S</div>
-            <div><b id="demoBizName">Sun City Plumbing</b><small data-i18n="phone.demo">Demo &mdash; automated reply</small></div>
+            <div class="phone-avatar" id="demoAvatar">K</div>
+            <div><b id="demoBizName">Keep The Workflow Plumbing</b><small data-i18n="phone.demo">Demo &mdash; automated reply</small></div>
           </div>
           <div class="phone-chat demo-chat active" id="demoChat1">
             <div class="missed demo-step" data-i18n="phone.missed">Missed call &middot; 2:14 PM</div>
-            <div class="bubble out demo-step" data-i18n="phone.b1">Hi, this is Sun City Plumbing &mdash; sorry we missed your call! How can we help? Reply QUOTE for a free estimate, or BOOK to schedule a visit.<small>2:14:04 PM &middot; Sent automatically &middot; seconds after the missed call</small></div>
+            <div class="bubble out demo-step" data-i18n="phone.b1">Hi, this is Keep The Workflow Plumbing &mdash; sorry we missed your call! How can we help? Reply QUOTE for a free estimate, or BOOK to schedule a visit.<small>2:14:04 PM &middot; Sent automatically &middot; seconds after the missed call</small></div>
             <div class="bubble in demo-step" data-i18n="phone.b2">Hi, can I get a quote for a water heater?<small>2:15 PM</small></div>
             <div class="bubble out demo-step" data-i18n="phone.b3">Of course! Here&rsquo;s our booking link to pick a time that works for you: [booking link]<small>2:15 PM &middot; Instant reply &middot; keyword detected: &ldquo;quote&rdquo;</small></div>
             <p class="demo-label" data-i18n="demo.label">Fictional business &mdash; simulated demo</p>
@@ -753,7 +753,7 @@
     'hero.note': { en: 'Free 30-minute call &middot; <strong>no obligation</strong> &middot; I&rsquo;ll tell you honestly whether automation will pay for itself.', es: 'Llamada gratis de 30 minutos &middot; <strong>sin compromiso</strong> &middot; Te diré con honestidad si la automatización te conviene.' },
     'phone.demo': { en: 'Demo &mdash; automated reply', es: 'Demo &mdash; respuesta automática' },
     'phone.missed': { en: 'Missed call &middot; 2:14 PM', es: 'Llamada perdida &middot; 2:14 PM' },
-    'phone.b1': { en: 'Hi, this is Sun City Plumbing &mdash; sorry we missed your call! How can we help? Reply QUOTE for a free estimate, or BOOK to schedule a visit.<small>2:14:04 PM &middot; Sent automatically &middot; seconds after the missed call</small>', es: 'Hola, somos Sun City Plumbing &mdash; ¡perdón que no pudimos atender tu llamada! ¿En qué te ayudamos? Responde QUOTE para un estimado gratis, o BOOK para agendar una visita.<small>2:14:04 PM &middot; Enviado automáticamente &middot; segundos después de la llamada perdida</small>' },
+    'phone.b1': { en: 'Hi, this is Keep The Workflow Plumbing &mdash; sorry we missed your call! How can we help? Reply QUOTE for a free estimate, or BOOK to schedule a visit.<small>2:14:04 PM &middot; Sent automatically &middot; seconds after the missed call</small>', es: 'Hola, somos Keep The Workflow Plumbing &mdash; ¡perdón que no pudimos atender tu llamada! ¿En qué te ayudamos? Responde QUOTE para un estimado gratis, o BOOK para agendar una visita.<small>2:14:04 PM &middot; Enviado automáticamente &middot; segundos después de la llamada perdida</small>' },
     'phone.b2': { en: 'Hi, can I get a quote for a water heater?<small>2:15 PM</small>', es: 'Hola, ¿me pueden dar un estimado para un calentador de agua?<small>2:15 PM</small>' },
     'phone.b3': { en: 'Of course! Here&rsquo;s our booking link to pick a time that works for you: [booking link]<small>2:15 PM &middot; Instant reply &middot; keyword detected: &ldquo;quote&rdquo;</small>', es: '¡Claro! Aquí tienes el enlace para agendar una hora que te convenga: [enlace de reserva]<small>2:15 PM &middot; Respuesta instantánea &middot; palabra clave detectada: &ldquo;quote&rdquo;</small>' },
     'phone.caption': { en: 'Missed-call text-back &amp; instant lead response &mdash; demo conversation, fictional business.', es: 'Respuesta por texto a llamadas perdidas y respuesta instantánea a clientes &mdash; conversación de demostración, negocio ficticio.' },
@@ -999,8 +999,8 @@
       tabs.forEach(function (x) { x.classList.toggle('active', x === t); });
       if (chat1) chat1.classList.toggle('active', !second);
       if (chat2) chat2.classList.toggle('active', second);
-      if (biz) biz.textContent = second ? 'Bright Smile Dental' : 'Sun City Plumbing';
-      if (av) av.textContent = second ? 'B' : 'S';
+      if (biz) biz.textContent = second ? 'Bright Smile Dental' : 'Keep The Workflow Plumbing';
+      if (av) av.textContent = second ? 'B' : 'K';
       play(second ? chat2 : chat1);
     });
   });
