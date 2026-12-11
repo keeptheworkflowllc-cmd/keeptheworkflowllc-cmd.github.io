@@ -412,6 +412,31 @@
 </section>
 
 <main>
+  <section id="chat" style="background:#fff; border-top:1px solid var(--line);">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker" data-i18n="chat.kicker">Try it yourself</p>
+        <h2 data-i18n="chat.h2">Answer 5 quick questions</h2>
+        <p data-i18n="chat.p">Our AI assistant finds the first automation worth building for your business, then books your free 30-minute call.</p>
+      </div>
+      <iframe id="ktwChat" title="Keep The Workflow AI assistant" src="https://typebot.co/keep-the-workflow-lead-qualifier-vr24doc" style="width: 100%; height: 600px; border: 0; display: block;"></iframe>
+      <script>
+        // Plain iframe embed: the Typebot web-component embed would not swap
+        // bots on a language toggle (its element only mounts one bot and
+        // re-init is a no-op), while swapping an iframe src is reliable.
+        var CHAT_URLS = { en: 'https://typebot.co/keep-the-workflow-lead-qualifier-vr24doc', es: 'https://typebot.co/keep-the-workflow-lead-qualifier-espa-ol-38qqs59' };
+        function loadChat(lang) {
+          var el = document.getElementById('ktwChat');
+          if (!el) return;
+          var want = CHAT_URLS[lang] || CHAT_URLS.en;
+          if (el.getAttribute('src') !== want) el.setAttribute('src', want);
+        }
+        window.KTW_CHAT_REFRESH = function () { loadChat((window.KTW_LANG && window.KTW_LANG()) || 'en'); };
+        loadChat((window.KTW_LANG && window.KTW_LANG()) || 'en');
+      </script>
+    </div>
+  </section>
+
   <section id="how">
     <div class="wrap">
       <div class="section-head">
@@ -672,31 +697,6 @@
           </tbody>
         </table>
       </div>
-    </div>
-  </section>
-
-  <section id="chat" style="background:#fff; border-top:1px solid var(--line);">
-    <div class="wrap">
-      <div class="section-head">
-        <p class="kicker" data-i18n="chat.kicker">Try it yourself</p>
-        <h2 data-i18n="chat.h2">Answer 5 quick questions</h2>
-        <p data-i18n="chat.p">Our AI assistant finds the first automation worth building for your business, then books your free 30-minute call.</p>
-      </div>
-      <iframe id="ktwChat" title="Keep The Workflow AI assistant" src="https://typebot.co/keep-the-workflow-lead-qualifier-vr24doc" style="width: 100%; height: 600px; border: 0; display: block;"></iframe>
-      <script>
-        // Plain iframe embed: the Typebot web-component embed would not swap
-        // bots on a language toggle (its element only mounts one bot and
-        // re-init is a no-op), while swapping an iframe src is reliable.
-        var CHAT_URLS = { en: 'https://typebot.co/keep-the-workflow-lead-qualifier-vr24doc', es: 'https://typebot.co/keep-the-workflow-lead-qualifier-espa-ol-38qqs59' };
-        function loadChat(lang) {
-          var el = document.getElementById('ktwChat');
-          if (!el) return;
-          var want = CHAT_URLS[lang] || CHAT_URLS.en;
-          if (el.getAttribute('src') !== want) el.setAttribute('src', want);
-        }
-        window.KTW_CHAT_REFRESH = function () { loadChat((window.KTW_LANG && window.KTW_LANG()) || 'en'); };
-        loadChat((window.KTW_LANG && window.KTW_LANG()) || 'en');
-      </script>
     </div>
   </section>
 
