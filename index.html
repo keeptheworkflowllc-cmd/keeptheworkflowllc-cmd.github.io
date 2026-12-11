@@ -687,9 +687,15 @@
         import Typebot from 'https://cdn.jsdelivr.net/npm/@typebot.io/js@0/dist/web.js';
         var CHAT_SLUGS = { en: 'keep-the-workflow-lead-qualifier-vr24doc', es: 'keep-the-workflow-lead-qualifier-espa-ol-38qqs59' };
         function loadChat(lang) {
-          var el = document.getElementById('ktwChat');
-          if (!el) return;
-          el.innerHTML = '';
+          var old = document.getElementById('ktwChat');
+          if (!old || !old.parentNode) return;
+          // The chat renders inside the element's shadow DOM, so clearing
+          // innerHTML leaves the old bot on screen and a second initStandard
+          // is a no-op. Replace the whole element so the new bot mounts fresh.
+          var el = document.createElement('typebot-standard');
+          el.id = 'ktwChat';
+          el.style.cssText = 'width: 100%; height: 600px; display: block;';
+          old.parentNode.replaceChild(el, old);
           Typebot.initStandard({ typebot: CHAT_SLUGS[lang] || CHAT_SLUGS.en });
         }
         window.KTW_CHAT_REFRESH = function () { loadChat((window.KTW_LANG && window.KTW_LANG()) || 'en'); };
