@@ -81,7 +81,7 @@
   .phone-bar small { color: var(--faint); font-size: 0.78rem; }
   .phone-chat { padding: 16px 14px; display: flex; flex-direction: column; gap: 10px; }
   .bubble { max-width: 86%; padding: 10px 13px; border-radius: 16px; font-size: 0.88rem; line-height: 1.45; }
-  .bubble.in { background: #fff; border: 1px solid var(--line); align-self: flex-start; border-bottom-left-radius: 4px; }
+  .bubble.in { background: #fff; color: var(--ink); border: 1px solid var(--line); align-self: flex-start; border-bottom-left-radius: 4px; }
   .bubble.out { background: var(--blue); color: #fff; align-self: flex-end; border-bottom-right-radius: 4px; }
   .bubble small { display: block; font-size: 0.7rem; opacity: 0.75; margin-top: 4px; }
   .missed { align-self: center; background: #fee2e2; color: #991b1b; font-size: 0.78rem; font-weight: 700; padding: 5px 12px; border-radius: 999px; }
@@ -324,7 +324,7 @@
       <a href="#services" data-i18n="nav.services">Services</a>
       <a href="#proof" data-i18n="nav.proof">Proof</a>
       <button class="lang-toggle" id="ktwLangToggle" type="button">Español</button>
-      <a class="nav-cta" href="mailto:contact@keeptheworkflow.com?subject=Free%2030-minute%20call" data-i18n="nav.book">Book<span class="cta-extra"> a free call</span></a>
+      <a class="nav-cta" href="https://cal.com/ivan-sanchez-lj51vs/30min" target="_blank" rel="noopener" data-i18n="nav.book">Book<span class="cta-extra"> a free call</span></a>
     </nav>
   </div>
 </header>
@@ -337,7 +337,7 @@
       <h1 data-i18n="hero.h1">Your tools, <em>working harder.</em></h1>
       <p class="lede" data-i18n="hero.lede">I set up AI and automation for small businesses in El Paso &mdash; wiring up the apps you already pay for (email, forms, calendar, invoicing) so routine work moves itself, with AI reading and sorting the messy parts. No new software to learn, no rip-and-replace.</p>
       <div class="hero-ctas">
-        <a class="btn" href="mailto:contact@keeptheworkflow.com?subject=Free%2030-minute%20call" data-i18n="hero.cta1">Book a free 30-minute call</a>
+        <a class="btn" href="https://cal.com/ivan-sanchez-lj51vs/30min" target="_blank" rel="noopener" data-i18n="hero.cta1">Book a free 30-minute call</a>
         <a class="btn-ghost" href="tel:+19153088954">(915) 308-8954</a>
       </div>
       <p class="hero-note" data-i18n="hero.note">Free 30-minute call &middot; <strong>no obligation</strong> &middot; I&rsquo;ll tell you honestly whether automation will pay for itself.</p>
@@ -671,13 +671,25 @@
     </div>
   </section>
 
+  <section id="chat" style="background:#fff; border-top:1px solid var(--line);">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker" data-i18n="chat.kicker">Try it yourself</p>
+        <h2 data-i18n="chat.h2">Answer 5 quick questions</h2>
+        <p data-i18n="chat.p">Our AI assistant finds the first automation worth building for your business, then books your free 30-minute call.</p>
+      </div>
+      <typebot-standard style="width: 100%; height: 600px; display: block;"></typebot-standard>
+      <script type="module">import Typebot from 'https://cdn.jsdelivr.net/npm/@typebot.io/js@0/dist/web.js'; Typebot.initStandard({ typebot: 'keep-the-workflow-lead-qualifier-vr24doc' });</script>
+    </div>
+  </section>
+
   <div class="cta">
     <div class="wrap">
       <div class="cta-box">
         <p class="kicker" data-i18n="cta.kicker">Free 30-minute call</p>
         <h2 data-i18n="cta.h2">Find one task that&rsquo;s eating your team&rsquo;s time</h2>
         <p data-i18n="cta.p">Book a free 30-minute call. We will find one routine task that is eating your team&rsquo;s time, and I will tell you honestly whether automation will pay for itself.</p>
-        <a class="btn btn-blue" href="mailto:contact@keeptheworkflow.com?subject=Free%2030-minute%20call" data-i18n="cta.btn">Book a free 30-minute call</a>
+        <a class="btn btn-blue" href="https://cal.com/ivan-sanchez-lj51vs/30min" target="_blank" rel="noopener" data-i18n="cta.btn">Book a free 30-minute call</a>
         <p class="or" data-i18n="cta.or">or email <a href="mailto:contact@keeptheworkflow.com">contact@keeptheworkflow.com</a> &middot; <a href="tel:+19153088954">(915) 308-8954</a></p>
       </div>
     </div>
@@ -852,6 +864,9 @@
     'status.note': { en: 'Live status, updated every minute on our status page.', es: 'Estado en vivo, actualizado cada minuto en nuestra página de estado.' },
     'faq.kicker': { en: 'Questions', es: 'Preguntas' },
     'faq.h2': { en: 'Asked before you ask', es: 'Preguntas frecuentes' },
+    'chat.kicker': { en: 'Try it yourself', es: 'Pruébalo tú mismo' },
+    'chat.h2': { en: 'Answer 5 quick questions', es: 'Responde 5 preguntas rápidas' },
+    'chat.p': { en: 'Our AI assistant finds the first automation worth building for your business, then books your free 30-minute call.', es: 'Nuestro asistente de IA encuentra la primera automatización que vale la pena crear para tu negocio y luego reserva tu llamada gratis de 30 minutos.' },
     'faq.q1': { en: 'Will callers think it&rsquo;s spam?', es: '¿Los clientes van a pensar que es spam?' },
     'faq.a1': { en: 'No. The text comes from your own business number, it only replies when someone calls or texts you first, and it says who you are right away.', es: 'No. El texto sale de tu propio número de negocio, solo responde cuando alguien te llama o te escribe primero, y dice quién eres desde el principio.' },
     'faq.q2': { en: 'Can I change the wording?', es: '¿Puedo cambiar el texto de los mensajes?' },
@@ -918,7 +933,6 @@
   if (lang === 'es') applyLang('es');
 })();
 </script>
-<!-- TODO: Typebot chatbot embed + Cal.com booking embed go here (setup in progress — do not invent embed codes) -->
 <script>
 /* ROI calculator + playable demo */
 (function () {
