@@ -121,6 +121,9 @@
   .card.featured { border: 2px solid var(--blue); box-shadow: 0 16px 40px rgba(37,99,235,0.18); }
   .card-icon { width: 48px; height: 48px; border-radius: 12px; background: var(--sky-soft); display: flex; align-items: center; justify-content: center; margin-bottom: 16px; }
   .card-icon svg { width: 24px; height: 24px; stroke: var(--blue); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .card-img { width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 12px; display: block; margin-bottom: 18px; background: #0a2540; }
+  .tpl-img { width: 150px; height: 150px; max-width: 100%; object-fit: cover; border-radius: 12px; display: block; flex-shrink: 0; background: #0a2540; }
+  .cta-img { width: 260px; max-width: 80vw; height: auto; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 16px; display: block; margin: 0 auto 24px; background: #0a2540; }
   .card h3 { margin: 0 0 4px; font-size: 1.25rem; letter-spacing: -0.01em; }
   .card .price { font-weight: 800; color: var(--blue); font-size: 1.15rem; margin: 0 0 12px; }
   .card p { margin: 0; color: var(--muted); }
@@ -496,7 +499,7 @@
       </div>
       <div class="cards">
         <div class="card">
-          <div class="card-icon"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/><line x1="8" y1="11" x2="14" y2="11"/></svg></div>
+          <img class="card-img" src="assets/service-process-review.jpg" width="800" height="800" loading="lazy" decoding="async" alt="Process Review — Keep The Workflow, El Paso" data-i18n-alt="img.review.alt">
           <h3 data-i18n="svc.review">Process Review</h3>
           <p class="price" data-i18n="card1.price">$300&ndash;$500 one-time</p>
           <p data-i18n="card1.p">I spend a day with your team, map how work actually flows, and hand you a written plan: what is worth automating, what it would save, and what it would cost. You keep the plan either way.</p>
@@ -507,7 +510,7 @@
           </ul>
         </div>
         <div class="card featured">
-          <div class="card-icon"><svg viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></div>
+          <img class="card-img" src="assets/service-build.jpg" width="800" height="800" loading="lazy" decoding="async" alt="Build — Keep The Workflow, El Paso" data-i18n-alt="img.build.alt">
           <h3 data-i18n="svc.build">Build</h3>
           <p class="price" data-i18n="card2.price">$750&ndash;$5,000 one-time (scoped)</p>
           <p data-i18n="card2.p">I build the automations from the review &mdash; email sorting and follow-ups, form-to-calendar flows, invoice chasing, daily reports. Installed and working on your systems, with a walkthrough so your team can run it.</p>
@@ -518,7 +521,7 @@
           </ul>
         </div>
         <div class="card">
-          <div class="card-icon"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+          <img class="card-img" src="assets/service-care-plan.jpg" width="800" height="800" loading="lazy" decoding="async" alt="Care Plan — Keep The Workflow, El Paso" data-i18n-alt="img.care.alt">
           <h3 data-i18n="svc.care">Care Plan</h3>
           <p class="price" data-i18n="card3.price">$150&ndash;$500/month</p>
           <p data-i18n="card3.p">I keep it running: monitoring, fixes, small tweaks, and one new automation a month. The automations stay yours &mdash; no lock-in.</p>
@@ -530,9 +533,10 @@
         </div>
       </div>
       <div style="margin-top:20px; background:var(--sky-soft); border:1px solid var(--line); border-radius:var(--radius); padding:24px 26px; display:flex; flex-wrap:wrap; gap:16px; align-items:center; justify-content:space-between;">
+        <img class="tpl-img" src="assets/service-front-desk-bundle.jpg" width="800" height="800" loading="lazy" decoding="async" alt="Front Desk Bundle templates — Keep The Workflow" data-i18n-alt="img.bundle.alt">
         <div style="min-width:280px; flex:1;">
           <h3 style="margin:0 0 6px; font-size:1.25rem;" data-i18n="tpl.h">Ready-made templates</h3>
-          <p style="margin:0; color:var(--muted);" data-i18n="tpl.p">Prefer to set it up yourself? Three ready-made n8n templates &mdash; Missed-Call Text-Back $39, Gmail Cleanup $19, Database Reactivation $39 &mdash; instant download, built on your own accounts.</p>
+          <p style="margin:0; color:var(--muted);" data-i18n="tpl.p">Prefer to set it up yourself? Ready-made bilingual templates &mdash; Missed-Call Text-Back $39, Front Desk Bundle $99, and more &mdash; instant download, built on your own accounts.</p>
         </div>
         <a class="btn btn-blue" href="https://payhip.com/KeepTheWorkflow" target="_blank" rel="noopener" data-i18n="tpl.btn">Shop the template store</a>
       </div>
@@ -711,6 +715,7 @@
   <div class="cta">
     <div class="wrap">
       <div class="cta-box">
+        <img class="cta-img" src="assets/service-intro-call.jpg" width="800" height="800" loading="lazy" decoding="async" alt="Free 30-minute intro call — Keep The Workflow, El Paso" data-i18n-alt="img.intro.alt">
         <p class="kicker" data-i18n="cta.kicker">Free 30-minute call</p>
         <h2 data-i18n="cta.h2">Find one task that&rsquo;s eating your team&rsquo;s time</h2>
         <p data-i18n="cta.p">Book a free 30-minute call. We will find one routine task that is eating your team&rsquo;s time, and I will tell you honestly whether automation will pay for itself.</p>
@@ -784,6 +789,11 @@
     'svc.build': { en: 'Build', es: 'Creación' },
     'step2.p': { en: 'I build the automations from the review and install them on your systems, with a walkthrough so your team can run them.', es: 'Armo las automatizaciones según la revisión y las instalo en tus sistemas, con una demostración para que tu equipo las sepa usar.' },
     'svc.care': { en: 'Care Plan', es: 'Plan de Soporte' },
+    'img.review.alt': { en: 'Process Review — Keep The Workflow, El Paso', es: 'Revisión de Procesos — Keep The Workflow, El Paso' },
+    'img.build.alt': { en: 'Build — Keep The Workflow, El Paso', es: 'Creación — Keep The Workflow, El Paso' },
+    'img.care.alt': { en: 'Care Plan — Keep The Workflow, El Paso', es: 'Plan de Soporte — Keep The Workflow, El Paso' },
+    'img.bundle.alt': { en: 'Front Desk Bundle templates — Keep The Workflow', es: 'Plantillas Front Desk Bundle — Keep The Workflow' },
+    'img.intro.alt': { en: 'Free 30-minute intro call — Keep The Workflow, El Paso', es: 'Llamada gratis de introducción de 30 minutos — Keep The Workflow, El Paso' },
     'step3.p': { en: 'I keep it running: monitoring, fixes, small tweaks, and one new automation a month. You stay in control of everything.', es: 'Lo mantengo funcionando: monitoreo, arreglos, pequeños ajustes y una automatización nueva cada mes. Tú mantienes el control de todo.' },
     'svc.kicker': { en: 'Services &amp; pricing', es: 'Servicios y precios' },
     'svc.h2': { en: 'Clear pricing, scoped work', es: 'Precios claros, trabajo definido' },
@@ -804,7 +814,7 @@
     'card3.li2': { en: 'One new automation a month', es: 'Una automatización nueva cada mes' },
     'card3.li3': { en: 'Cancel with 30 days&rsquo; notice', es: 'Cancela con 30 días de aviso' },
     'tpl.h': { en: 'Ready-made templates', es: 'Plantillas listas para usar' },
-    'tpl.p': { en: 'Prefer to set it up yourself? Three ready-made n8n templates &mdash; Missed-Call Text-Back $39, Gmail Cleanup $19, Database Reactivation $39 &mdash; instant download, built on your own accounts.', es: '¿Prefieres hacerlo tú mismo? Tres plantillas n8n listas &mdash; Respuesta por texto a llamadas perdidas $39, Limpieza de Gmail $19, Reactivación de clientes $39 &mdash; descarga inmediata, en tus propias cuentas.' },
+    'tpl.p': { en: 'Prefer to set it up yourself? Ready-made bilingual templates &mdash; Missed-Call Text-Back $39, Front Desk Bundle $99, and more &mdash; instant download, built on your own accounts.', es: '¿Prefieres hacerlo tú mismo? Plantillas bilingües listas para usar &mdash; Respuesta por texto a llamadas perdidas $39, Front Desk Bundle $99 y más &mdash; descarga inmediata, en tus propias cuentas.' },
     'tpl.btn': { en: 'Shop the template store', es: 'Ver la tienda de plantillas' },
     'flag.kicker': { en: 'Flagship offer', es: 'Oferta principal' },
     'flag.h2': { en: 'Never miss a call or a lead again', es: 'Nunca pierdas una llamada o un cliente' },
@@ -948,6 +958,11 @@
     for (var i = 0; i < els.length; i++) {
       var val = t(els[i].getAttribute('data-i18n'));
       if (val != null) els[i].innerHTML = val;
+    }
+    var altEls = document.querySelectorAll('[data-i18n-alt]');
+    for (var j = 0; j < altEls.length; j++) {
+      var altVal = t(altEls[j].getAttribute('data-i18n-alt'));
+      if (altVal != null) altEls[j].setAttribute('alt', altVal);
     }
     if (toggle) toggle.textContent = lang === 'es' ? 'English' : 'Español';
     if (window.KTW_VOICE_REFRESH) { try { window.KTW_VOICE_REFRESH(); } catch (e) {} }
