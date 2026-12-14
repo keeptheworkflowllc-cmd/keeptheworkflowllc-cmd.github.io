@@ -43,6 +43,8 @@ tplEstimateText:'This estimate is valid for 30 days. Prices may change after tha
 reviewMsg:(c,link)=>`Hi ${c}, thank you for your business! If we did a good job, a quick Google review helps a lot: ${link} - Keep The Workflow`,
 followMsg:(n,c,a)=>`Hi ${c}, following up on estimate ${n} for ${a}. Want me to hold a spot, adjust anything, or answer questions? - Keep The Workflow`,
 remMsg:(n,c,a,d)=>`Hi ${c}, friendly reminder from Keep The Workflow: invoice ${n} for ${a} is due ${d}. Thank you! Questions? Just reply here.`,
+chaserTitle:'Invoice Chaser export (combo workflow)',chaserHelp:'Export open + recently paid invoices for the Invoice Chaser workflow. It sends friendly → firm → final reminders in each client’s language, stops when paid, and asks for the review. Your data only leaves this device when you export it.',
+chaserJson:'⬇ Chaser export (JSON)',chaserCsv:'⬇ Chaser export (CSV)',
 docMsg:(t,n,c,a,d)=>`${t} ${n} for ${c}: ${a}, due ${d}. Thank you for your business! — Keep The Workflow`},
 es:{tag:'Cómprelo una vez. Sin mensualidad.',backup:'Respaldo',installApp:'⬇ Instalar app',installHelp:'Para instalar: abra el menú del navegador (⋮) y toque “Instalar app” / “Agregar a pantalla principal”. En iPhone: Compartir → Agregar a pantalla principal.',installed:'Instalada ✓ — busque KTW Invoice en su pantalla principal.',documents:'Documentos',catalog:'Conceptos',clients:'Clientes',time:'Tiempo',expenses:'Gastos',reports:'Reportes',reminders:'Recordatorios',settings:'Ajustes',
 search:'Buscar número o cliente…',searchClients:'Buscar clientes…',searchItems:'Buscar conceptos…',searchExpenses:'Buscar gastos…',
@@ -86,6 +88,8 @@ tplEstimateText:'Esta cotización es válida por 30 días. Los precios pueden ca
 reviewMsg:(c,link)=>`Hola ${c}, ¡gracias por su confianza! Si hicimos un buen trabajo, una reseña rápida en Google ayuda mucho: ${link} - Keep The Workflow`,
 followMsg:(n,c,a)=>`Hola ${c}, dando seguimiento a la cotización ${n} por ${a}. ¿Quiere que le aparte un lugar, ajuste algo o responda preguntas? - Keep The Workflow`,
 remMsg:(n,c,a,d)=>`Hola ${c}, recordatorio amistoso de Keep The Workflow: la factura ${n} por ${a} vence el ${d}. ¡Gracias! ¿Preguntas? Responda por aquí.`,
+chaserTitle:'Exportar para Cobrador Automático (flujo combo)',chaserHelp:'Exporte las facturas abiertas y pagadas recientes para el flujo Cobrador Automático. Envía recordatorios amables → firmes → finales en el idioma de cada cliente, se detiene al pagar y pide la reseña. Sus datos solo salen de este dispositivo cuando usted los exporta.',
+chaserJson:'⬇ Exportar Cobrador (JSON)',chaserCsv:'⬇ Exportar Cobrador (CSV)',
 docMsg:(t,n,c,a,d)=>`${t} ${n} para ${c}: ${a}, vence el ${d}. ¡Gracias por su confianza! — Keep The Workflow`}};
 
 const PREFIX={invoice:'INV',estimate:'EST',receipt:'RCT',quote:'QUO',bill:'BILL',proforma:'PRO',workorder:'WO',changeorder:'CO',creditnote:'CRN'};
@@ -263,7 +267,28 @@ out+='trailer\n<< /Size '+(totalObjs+1)+' /Root 1 0 R /Info << /Title ('+pdfEsca
 const bytes=new Uint8Array(out.length);
 for(let i=0;i<out.length;i++){const c=out.charCodeAt(i);bytes[i]=c<256?c:63}
 return bytes}
-if(typeof module!=='undefined')module.exports={calc,isOverdue,needsReminder,nextNumber,I18N,PREFIX,catalogLine,lineAmount,statusFor,nextRecurring,addDays,reportTotals,makePdf,parseTags,clientMatchesTags,clampRating,periodRange,toCsv,parseCsv,sortJobs,markupPrice,daysBetween,lateFee,reminderLevel,agingBuckets,taxByRate,cashForecast,progressItems,estimateFollowUps,amountInWords,crc32,makeZip,makeIcs,icsEscape};
+/* Export bridge for the Invoice Chaser workflow ($129 killer combo):
+   open invoices + invoices paid in the last 45 days (so the workflow can
+   stop reminders and send thank-you + review). Owner taps export — nothing
+   leaves the device on its own. */
+function chaserExport(data,todayStr){const s=data.settings||{};
+const byId={};(data.clients||[]).forEach(c=>byId[c.id]=c);
+const invoices=(data.docs||[]).filter(d=>d.type==='invoice'||d.type==='bill')
+.filter(d=>{const c=calc(d);if(c.balance>0)return true;
+const lastPay=(d.payments||[]).map(p=>p.date||'').sort().pop()||'';
+return c.total>0&&lastPay&&daysBetween(lastPay,todayStr)<=45})
+.map(d=>{const c=calc(d),cl=byId[d.clientId]||{};
+return{number:d.number,client:cl.name||'',email:cl.email||'',phone:cl.phone||'',
+language:cl.lang||data.lang||'en',total:c.total,paid:c.paid,balance:c.balance,
+issue:d.issue||'',due:d.due||'',status:statusFor(d),promiseDate:d.promiseDate||'',
+lastReminded:d.lastReminded||'',disputed:!!d.disputed,paused:!!d.paused,optOut:!!d.optOut}})
+.sort((a,b)=>String(a.due).localeCompare(String(b.due)));
+return{version:1,exportedOn:todayStr,business:s.name||'Keep The Workflow',
+reviewLink:s.reviewLink||'',payLink:s.payLink||'',currency:s.currency||'$',invoices}}
+function chaserCsv(exp){return toCsv(
+['number','client','email','phone','language','total','paid','balance','issue','due','status','promiseDate','lastReminded','disputed','paused','optOut'],
+exp.invoices.map(i=>[i.number,i.client,i.email,i.phone,i.language,i.total,i.paid,i.balance,i.issue,i.due,i.status,i.promiseDate,i.lastReminded,i.disputed?1:'',i.paused?1:'',i.optOut?1:'']))}
+if(typeof module!=='undefined')module.exports={calc,isOverdue,needsReminder,nextNumber,I18N,PREFIX,catalogLine,lineAmount,statusFor,nextRecurring,addDays,reportTotals,makePdf,parseTags,clientMatchesTags,clampRating,periodRange,toCsv,parseCsv,sortJobs,markupPrice,daysBetween,lateFee,reminderLevel,agingBuckets,taxByRate,cashForecast,progressItems,estimateFollowUps,amountInWords,crc32,makeZip,makeIcs,icsEscape,chaserExport,chaserCsv};
 
 if(typeof document!=='undefined'){
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -886,6 +911,10 @@ a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
 const doExport=()=>{db.settings.lastBackup=today();localStorage.setItem('ktw-invoice-v1',JSON.stringify(db));
 download('ktw-invoice-backup.json',new Blob([JSON.stringify(db,null,2)],{type:'application/json'}));render()};
 $('#exportBtn').onclick=doExport;$('#backupBtn').onclick=doExport;
+$('#chaserJsonBtn').onclick=()=>download('ktw-chaser-export.json',
+new Blob([JSON.stringify(chaserExport(db,today()),null,2)],{type:'application/json'}));
+$('#chaserCsvBtn').onclick=()=>download('ktw-chaser-export.csv',
+new Blob([chaserCsv(chaserExport(db,today()))],{type:'text/csv'}));
 $('#importFile').onchange=async e=>{try{const j=JSON.parse(await e.target.files[0].text());
 if(!Array.isArray(j.clients)||!Array.isArray(j.docs))throw 0;
 j.catalog=j.catalog||[];j.expenses=j.expenses||[];j.timeEntries=j.timeEntries||[];j.jobs=j.jobs||[];j.team=j.team||[];j.mileage=j.mileage||[];db=j;save();toast(t().saved)}

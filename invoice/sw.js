@@ -1,5 +1,5 @@
 /* KTW Invoice service worker — offline after first load. Bump VERSION on release. */
-const VERSION='ktw-invoice-v3';
+const VERSION='ktw-invoice-v4';
 const CORE=['.','index.html','style.css','app.js','manifest.json','icon.svg',
  'icon-192.png','icon-512.png','icon-maskable-512.png','apple-touch-icon.png','favicon-32.png'];
 self.addEventListener('install',e=>{e.waitUntil(
