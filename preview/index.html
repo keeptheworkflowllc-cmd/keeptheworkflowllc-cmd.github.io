@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Keep The Workflow — Website Rework Preview (Draft)</title>
+<link rel="canonical" href="https://keeptheworkflow.com/preview/">
+<meta property="og:title" content="Keep The Workflow — Preview">
+<meta property="og:description" content="Stop renting your workflow. Own it once.">
+<meta property="og:url" content="https://keeptheworkflow.com/preview/">
+<meta property="og:image" content="https://keeptheworkflow.com/assets/owner-portrait.jpg">
+<meta name="robots" content="noindex,nofollow">
+<style>
+:root{--bg:#05070d;--panel:#0b1120;--panel2:#0e1730;--blue:#2f7bff;--cyan:#57c8ff;--text:#eef4ff;--muted:#a9b8d4;--line:#1d2c4d}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.55}
+a{color:var(--cyan)}header{position:sticky;top:0;background:rgba(5,7,13,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);z-index:10}
+.nav{max-width:1100px;margin:auto;display:flex;gap:18px;align-items:center;padding:14px 20px;flex-wrap:wrap}
+.logo{font-weight:800;font-size:20px;color:var(--text);text-decoration:none}.logo span{color:var(--blue)}
+.nav nav{display:flex;gap:16px;flex-wrap:wrap;margin-left:auto}.nav nav a{color:var(--muted);text-decoration:none;font-size:15px}
+.lang{margin-left:8px}.lang button{background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:999px;padding:7px 14px;cursor:pointer;font-weight:700}
+.lang button.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.wrap{max-width:1100px;margin:auto;padding:0 20px}
+.hero{padding:72px 0 56px;background:radial-gradient(700px 380px at 80% 0%,rgba(47,123,255,.28),transparent 60%)}
+.eyebrow{color:var(--cyan);font-weight:700;letter-spacing:.04em;text-transform:uppercase;font-size:13px}
+h1{font-size:clamp(36px,6vw,62px);line-height:1.05;margin:14px 0}h1 em{color:var(--blue);font-style:normal}
+h2{font-size:clamp(28px,4vw,40px);margin:0 0 14px}h3{margin:0 0 8px}
+.lead{font-size:19px;color:var(--muted);max-width:720px}
+.btns{display:flex;gap:14px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-block;padding:14px 24px;border-radius:12px;font-weight:800;text-decoration:none}
+.btn.primary{background:var(--blue);color:#fff}.btn.ghost{border:1px solid var(--blue);color:var(--cyan)}
+section{padding:56px 0;border-top:1px solid var(--line)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin-top:24px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px}
+.card p{color:var(--muted);margin:6px 0}.price{font-size:34px;font-weight:900;color:var(--cyan)}
+.split{display:grid;grid-template-columns:1.2fr .8fr;gap:36px;align-items:center}@media(max-width:820px){.split{grid-template-columns:1fr}}
+.phone{background:linear-gradient(160deg,#0d1834,#060a16);border:1px solid var(--line);border-radius:28px;padding:22px;max-width:340px;margin:auto;box-shadow:0 24px 60px rgba(0,0,0,.5)}
+.phone .row{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px dashed var(--line);color:var(--muted)}
+.phone .total{font-size:26px;font-weight:900;color:var(--text)}.tag{display:inline-block;background:rgba(47,123,255,.18);color:var(--cyan);border-radius:999px;padding:3px 11px;font-size:12px;font-weight:700}
+.combo{background:linear-gradient(140deg,#0a1a3d,#071022);border:1px solid var(--blue);border-radius:20px;padding:30px}
+.math{font-size:clamp(20px,3.4vw,30px);font-weight:900}.math s{color:var(--muted);font-weight:600}
+details{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 20px;margin:10px 0}
+summary{font-weight:800;cursor:pointer}details p{color:var(--muted)}
+footer{padding:36px 0 110px;color:var(--muted);border-top:1px solid var(--line)}
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:24px}.gallery figure{margin:0;background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden}.gallery img{width:100%;height:220px;object-fit:cover;display:block}.gallery figcaption{padding:12px 16px;color:var(--muted)}.owner{width:100%;max-width:420px;border-radius:20px;border:1px solid var(--line);display:block;margin:24px 0}.draftbar{background:#3a2b00;color:#ffd75e;text-align:center;padding:8px;font-weight:700;font-size:14px}
+.sticky{display:none}@media(max-width:768px){.sticky{display:flex;position:fixed;left:0;right:0;bottom:0;background:rgba(5,7,13,.96);border-top:1px solid var(--line);padding:10px 12px calc(10px + env(safe-area-inset-bottom));gap:10px;z-index:20}
+.sticky a{flex:1;text-align:center;padding:13px 4px;border-radius:10px;font-weight:800;text-decoration:none;background:var(--panel2);color:var(--text);min-height:44px}
+.sticky a.mid{background:var(--blue);color:#fff}}
+</style></head><body>
+<div class="draftbar" data-en="DRAFT PREVIEW — homepage unchanged" data-es="VISTA PREVIA — página principal sin cambios">DRAFT PREVIEW — homepage unchanged</div>
+<header><div class="nav">
+<a class="logo" href="/">Keep The <span>Workflow</span></a>
+<nav>
+<a href="#invoice" data-en="Invoice" data-es="Facturación">Invoice</a>
+<a href="#combo" data-en="Killer Combo" data-es="Paquete Killer Combo">Killer Combo</a>
+<a href="#crew" data-en="Crew Flow" data-es="Cuadrilla en Flujo">Crew Flow</a>
+<a href="#story" data-en="Our story" data-es="Nuestra historia">Our story</a>
+<a href="#faq" data-en="FAQ" data-es="Preguntas">FAQ</a>
+<a href="#real-work" data-en="Real work" data-es="Trabajo real">Real work</a>
+<a href="/links">Links</a>
+<a href="/terms" data-en="Terms" data-es="Términos">Terms</a>
+<a href="#contact" data-en="Free 30-minute intro" data-es="Conversación gratis de 30 minutos">Free 30-minute intro</a>
+</nav>
+<div class="lang"><button id="b-en" class="on" onclick="setLang('en')">English</button>
+<button id="b-es" onclick="setLang('es')">Español</button></div>
+</div></header>
+
+<div class="hero" id="top"><div class="wrap">
+<div class="eyebrow" data-en="El Paso businesses. English and Spanish." data-es="Para negocios de El Paso. En inglés y español.">El Paso businesses. English and Spanish.</div>
+<h1 data-en="Stop renting your workflow. Own it once." data-es="Deje de rentar su flujo de trabajo. Cómprelo una vez.">Stop renting your workflow. Own it once.</h1>
+<p class="lead" data-en="Pay for the build, not the bill. Keep The Workflow builds practical workflows around your business and hands over the agreed work. Start with KTW Invoice: premium invoicing for life, with a $99 one-time setup. Optional care and outside service costs are explained separately."
+data-es="Pague por la construcción, no por la mensualidad. Keep The Workflow crea flujos prácticos para su negocio y le entrega el trabajo acordado. Empiece con KTW Invoice: facturación premium de por vida, con configuración de $99 por única vez. El cuidado opcional y los costos de servicios externos se explican por separado.">Pay for the build, not the bill. Keep The Workflow builds practical workflows around your business and hands over the agreed work. Start with KTW Invoice: premium invoicing for life, with a $99 one-time setup. Optional care and outside service costs are explained separately.</p>
+<div class="btns">
+<a class="btn primary" href="https://keeptheworkflow.com/invoice/" data-en="See Invoice in action" data-es="Vea Invoice en acción">See Invoice in action</a>
+<a class="btn ghost" href="https://cal.com/ivan-sanchez-lj51vs/30min" data-en="Book free 30 minutes" data-es="Reserve 30 minutos gratis">Book free 30 minutes</a>
+<a class="btn ghost" href="#contact" data-en="Plan my workflow — free 30 minutes" data-es="Planeemos mi flujo — 30 minutos gratis">Plan my workflow — free 30 minutes</a>
+</div></div></div>
+
+<section id="invoice"><div class="wrap split"><div>
+<span class="tag" data-en="KTW Invoice" data-es="KTW Invoice">KTW Invoice</span>
+<h2 data-en="Premium invoicing. For life." data-es="Facturación premium. De por vida.">Premium invoicing. For life.</h2>
+<p class="lead" data-en="$99 one-time setup. Own it forever, without a $10/week invoice subscription. At $10 per week, 52 weeks would cost $520; the $99 setup is $421 less than that illustrative annual amount."
+data-es="Configuración de $99 por única vez. Es suya para siempre, sin una suscripción de facturación de $10 por semana. A $10 por semana, 52 semanas costarían $520; la configuración de $99 cuesta $421 menos que ese ejemplo anual.">$99 one-time setup. Own it forever, without a $10/week invoice subscription. At $10 per week, 52 weeks would cost $520; the $99 setup is $421 less than that illustrative annual amount.</p>
+<p style="color:var(--muted)" data-en="Invoices, estimates, quotes, receipts, change orders, and credit notes in English or Spanish. Share by email, text, WhatsApp, PDF, or image. Work offline with data on your device; backup files move or restore it. Card payments use your own payment-provider link."
+data-es="Facturas, estimados, cotizaciones, recibos, órdenes de cambio y notas de crédito en inglés o español. Comparta por correo, texto, WhatsApp, PDF o imagen. Trabaje sin conexión con datos en su dispositivo; los respaldos los trasladan o recuperan. Los pagos con tarjeta usan su propio enlace de proveedor.">Invoices, estimates, quotes, receipts, change orders, and credit notes in English or Spanish. Share by email, text, WhatsApp, PDF, or image. Work offline with data on your device; backup files move or restore it. Card payments use your own payment-provider link.</p>
+<div class="btns"><a class="btn primary" href="https://keeptheworkflow.com/invoice/" data-en="Try the demo" data-es="Pruebe la demostración">Try the demo</a></div>
+</div>
+<div class="phone" aria-label="Demo invoice with sample data">
+<span class="tag" data-en="Demo with sample data" data-es="Demostración con datos de ejemplo">Demo with sample data</span>
+<h3 style="margin-top:14px" data-en="Invoice #1042" data-es="Factura #1042">Invoice #1042</h3>
+<div class="row"><span data-en="Water heater install" data-es="Instalación de calentador">Water heater install</span><span>$850.00</span></div>
+<div class="row"><span data-en="Parts" data-es="Materiales">Parts</span><span>$212.50</span></div>
+<div class="row"><span data-en="Tax" data-es="Impuesto">Tax</span><span>$87.66</span></div>
+<div class="row"><span class="total" data-en="Total" data-es="Total">Total</span><span class="total">$1,150.16</span></div>
+<p style="color:var(--muted)" data-en="Send: email · text · WhatsApp · PDF" data-es="Enviar: correo · texto · WhatsApp · PDF">Send: email · text · WhatsApp · PDF</p>
+</div></div></section>
+
+<section id="combo"><div class="wrap"><div class="combo">
+<h2 data-en="Make the invoice. Follow up with a plan." data-es="Prepare la factura. Dé seguimiento con un plan.">Make the invoice. Follow up with a plan.</h2>
+<p class="math">KTW Invoice $99 + <span data-en="Invoice Chaser" data-es="Cobrador Automático">Invoice Chaser</span> $49 = $129 <span data-en="together" data-es="juntos">together</span> <s>$148</s></p>
+<p style="color:var(--muted)" data-en="Friendly reminder on the due date, firmer at +7 days, final at +14, in your client's language. Reminders stop when paid, promised, disputed, or opted out. After payment: thank-you and review request. You get a daily owner summary."
+data-es="Recordatorio amable al vencer, más firme a los 7 días y final a los 14, en el idioma de su cliente. Se detiene cuando se paga, se promete pagar, se disputa o se pide no recibir mensajes. Después del pago: agradecimiento y solicitud de reseña. Usted recibe un resumen diario.">Friendly reminder on the due date, firmer at +7 days, final at +14, in your client's language. Reminders stop when paid, promised, disputed, or opted out. After payment: thank-you and review request. You get a daily owner summary.</p>
+<p style="color:var(--muted)"><strong data-en="The honest connection:" data-es="La conexión, sin sorpresas:">The honest connection:</strong>
+<span data-en="Invoice data stays on your device. You tap an export to give Chaser a JSON/CSV file — not live background sync. Email reminders are free; automatic texts require your own texting service."
+data-es="Los datos de Invoice quedan en su dispositivo. Usted exporta un archivo JSON/CSV para Cobrador; no es sincronización automática. Los recordatorios por correo son gratis; los textos automáticos requieren su propio servicio.">Invoice data stays on your device. You tap an export to give Chaser a JSON/CSV file — not live background sync. Email reminders are free; automatic texts require your own texting service.</span></p>
+<div class="btns"><a class="btn primary" href="https://wa.me/15126868532" data-en="Ask about the $129 combo" data-es="Pregunte por el paquete de $129">Ask about the $129 combo</a></div>
+</div></div></section>
+
+<section id="crew"><div class="wrap">
+<h2 data-en="Crew Flow — day-to-day headaches, handled" data-es="Cuadrilla en Flujo — los pendientes diarios, resueltos">Crew Flow — day-to-day headaches, handled</h2>
+<p class="lead" data-en="Missing supplies? Overdue vehicle checks? Safety forms waiting for a signature? Five everyday needs in one agreed system."
+data-es="¿Faltan materiales? ¿Revisiones de vehículos vencidas? ¿Documentos de seguridad sin firma? Cinco necesidades diarias en un sistema acordado.">Missing supplies? Overdue vehicle checks? Safety forms waiting for a signature? Five everyday needs in one agreed system.</p>
+<div class="grid">
+<div class="card"><h3 data-en="Performance & bonuses" data-es="Rendimiento y bonos">Performance & bonuses</h3><p data-en="Quotas and bonus tracking with written terms." data-es="Metas y bonos con reglas por escrito.">Quotas and bonus tracking with written terms.</p></div>
+<div class="card"><h3 data-en="Safety paperwork" data-es="Documentos de seguridad">Safety paperwork</h3><p data-en="SDS/JHA forms completed on time. Paperwork help, not a compliance guarantee." data-es="Formularios SDS/JHA a tiempo. Ayuda documental, no garantía de cumplimiento.">SDS/JHA forms completed on time. Paperwork help, not a compliance guarantee.</p></div>
+<div class="card"><h3 data-en="QR inventory" data-es="Inventario QR">QR inventory</h3><p data-en="Scan counts instead of guessing what's on the truck." data-es="Conteos por escaneo, sin adivinar qué hay en la troca.">Scan counts instead of guessing what's on the truck.</p></div>
+<div class="card"><h3 data-en="Vehicle checks" data-es="Revisiones de vehículos">Vehicle checks</h3><p data-en="Maintenance checklists with reminders." data-es="Listas de mantenimiento con recordatorios.">Maintenance checklists with reminders.</p></div>
+<div class="card"><h3 data-en="Optional GPS" data-es="GPS opcional">Optional GPS</h3><p data-en="Near-one-time, consent-based, shift-only. Not zero ongoing cost." data-es="Casi pago único, con consentimiento, solo en turno. No es costo cero continuo.">Near-one-time, consent-based, shift-only. Not zero ongoing cost.</p></div>
+</div>
+<div class="grid">
+<div class="card"><div class="price">$750</div><h3>Starter</h3></div>
+<div class="card"><div class="price">$1,250</div><h3>Pro</h3></div>
+<div class="card"><div class="price">$1,750</div><h3>+GPS</h3><p data-en="Plus hardware at cost. Scope confirmed before a quote." data-es="Más equipo al costo. Alcance confirmado antes de cotizar.">Plus hardware at cost. Scope confirmed before a quote.</p></div>
+</div>
+<div class="btns"><a class="btn ghost" href="#contact" data-en="Map my crew's biggest headache — free 30 minutes" data-es="Revisemos el mayor pendiente de su cuadrilla — 30 minutos gratis">Map my crew's biggest headache — free 30 minutes</a></div>
+</div></section>
+
+<section id="story"><div class="wrap">
+<h2 data-en="Built from the workday." data-es="Nace del trabajo diario.">Built from the workday.</h2>
+<p class="lead" data-en="“I ran the maintenance department — this is the system I wished I had.” Keep The Workflow starts with the small things that slow a crew down: missing counts, unfinished checklists, and follow-ups nobody owns."
+data-es="“Estuve a cargo del departamento de mantenimiento; este es el sistema que me hubiera gustado tener.” Keep The Workflow empieza por los detalles que retrasan a una cuadrilla: conteos incompletos, listas pendientes y seguimientos sin responsable.">“I ran the maintenance department — this is the system I wished I had.” Keep The Workflow starts with the small things that slow a crew down: missing counts, unfinished checklists, and follow-ups nobody owns.</p>
+<img class="owner" src="/assets/owner-portrait.jpg" alt="Keep The Workflow owner" loading="lazy">
+<div class="grid">
+<div class="card"><h3 data-en="Appointment reminders" data-es="Recordatorios de citas">Appointment reminders</h3><p data-en="Agree on timing, channels, and who receives them." data-es="Acordemos horarios, canales y destinatarios.">Agree on timing, channels, and who receives them.</p></div>
+<div class="card"><h3 data-en="Review follow-up" data-es="Seguimiento de reseñas">Review follow-up</h3><p data-en="Ask for feedback after completed work, preferences respected." data-es="Pida comentarios al terminar, respetando preferencias.">Ask for feedback after completed work, preferences respected.</p></div>
+<div class="card"><h3 data-en="Optional Care Plan" data-es="Plan de Cuidado opcional">Optional Care Plan</h3><p data-en="Maintenance and support agreed separately. No automatic enrollment." data-es="Mantenimiento y soporte por separado. Sin inscripción automática.">Maintenance and support agreed separately. No automatic enrollment.</p></div>
+</div></div></section>
+
+<section id="real-work"><div class="wrap">
+<h2 data-en="Real work. Real tradesman." data-es="Trabajo real. Oficio real.">Real work. Real tradesman.</h2>
+<p class="lead" data-en="Photos from the workday — equipment, plumbing, appliances, and field work around El Paso." data-es="Fotos del trabajo diario: equipo, plomería, electrodomésticos y trabajo de campo en El Paso.">Photos from the workday — equipment, plumbing, appliances, and field work around El Paso.</p>
+<div class="gallery">
+<figure><img src="/assets/gallery-skid-steer.jpg" alt="Skid steer work" loading="lazy"><figcaption data-en="Skid steer work" data-es="Trabajo con minicargadora">Skid steer work</figcaption></figure>
+<figure><img src="/assets/gallery-blue-tank.jpg" alt="Tank work" loading="lazy"><figcaption data-en="Tank work" data-es="Trabajo en tanques">Tank work</figcaption></figure>
+<figure><img src="/assets/gallery-frac-tanks.jpg" alt="Field tanks" loading="lazy"><figcaption data-en="Field tanks" data-es="Tanques de campo">Field tanks</figcaption></figure>
+<figure><img src="/assets/gallery-kitchen-sink.jpg" alt="Kitchen sink repair" loading="lazy"><figcaption data-en="Kitchen sink repair" data-es="Reparación de fregadero">Kitchen sink repair</figcaption></figure>
+<figure><img src="/assets/gallery-trench-pvc.jpg" alt="Trench and PVC" loading="lazy"><figcaption data-en="Trench and PVC" data-es="Zanja y PVC">Trench and PVC</figcaption></figure>
+<figure><img src="/assets/gallery-appliance-repair.jpg" alt="Appliance repair" loading="lazy"><figcaption data-en="Appliance repair" data-es="Reparación de electrodomésticos">Appliance repair</figcaption></figure>
+</div></div></section>
+
+<section id="faq"><div class="wrap">
+<h2 data-en="Questions" data-es="Preguntas frecuentes">Questions</h2>
+<details><summary data-en="What does $99 buy?" data-es="¿Qué compro por $99?">What does $99 buy?</summary>
+<p data-en="One-time KTW Invoice setup and the own-forever offer. Scope, ownership, support, and update terms confirmed before purchase."
+data-es="Configuración de KTW Invoice por única vez y la oferta de tenerla para siempre. Alcance, propiedad, soporte y actualizaciones se confirman antes de comprar.">One-time KTW Invoice setup and the own-forever offer. Scope, ownership, support, and update terms confirmed before purchase.</p></details>
+<details><summary data-en="Does Chaser read my device automatically?" data-es="¿Cobrador lee mi dispositivo automáticamente?">Does Chaser read my device automatically?</summary>
+<p data-en="No. You provide a JSON/CSV export and keep payment/reply status current."
+data-es="No. Usted entrega un archivo JSON/CSV y mantiene al día pagos y respuestas.">No. You provide a JSON/CSV export and keep payment/reply status current.</p></details>
+<details><summary data-en="Does it work offline?" data-es="¿Funciona sin conexión?">Does it work offline?</summary>
+<p data-en="Invoice works offline with device-held data. Sending and connected workflows need connectivity."
+data-es="Invoice funciona sin conexión con datos en el equipo. Envíos y flujos conectados necesitan conexión.">Invoice works offline with device-held data. Sending and connected workflows need connectivity.</p></details>
+<details><summary data-en="Can I text the call number?" data-es="¿Puedo mandar texto al número de llamadas?">Can I text the call number?</summary>
+<p data-en="No. Call (915) 308-8954 for the EN/ES AI receptionist. For messages use WhatsApp +1 (512) 686-8532."
+data-es="No. Llame al (915) 308-8954 para la recepcionista de IA EN/ES. Para mensajes use WhatsApp +1 (512) 686-8532.">No. Call (915) 308-8954 for the EN/ES AI receptionist. For messages use WhatsApp +1 (512) 686-8532.</p></details>
+</div></section>
+
+<section id="contact"><div class="wrap">
+<h2 data-en="One workflow. One free 30-minute intro." data-es="Un flujo de trabajo. Una conversación gratis de 30 minutos.">One workflow. One free 30-minute intro.</h2>
+<p class="lead" data-en="Tell us what keeps getting missed. Call (915) 308-8954 — AI receptionist, English/Spanish, calls only. WhatsApp +1 (512) 686-8532."
+data-es="Cuéntenos qué pendiente se repite. Llame al (915) 308-8954 — recepcionista de IA en inglés/español, solo llamadas. WhatsApp +1 (512) 686-8532.">Tell us what keeps getting missed. Call (915) 308-8954 — AI receptionist, English/Spanish, calls only. WhatsApp +1 (512) 686-8532.</p>
+<div class="btns">
+<a class="btn primary" href="tel:+19153088954" data-en="Call (915) 308-8954" data-es="Llamar (915) 308-8954">Call (915) 308-8954</a>
+<a class="btn ghost" href="https://wa.me/15126868532">WhatsApp</a>
+<a class="btn ghost" href="https://cal.com/ivan-sanchez-lj51vs/30min" data-en="Book on Cal" data-es="Reservar en Cal">Book on Cal</a>
+<a class="btn ghost" href="mailto:contact@keeptheworkflow.com">contact@keeptheworkflow.com</a>
+<a class="btn ghost" href="https://payhip.com/KeepTheWorkflow" data-en="Template store" data-es="Tienda de plantillas">Template store</a>
+</div></div></section>
+
+<footer><div class="wrap">Keep The Workflow · El Paso · English / Español<br>
+<span data-en="Keep the work flowing." data-es="Que el trabajo fluya.">Keep the work flowing.</span><br>
+<a href="/">Home</a> · <a href="/invoice/">KTW Invoice</a> · <a href="/links">Links</a> · <a href="/terms">Terms</a></div></footer>
+
+<div class="sticky">
+<a href="tel:+19153088954" data-en="Call" data-es="Llamar">Call</a>
+<a class="mid" href="https://wa.me/15126868532">WhatsApp</a>
+<a href="#contact" data-en="Free intro" data-es="Conversación gratis">Free intro</a>
+</div>
+<script>
+function setLang(l){document.documentElement.lang=l;
+document.querySelectorAll('[data-en]').forEach(e=>{e.textContent=e.dataset[l]});
+document.getElementById('b-en').classList.toggle('on',l==='en');
+document.getElementById('b-es').classList.toggle('on',l==='es');}
+</script>
+<script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "efe8c7a234da4060a2eea9f12a964d8b"}'></script>
+</body></html>
