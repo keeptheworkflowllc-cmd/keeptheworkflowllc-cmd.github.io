@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#05070d"><title>KTW Invoice — Keep The Workflow</title>
+<meta name="description" content="KTW Invoice — free bilingual invoicing by Keep The Workflow. Own it once, no monthly bill.">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="KTW Invoice">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="style.css"></head>
+<body>
+<header class="top"><div class="brand"><div class="logo">K</div><div><strong>KTW Invoice</strong><small>Keep The Workflow · <span data-i="tag"></span></small></div></div>
+<div class="topbtns"><button id="installBtn" class="primary" data-i="installApp" hidden></button><button id="langBtn" class="ghost">ES</button><button id="backupBtn" class="ghost" data-i="backup"></button></div></header>
+<main>
+<section class="cards" id="stats"></section>
+<nav class="tabs" id="tabs">
+<button data-tab="docs" class="on" data-i="documents"></button><button data-tab="items" data-i="catalog"></button>
+<button data-tab="clients" data-i="clients"></button><button data-tab="jobs" data-i="jobs"></button><button data-tab="time" data-i="time"></button>
+<button data-tab="expenses" data-i="expenses"></button><button data-tab="reports" data-i="reports"></button>
+<button data-tab="reminders"><span data-i="reminders"></span> <b id="remCount"></b></button>
+<button data-tab="settings" data-i="settings"></button></nav>
+
+<section id="tab-docs">
+<div class="row wrap"><input id="search" class="grow" data-ph="search">
+<select id="filter"><option value="all"></option><option value="invoice"></option><option value="estimate"></option><option value="receipt"></option><option value="quote"></option><option value="bill"></option><option value="proforma"></option><option value="workorder"></option><option value="changeorder"></option><option value="creditnote"></option><option value="unpaid"></option><option value="paid"></option><option value="overdue"></option></select>
+<select id="newType"><option value="invoice"></option><option value="estimate"></option><option value="receipt"></option><option value="quote"></option><option value="bill"></option><option value="proforma"></option><option value="workorder"></option><option value="changeorder"></option><option value="creditnote"></option></select>
+<button id="newDoc" class="primary" data-i="create"></button></div>
+<div id="docList" class="list"></div></section>
+
+<section id="tab-items" hidden>
+<div class="row wrap"><input id="itemSearch" class="grow" data-ph="searchItems"><button id="exportItems" class="ghost" data-i="exportCsvShort"></button>
+<label class="ghost filebtn"><span data-i="importCsv"></span><input id="importItems" type="file" accept=".csv,text/csv" hidden></label>
+<button id="newCatalog" class="primary" data-i="newItem"></button></div>
+<p class="muted" data-i="catalogHelp"></p><div id="catalogList" class="list"></div></section>
+
+<section id="tab-clients" hidden>
+<div class="row wrap"><input id="clientSearch" class="grow" data-ph="searchClients">
+<button id="importContact" class="ghost" data-i="fromContacts"></button>
+<button id="exportClients" class="ghost" data-i="exportCsvShort"></button>
+<label class="ghost filebtn"><span data-i="importCsv"></span><input id="importClients" type="file" accept=".csv,text/csv" hidden></label>
+<button id="newClient" class="primary" data-i="newClient"></button></div>
+<div class="row wrap" id="tagFilters"></div>
+<div id="clientList" class="list"></div></section>
+
+<section id="tab-jobs" hidden>
+<div class="row wrap"><input id="jobSearch" class="grow" data-ph="searchJobs">
+<select id="jobFilter"><option value="all"></option><option value="scheduled"></option><option value="inProgress"></option><option value="done"></option><option value="cancelled"></option></select>
+<button id="calExport" class="ghost" data-i="calendarExport"></button><button id="newJob" class="primary" data-i="newJob"></button></div>
+<div id="jobList" class="list"></div></section>
+
+<section id="tab-time" hidden><div class="panel">
+<h2 data-i="time"></h2>
+<div class="grid2"><label><span data-i="client"></span><select id="timerClient"></select></label>
+<label><span data-i="project"></span><input id="timerProject"></label>
+<label><span data-i="rate"></span><input id="timerRate" type="number" step="0.01" min="0" value="0"></label>
+<label><span data-i="manualHours"></span><input id="manualHours" type="number" step="0.01" min="0" value="0"></label></div>
+<div class="row wrap"><button id="timerBtn" class="primary" data-i="startTimer"></button><b id="timerClock">00:00:00</b>
+<button id="manualTime" class="ghost" data-i="addManual"></button></div>
+<div id="timeList" class="list"></div>
+<h3 data-i="mileage"></h3><p class="muted" data-i="mileageHelp"></p>
+<div class="grid2"><label><span data-i="client"></span><select id="mileClient"></select></label>
+<label><span data-i="purpose"></span><input id="milePurpose"></label>
+<label><span data-i="miles"></span><input id="mileMiles" type="number" step="0.1" min="0" value="0"></label>
+<label><span data-i="mileageRate"></span><input id="mileRate" type="number" step="0.001" min="0" value="0"></label></div>
+<div class="row wrap"><button id="addMileage" class="primary" data-i="addMileage"></button><b id="mileTotal"></b></div>
+<div id="mileList" class="list"></div></div></section>
+
+<section id="tab-expenses" hidden>
+<div class="row wrap"><input id="expSearch" class="grow" data-ph="searchExpenses"><button id="newExpense" class="primary" data-i="newExpense"></button></div>
+<div id="expStats" class="cards"></div><div id="expenseList" class="list"></div></section>
+
+<section id="tab-reports" hidden><div class="panel">
+<h2 data-i="reports"></h2>
+<div class="grid2"><label><span data-i="period"></span><select id="repPeriod">
+<option value="week"></option><option value="month" selected></option><option value="quarter"></option>
+<option value="year"></option><option value="lifetime"></option><option value="custom"></option></select></label>
+<label><span data-i="from"></span><input id="repFrom" type="date"></label>
+<label><span data-i="to"></span><input id="repTo" type="date"></label></div>
+<div id="reportBody"></div>
+<div class="row wrap"><button id="repCsv" class="ghost" data-i="exportCsv"></button>
+<button id="expCsv" class="ghost" data-i="exportExpenses"></button><button id="acctZip" class="ghost" data-i="accountantPack"></button></div></div></section>
+
+<section id="tab-reminders" hidden><p class="muted" data-i="remHelp"></p><div id="remList" class="list"></div><h3 data-i="estFollowUp"></h3><div id="estList" class="list"></div><h3 data-i="unbilled"></h3><div id="unbilledList" class="list"></div></section>
+
+<section id="tab-settings" hidden><div class="panel">
+<h2 data-i="business"></h2>
+<label><span data-i="bizName"></span><input id="setName"></label>
+<div class="grid2"><label><span data-i="phone"></span><input id="setPhone"></label>
+<label><span data-i="email"></span><input id="setEmail"></label></div>
+<label><span data-i="address"></span><input id="setAddr"></label>
+<div class="grid2"><label><span data-i="taxRate"></span><input id="setTax" type="number" step="0.01" min="0"></label>
+<label><span data-i="currency"></span><input id="setCurrency" maxlength="4"></label>
+<label><span data-i="template"></span><select id="setTemplate"><option value="classic">Classic</option><option value="modern">Modern</option><option value="minimal">Minimal</option><option value="bold">Bold</option></select></label>
+<label><span data-i="brandColor"></span><input id="setColor" type="color"></label></div>
+<label><span data-i="payInfo"></span><textarea id="setPayInfo" rows="2"></textarea></label>
+<div class="grid2"><label><span data-i="reviewLink"></span><input id="setReviewLink" placeholder="Google review link"></label>
+<label><span data-i="licenseInfo"></span><input id="setLicense" placeholder="License / insurance #"></label>
+<label><span data-i="lateFeeRate"></span><input id="setLateRate" type="number" step="0.01" min="0" value="0"></label>
+<label><span data-i="lateFeeGrace"></span><input id="setLateGrace" type="number" step="1" min="0" value="0"></label></div>
+<p class="muted" data-i="lateFeeHelp"></p><p class="muted" id="backupAge"></p>
+<div class="grid2"><label><span data-i="mxnRate"></span><input id="setMxn" type="number" step="0.01" min="0" value="0"></label></div>
+<div class="grid2"><label><span data-i="payLink"></span><input id="setPayLink" placeholder="Stripe / PayPal link"></label>
+<label><span data-i="logo"></span><input id="setLogo" type="file" accept="image/*"></label></div>
+<div class="row wrap"><img id="logoPreview" alt="" style="max-height:56px;border-radius:8px">
+<button id="genLogo" class="ghost" data-i="genLogo"></button></div>
+<h3 data-i="signature"></h3><canvas id="sigPad" width="640" height="180" class="sigpad"></canvas>
+<div class="row wrap"><button id="clearSig" class="ghost" data-i="clear"></button></div>
+<div class="row wrap"><button id="saveSettings" class="primary" data-i="save"></button>
+<button id="exportBtn" class="ghost" data-i="export"></button>
+<label class="ghost filebtn"><span data-i="import"></span><input id="importFile" type="file" accept=".json" hidden></label>
+<button id="csvBtn" class="ghost">CSV</button><button id="demoBtn" class="ghost" data-i="demo"></button>
+<button id="notifyBtn" class="ghost" data-i="notify"></button></div>
+<h3 data-i="team"></h3><p class="muted" data-i="teamHelp"></p>
+<div class="row wrap"><input id="teamName" class="grow" data-ph="teamNamePh"><input id="teamRole" data-ph="teamRolePh">
+<button id="addTeam" class="ghost" data-i="addTeam"></button></div><div id="teamList" class="list"></div>
+<p class="muted" data-i="privacy"></p></div></section>
+</main>
+
+<dialog id="docDlg"><form method="dialog" id="docForm">
+<h2 id="docTitle"></h2>
+<div class="grid2"><label><span data-i="type"></span><select id="dType">
+<option value="invoice"></option><option value="estimate"></option><option value="receipt"></option><option value="quote"></option><option value="bill"></option><option value="proforma"></option><option value="workorder"></option><option value="changeorder"></option><option value="creditnote"></option></select></label>
+<label><span data-i="number"></span><input id="dNumber"></label>
+<label><span data-i="client"></span><select id="dClient"></select></label>
+<label><span data-i="status"></span><select id="dStatus"><option>draft</option><option>sent</option><option>viewed</option><option>partial</option><option>paid</option><option>accepted</option><option>declined</option></select></label>
+<label><span data-i="headline"></span><input id="dHeadline"></label>
+<label><span>PO #</span><input id="dPo"></label>
+<label><span data-i="issue"></span><input id="dIssue" type="date"></label>
+<label><span data-i="due"></span><input id="dDue" type="date"></label>
+<label><span data-i="terms"></span><select id="dTerms"><option value="">—</option><option value="0"></option><option value="7"></option><option value="14"></option><option value="30"></option><option value="45"></option></select></label></div>
+<h3 data-i="items"></h3>
+<div class="row wrap"><select id="catalogPick" class="grow"></select>
+<button type="button" id="addCatalog" class="ghost" data-i="addFromCatalog"></button>
+<button type="button" id="voiceBtn" class="ghost" data-i="voice"></button></div>
+<div class="linehead"><span data-i="desc"></span><span data-i="qty"></span><span data-i="rate"></span><span data-i="discPct"></span><span data-i="cost"></span><span data-i="taxable"></span><span></span></div>
+<div id="items"></div>
+<button type="button" id="addItem" class="ghost" data-i="addItem"></button>
+<div class="grid2"><label><span data-i="discount"></span><input id="dDiscount" type="number" step="0.01" min="0" value="0"></label>
+<label><span data-i="taxRate"></span><input id="dTax" type="number" step="0.01" min="0"></label>
+<label><span data-i="withholding"></span><input id="dWithhold" type="number" step="0.01" min="0" value="0"></label>
+<label><span data-i="deposit"></span><input id="dDeposit" type="number" step="0.01" min="0" value="0"></label>
+<label><span data-i="recurring"></span><select id="dRecurring"><option value="">—</option><option value="weekly"></option><option value="biweekly"></option><option value="monthly"></option><option value="quarterly"></option><option value="yearly"></option></select></label>
+<label><span data-i="payLink"></span><input id="dPayLink" placeholder="Stripe / PayPal"></label></div>
+<label><span data-i="photos"></span><input id="dPhotos" type="file" accept="image/*" multiple></label>
+<div id="photoPrev" class="row wrap"></div>
+<div class="row wrap"><span class="muted" data-i="insertTerms"></span>
+<button type="button" class="chip" data-tpl="pay"></button><button type="button" class="chip" data-tpl="warranty"></button><button type="button" class="chip" data-tpl="estimate"></button></div>
+<label><span data-i="notes"></span><textarea id="dNotes" rows="3"></textarea></label>
+<div id="dTotals" class="totals"></div>
+<div class="row end wrap"><button type="button" class="ghost" data-close data-i="cancel"></button>
+<button type="button" id="deleteDoc" class="danger" data-i="delete"></button>
+<button type="submit" class="primary" data-i="save"></button></div></form></dialog>
+
+<dialog id="catalogDlg"><form method="dialog" id="catalogForm"><h2 data-i="catalogItem"></h2>
+<label><span data-i="name"></span><input id="kName" required></label>
+<label><span data-i="desc"></span><input id="kDesc"></label>
+<div class="grid2"><label><span data-i="setPrice"></span><input id="kPrice" type="number" step="0.01" min="0" required></label>
+<label><span data-i="unit"></span><input id="kUnit" placeholder="hr / ea / job"></label>
+<label><span data-i="taxRateOpt"></span><input id="kTax" type="number" step="0.01" min="0"></label>
+<label class="check"><input id="kTaxable" type="checkbox" checked> <span data-i="taxable"></span></label>
+<label><span data-i="cost"></span><input id="kCost" type="number" step="0.01" min="0" value="0"></label>
+<label><span data-i="markup"></span><input id="kMarkup" type="number" step="0.01" min="0" value="0"></label></div>
+<p class="muted" id="kMargin"></p>
+<div class="row end"><button type="button" class="ghost" data-close data-i="cancel"></button>
+<button type="button" id="deleteCatalog" class="danger" data-i="delete"></button>
+<button type="submit" class="primary" data-i="save"></button></div></form></dialog>
+
+<dialog id="clientDlg"><form method="dialog" id="clientForm"><h2 data-i="client"></h2>
+<label><span data-i="name"></span><input id="cName" required></label>
+<div class="grid2"><label><span data-i="phone"></span><input id="cPhone" type="tel"></label>
+<label><span data-i="email"></span><input id="cEmail" type="email"></label></div>
+<label><span data-i="address"></span><input id="cAddr"></label>
+<div class="grid2"><label><span data-i="company"></span><input id="cCompany"></label>
+<label><span data-i="idNumber"></span><input id="cIdNumber"></label>
+<label><span data-i="fax"></span><input id="cFax"></label>
+<label><span data-i="rating"></span><select id="cRating"><option value="0">☆☆☆☆☆</option><option value="1">★☆☆☆☆</option><option value="2">★★☆☆☆</option><option value="3">★★★☆☆</option><option value="4">★★★★☆</option><option value="5">★★★★★</option></select></label></div>
+<div class="grid2"><label><span data-i="prefLang"></span><select id="cLang"><option value="">—</option><option value="en">English</option><option value="es">Español</option></select></label>
+<label class="check"><input id="cTaxExempt" type="checkbox"> <span data-i="taxExempt"></span></label></div>
+<label><span data-i="tags"></span><input id="cTags" placeholder="New Client, Ongoing, Recurrent"></label>
+<label><span data-i="notes"></span><textarea id="cNotes" rows="2"></textarea></label>
+<div id="clientTotals" class="muted"></div>
+<div class="row end wrap"><button type="button" class="ghost" data-close data-i="cancel"></button>
+<button type="button" id="statementBtn" class="ghost" data-i="statement"></button>
+<button type="button" id="deleteClient" class="danger" data-i="delete"></button>
+<button type="submit" class="primary" data-i="save"></button></div></form></dialog>
+
+<dialog id="jobDlg"><form method="dialog" id="jobForm"><h2 data-i="job"></h2>
+<label><span data-i="jobTitle"></span><input id="jTitle" required></label>
+<div class="grid2"><label><span data-i="client"></span><select id="jClient"></select></label>
+<label><span data-i="status"></span><select id="jStatus"><option value="scheduled"></option><option value="inProgress"></option><option value="done"></option><option value="cancelled"></option></select></label>
+<label><span data-i="date"></span><input id="jDate" type="date" required></label>
+<label><span data-i="startTime"></span><input id="jTime" type="time"></label>
+<label><span data-i="durationHrs"></span><input id="jDuration" type="number" step="0.25" min="0" value="1"></label>
+<label><span data-i="assignedTo"></span><select id="jAssignee"></select></label></div>
+<label><span data-i="address"></span><input id="jAddress"></label>
+<label><span data-i="notes"></span><textarea id="jNotes" rows="2"></textarea></label>
+<div class="row end wrap"><button type="button" class="ghost" data-close data-i="cancel"></button>
+<button type="button" id="deleteJob" class="danger" data-i="delete"></button>
+<button type="submit" class="primary" data-i="save"></button></div></form></dialog>
+
+<dialog id="expenseDlg"><form method="dialog" id="expenseForm"><h2 data-i="expense"></h2>
+<label><span data-i="vendor"></span><input id="eVendor" required></label>
+<div class="grid2"><label><span data-i="amount"></span><input id="eAmount" type="number" step="0.01" min="0" required></label>
+<label><span data-i="date"></span><input id="eDate" type="date"></label>
+<label><span data-i="category"></span><input id="eCategory" list="catList"><datalist id="catList">
+<option>Materials</option><option>Fuel</option><option>Tools</option><option>Subcontractor</option><option>Fees</option><option>Other</option></datalist></label>
+<label><span data-i="client"></span><select id="eClient"></select></label></div>
+<label><span data-i="receiptPhoto"></span><input id="ePhoto" type="file" accept="image/*" capture="environment"></label>
+<div id="expPhotoPrev"></div>
+<label class="check"><input id="eBillable" type="checkbox"> <span data-i="billable"></span></label>
+<label><span data-i="notes"></span><textarea id="eNotes" rows="2"></textarea></label>
+<div class="row end"><button type="button" class="ghost" data-close data-i="cancel"></button>
+<button type="button" id="deleteExpense" class="danger" data-i="delete"></button>
+<button type="submit" class="primary" data-i="save"></button></div></form></dialog>
+
+<dialog id="viewDlg"><div id="printArea"></div>
+<div class="panel noprint" id="payPanel"><h3 data-i="payments"></h3><div id="payList"></div>
+<div class="row wrap"><input id="payAmount" type="number" step="0.01" min="0">
+<select id="payMethod"><option value="cash"></option><option value="card"></option><option value="check"></option><option value="transfer"></option><option value="paypal">PayPal</option><option value="stripe">Stripe</option><option value="other"></option></select>
+<input id="payDate" type="date"><button id="addPayment" class="primary" data-i="recordPayment"></button></div></div>
+<div class="row wrap noprint"><button class="ghost" data-close data-i="close"></button>
+<button id="editBtn" class="ghost" data-i="edit"></button>
+<button id="dupBtn" class="ghost" data-i="duplicate"></button>
+<button id="pdfBtn" class="primary" data-i="pdfDownload"></button>
+<button id="printBtn" class="ghost" data-i="print"></button>
+<button id="shareBtn" class="ghost" data-i="share"></button>
+<button id="smsBtn" class="ghost" data-i="text"></button>
+<button id="waBtn" class="ghost">WhatsApp</button><button id="mailBtn" class="ghost">Email</button>
+<button id="receiptBtn" class="ghost" data-i="receipt"></button>
+<button id="signBtn" class="ghost" data-i="sign"></button>
+<button id="remindBtn" class="ghost" data-i="remind"></button><button id="convertBtn" class="ghost" data-i="convert"></button>
+<button id="paidBtn" class="ghost" data-i="markPaid"></button>
+<button id="progressBtn" class="ghost" data-i="billProgress"></button>
+<button id="lateBtn" class="ghost" data-i="addLateFee"></button>
+<button id="reviewBtn" class="ghost" data-i="askReview"></button>
+<button id="imageBtn" class="ghost" data-i="downloadImage"></button></div></dialog>
+
+<dialog id="signDlg"><h2 data-i="sign"></h2>
+<label><span data-i="name"></span><input id="signName"></label>
+<canvas id="clientSigPad" width="640" height="200" class="sigpad"></canvas>
+<div class="row end"><button class="ghost" data-close data-i="cancel"></button>
+<button id="clearClientSig" class="ghost" data-i="clear"></button>
+<button id="saveSign" class="primary" data-i="save"></button></div></dialog>
+
+<div id="toast"></div>
+<script src="app.js"></script></body></html>
