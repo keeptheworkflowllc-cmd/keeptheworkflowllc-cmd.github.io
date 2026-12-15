@@ -46,6 +46,7 @@ footer{padding:36px 0 110px;color:var(--muted);border-top:1px solid var(--line)}
 .sticky{display:none}@media(max-width:768px){.sticky{display:flex;position:fixed;left:0;right:0;bottom:0;background:rgba(5,7,13,.96);border-top:1px solid var(--line);padding:10px 12px calc(10px + env(safe-area-inset-bottom));gap:10px;z-index:20}
 .sticky a{flex:1;text-align:center;padding:13px 4px;border-radius:10px;font-weight:800;text-decoration:none;background:var(--panel2);color:var(--text);min-height:44px}
 .sticky a.mid{background:var(--blue);color:#fff}}
+@media(max-width:768px){.wa-float{bottom:calc(84px + env(safe-area-inset-bottom)) !important}}
 </style><script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -138,6 +139,26 @@ footer{padding:36px 0 110px;color:var(--muted);border-top:1px solid var(--line)}
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Ivan Sanchez",
+  "jobTitle": "Owner, Keep The Workflow",
+  "worksFor": {
+    "@type": "ProfessionalService",
+    "name": "Keep The Workflow",
+    "url": "https://keeptheworkflow.com/"
+  },
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "El Paso",
+    "addressRegion": "TX",
+    "addressCountry": "US"
+  },
+  "url": "https://keeptheworkflow.com/"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
   "@type": "FAQPage",
   "mainEntity": [
     {
@@ -207,6 +228,7 @@ data-es="Sin rodeos sobre los $99 al mes: todo lo demás que construimos es pago
 <a class="btn ghost" href="/missed-call-text-back-el-paso/" data-en="How text-back works" data-es="Cómo funciona">How text-back works</a>
 <a class="btn ghost" href="https://cal.com/ivan-sanchez-lj51vs/30min" data-en="Book free 30 minutes" data-es="Reserve 30 minutos gratis">Book free 30 minutes</a>
 </div>
+<p style="margin-top:16px"><a href="/missed-call-checklist/" data-en="Free: the Missed-Call Money Checklist — count what missed calls cost you" data-es="Gratis: la lista del dinero perdido en llamadas — cuente cuánto le cuestan">Free: the Missed-Call Money Checklist — count what missed calls cost you</a></p>
 <p style="margin-top:20px" data-en="— Ivan Sanchez, El Paso. I build it and I answer the phone. My guarantee: if it doesn't text back your missed call on test day, you don't pay the setup."
 data-es="— Ivan Sanchez, El Paso. Yo lo instalo y yo contesto el teléfono. Mi garantía: si no responde por texto a su llamada perdida el día de la prueba, usted no paga la instalación.">— Ivan Sanchez, El Paso. I build it and I answer the phone. My guarantee: if it doesn't text back your missed call on test day, you don't pay the setup.</p>
 <p style="color:var(--muted)" data-en="Prefer to hear it first? Call the AI assistant at (915) 308-8954 — demo call only, that line cannot receive texts."
@@ -351,7 +373,7 @@ document.getElementById('b-es').classList.toggle('on',l==='es');}
 <script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "efe8c7a234da4060a2eea9f12a964d8b"}'></script>
 
 <!-- KTW WhatsApp float button -->
-<a href="https://wa.me/19153088950?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20automatizaci%C3%B3n%20para%20mi%20negocio%20%2F%20Hi%2C%20I%27d%20like%20info%20about%20automation%20for%20my%20business"
+<a class="wa-float" href="https://wa.me/19153088950?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20automatizaci%C3%B3n%20para%20mi%20negocio%20%2F%20Hi%2C%20I%27d%20like%20info%20about%20automation%20for%20my%20business"
    target="_blank" rel="noopener" aria-label="Chat on WhatsApp"
    style="position:fixed;right:18px;bottom:18px;z-index:9999;background:#1d4ed8;color:#fff;font-family:inherit;font-weight:600;padding:12px 18px;border-radius:999px;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.35)">
   WhatsApp
