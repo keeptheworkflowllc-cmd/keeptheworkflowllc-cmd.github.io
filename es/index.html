@@ -46,6 +46,7 @@ footer{padding:36px 0 110px;color:var(--muted);border-top:1px solid var(--line)}
 .sticky{display:none}@media(max-width:768px){.sticky{display:flex;position:fixed;left:0;right:0;bottom:0;background:rgba(5,7,13,.96);border-top:1px solid var(--line);padding:10px 12px calc(10px + env(safe-area-inset-bottom));gap:10px;z-index:20}
 .sticky a{flex:1;text-align:center;padding:13px 4px;border-radius:10px;font-weight:800;text-decoration:none;background:var(--panel2);color:var(--text);min-height:44px}
 .sticky a.mid{background:var(--blue);color:#fff}}
+@media(max-width:768px){.wa-float{bottom:calc(84px + env(safe-area-inset-bottom)) !important}}
 </style>
 <script type="application/ld+json">
 {
@@ -76,6 +77,26 @@ footer{padding:36px 0 110px;color:var(--muted);border-top:1px solid var(--line)}
     { "@type": "Offer", "name": "Paquete Killer Combo (KTW Invoice + Cobrador Automático)", "price": "129", "priceCurrency": "USD" },
     { "@type": "Offer", "name": "Plantillas de automatización", "description": "Plantillas listas, $19–$99 cada una.", "price": "19", "priceCurrency": "USD", "url": "https://keeptheworkflow.com/templates/" }
   ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Ivan Sanchez",
+  "jobTitle": "Owner, Keep The Workflow",
+  "worksFor": {
+    "@type": "ProfessionalService",
+    "name": "Keep The Workflow",
+    "url": "https://keeptheworkflow.com/"
+  },
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "El Paso",
+    "addressRegion": "TX",
+    "addressCountry": "US"
+  },
+  "url": "https://keeptheworkflow.com/"
 }
 </script>
 </head><body>
@@ -230,7 +251,7 @@ Que el trabajo fluya.<br>
 <a href="#contact">Conversación gratis</a>
 </div>
 <script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "efe8c7a234da4060a2eea9f12a964d8b"}'></script>
-<a href="https://wa.me/19153088950?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20automatizaci%C3%B3n%20para%20mi%20negocio"
+<a class="wa-float" href="https://wa.me/19153088950?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20automatizaci%C3%B3n%20para%20mi%20negocio"
    target="_blank" rel="noopener" aria-label="Escríbanos por WhatsApp"
    style="position:fixed;right:18px;bottom:18px;z-index:9999;background:#1d4ed8;color:#fff;font-family:inherit;font-weight:600;padding:12px 18px;border-radius:999px;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.35)">
   WhatsApp
