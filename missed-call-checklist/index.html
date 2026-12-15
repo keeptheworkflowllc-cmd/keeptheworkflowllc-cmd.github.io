@@ -79,6 +79,21 @@ data-es="La lista del dinero perdido en llamadas — una hoja de trabajo gratuit
 <a class="btn ghost" href="#worksheet" data-en="Work through it right here" data-es="Llenarla aquí mismo">Work through it right here</a>
 </div>
 <p class="small" style="margin-top:14px" data-en="Free. No spam, no selling your info. The full checklist is on this page — WhatsApp just gets you a copy to keep." data-es="Gratis. Nada de spam ni de vender sus datos. La lista completa está en esta página — WhatsApp solo le manda una copia para guardarla.">Free. No spam, no selling your info. The full checklist is on this page — WhatsApp just gets you a copy to keep.</p>
+<div class="card" id="email-capture" style="margin-top:22px">
+<h3 data-en="Get the checklist by email" data-es="Reciba la lista por correo">Get the checklist by email</h3>
+<p data-en="Prefer email? Leave your name and email and the checklist lands in your inbox." data-es="¿Prefiere correo? Deje su nombre y correo y la lista llega a su bandeja.">Prefer email? Leave your name and email and the checklist lands in your inbox.</p>
+<form id="w3f">
+<input type="hidden" name="access_key" value="7974e913-0a3f-482d-9490-a1b19fd6b2e6">
+<input type="hidden" name="subject" value="New checklist request - keeptheworkflow.com">
+<input type="hidden" name="from_name" value="Keep The Workflow - Checklist Page">
+<input type="checkbox" name="botcheck" style="display:none">
+<input name="name" required autocomplete="name" placeholder="Name / Nombre" aria-label="Name" style="width:100%;padding:12px 14px;border-radius:10px;border:1px solid var(--line);background:var(--panel2);color:var(--text);margin:0 0 12px;font-size:16px">
+<input name="email" type="email" required autocomplete="email" placeholder="Email" data-en-ph="Email" data-es-ph="Correo electrónico" aria-label="Email" style="width:100%;padding:12px 14px;border-radius:10px;border:1px solid var(--line);background:var(--panel2);color:var(--text);margin:0 0 14px;font-size:16px">
+<button class="btn primary" type="submit" data-en="Send me the checklist" data-es="Enviarme la lista">Send me the checklist</button>
+<p id="w3f-msg" class="small" style="display:none;margin-top:12px"></p>
+</form>
+</div>
+
 </div></div>
 
 <section id="worksheet"><div class="wrap">
@@ -150,4 +165,27 @@ document.getElementById('b-es').classList.toggle('on',l==='es');}
    style="position:fixed;right:18px;bottom:18px;z-index:9999;background:#1d4ed8;color:#fff;font-family:inherit;font-weight:600;padding:12px 18px;border-radius:999px;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.35)">
   WhatsApp
 </a>
+
+<script>
+(function(){
+  var orig = window.setLang;
+  window.setLang = function(l){ orig(l); document.querySelectorAll('[data-en-ph]').forEach(function(e){ e.placeholder = (l === 'es') ? e.dataset.esPh : e.dataset.enPh; }); };
+  var f = document.getElementById('w3f');
+  f.addEventListener('submit', function(e){
+    e.preventDefault();
+    var msg = document.getElementById('w3f-msg');
+    var es = document.documentElement.lang === 'es';
+    var btn = f.querySelector('button[type=submit]');
+    btn.disabled = true;
+    fetch('https://api.web3forms.com/submit', {method: 'POST', body: new FormData(f)})
+      .then(function(r){ return r.json(); })
+      .then(function(j){
+        msg.style.display = 'block';
+        if (j.success) { f.reset(); msg.textContent = es ? '¡Listo! La lista va en camino a tu correo.' : 'Done! The checklist is on its way to your inbox.'; }
+        else { btn.disabled = false; msg.textContent = es ? 'Algo salió mal. Inténtalo de nuevo o escríbenos por WhatsApp.' : 'Something went wrong. Try again or reach us on WhatsApp.'; }
+      })
+      .catch(function(){ btn.disabled = false; msg.style.display = 'block'; msg.textContent = es ? 'Algo salió mal. Inténtalo de nuevo o escríbenos por WhatsApp.' : 'Something went wrong. Try again or reach us on WhatsApp.'; });
+  });
+})();
+</script>
 </body></html>
