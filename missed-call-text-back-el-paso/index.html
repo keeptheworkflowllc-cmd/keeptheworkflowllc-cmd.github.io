@@ -46,6 +46,9 @@ footer{padding:36px 0 110px;color:var(--muted);border-top:1px solid var(--line)}
 .sticky a{flex:1;text-align:center;padding:13px 4px;border-radius:10px;font-weight:800;text-decoration:none;background:var(--panel2);color:var(--text);min-height:44px}
 .sticky a.mid{background:var(--blue);color:#fff}}
 @media(max-width:768px){.wa-float{bottom:calc(84px + env(safe-area-inset-bottom)) !important}}
+.demo-video{max-width:360px;margin:36px auto 0;text-align:center}
+.demo-video video{width:100%;height:auto;display:block;border-radius:24px;border:1px solid var(--line);box-shadow:0 24px 60px rgba(0,0,0,.5);background:#000}
+.demo-video figcaption{color:var(--muted);margin-top:12px;font-size:15px;font-weight:700}
 </style>
 <script type="application/ld+json">
 {
@@ -156,7 +159,12 @@ data-es="Segundos después de la llamada perdida, desde el número de su propio 
 <div class="card"><h3 data-en="1. A call goes unanswered" data-es="1. Una llamada no se contesta">1. A call goes unanswered</h3><p data-en="You're under a sink, on a roof, or driving between jobs. The call rings out." data-es="Usted está bajo un fregadero, en un techo o manejando entre trabajos. La llamada suena sin respuesta.">You're under a sink, on a roof, or driving between jobs. The call rings out.</p></div>
 <div class="card"><h3 data-en="2. Your customer gets a text" data-es="2. Su cliente recibe un texto">2. Your customer gets a text</h3><p data-en="Automatically, in seconds, from your own number — in English or Spanish. The job stays in conversation instead of going to a competitor." data-es="Automáticamente, en segundos, desde su propio número — en inglés o español. El trabajo se queda en conversación en vez de irse con la competencia.">Automatically, in seconds, from your own number — in English or Spanish. The job stays in conversation instead of going to a competitor.</p></div>
 <div class="card"><h3 data-en="3. You reply like a normal text" data-es="3. Usted responde como un texto normal">3. You reply like a normal text</h3><p data-en="Their reply lands on your phone. You answer when your hands are free. No new app, no login, nothing to learn." data-es="La respuesta llega a su teléfono. Usted contesta cuando tenga las manos libres. Sin apps nuevas, sin contraseñas, sin nada que aprender.">Their reply lands on your phone. You answer when your hands are free. No new app, no login, nothing to learn.</p></div>
-</div></div></section>
+</div>
+<figure class="demo-video">
+<video controls preload="metadata" playsinline src="/assets/video/demo-textback-en.mp4" aria-label="Demo video: a missed call gets an automatic text back"></video>
+<figcaption data-en="Watch it work — 46 seconds (simulated demo)" data-es="Míralo en acción — 46 segundos (demostración simulada)">Watch it work — 46 seconds (simulated demo)</figcaption>
+</figure>
+</div></section>
 
 <section><div class="wrap"><div class="combo">
 <h2 data-en="The price, in the open" data-es="El precio, sin letra chica">The price, in the open</h2>
