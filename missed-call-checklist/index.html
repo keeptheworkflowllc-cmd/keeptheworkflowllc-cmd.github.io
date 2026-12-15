@@ -181,10 +181,10 @@ document.getElementById('b-es').classList.toggle('on',l==='es');}
       .then(function(r){ return r.json(); })
       .then(function(j){
         msg.style.display = 'block';
-        if (j.success) { f.reset(); msg.textContent = es ? '¡Listo! La lista va en camino a tu correo.' : 'Done! The checklist is on its way to your inbox.'; }
-        else { btn.disabled = false; msg.textContent = es ? 'Algo salió mal. Inténtalo de nuevo o escríbenos por WhatsApp.' : 'Something went wrong. Try again or reach us on WhatsApp.'; }
+        if (j.success) { f.reset(); msg.textContent = es ? '¡Listo! Ya quedó registrado - y su lista está aquí abajo. Imprímala o tómele una captura para guardarla.' : 'Done! You're on the list - and your checklist is right below. Print it or screenshot it to keep it.'; }
+        else { btn.disabled = false; msg.textContent = es ? 'Algo salió mal. Inténtelo de nuevo o escríbanos por WhatsApp.' : 'Something went wrong. Try again or reach us on WhatsApp.'; }
       })
-      .catch(function(){ btn.disabled = false; msg.style.display = 'block'; msg.textContent = es ? 'Algo salió mal. Inténtalo de nuevo o escríbenos por WhatsApp.' : 'Something went wrong. Try again or reach us on WhatsApp.'; });
+      .catch(function(){ btn.disabled = false; msg.style.display = 'block'; msg.textContent = es ? 'Algo salió mal. Inténtelo de nuevo o escríbanos por WhatsApp.' : 'Something went wrong. Try again or reach us on WhatsApp.'; });
   });
 })();
 </script>
