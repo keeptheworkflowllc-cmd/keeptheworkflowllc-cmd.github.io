@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
   <url>
     <loc>https://keeptheworkflow.com/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://keeptheworkflow.com/"/>
@@ -18,6 +18,13 @@
   </url>
   <url>
     <loc>https://keeptheworkflow.com/missed-call-text-back-el-paso/</loc>
+    <video:video>
+      <video:thumbnail_loc>https://keeptheworkflow.com/assets/video/demo-textback-en-poster.jpg</video:thumbnail_loc>
+      <video:title>Missed-Call Text-Back Demo — Keep The Workflow</video:title>
+      <video:description>Simulated demo: a missed call gets an automatic text back in seconds, the customer replies, and the job is saved. English version.</video:description>
+      <video:content_loc>https://keeptheworkflow.com/assets/video/demo-textback-en.mp4</video:content_loc>
+      <video:duration>46</video:duration>
+    </video:video>
     <xhtml:link rel="alternate" hreflang="en" href="https://keeptheworkflow.com/missed-call-text-back-el-paso/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://keeptheworkflow.com/es/missed-call-text-back-el-paso/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://keeptheworkflow.com/missed-call-text-back-el-paso/"/>
@@ -26,6 +33,13 @@
   </url>
   <url>
     <loc>https://keeptheworkflow.com/es/missed-call-text-back-el-paso/</loc>
+    <video:video>
+      <video:thumbnail_loc>https://keeptheworkflow.com/assets/video/demo-textback-es-poster.jpg</video:thumbnail_loc>
+      <video:title>Demostración de respuesta automática por texto — Keep The Workflow</video:title>
+      <video:description>Demostración simulada: una llamada perdida recibe un texto automático en segundos, el cliente responde y el trabajo se salva. Versión en español.</video:description>
+      <video:content_loc>https://keeptheworkflow.com/assets/video/demo-textback-es.mp4</video:content_loc>
+      <video:duration>51</video:duration>
+    </video:video>
     <xhtml:link rel="alternate" hreflang="en" href="https://keeptheworkflow.com/missed-call-text-back-el-paso/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://keeptheworkflow.com/es/missed-call-text-back-el-paso/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://keeptheworkflow.com/missed-call-text-back-el-paso/"/>
