@@ -14,7 +14,7 @@
 
 ## Published prices (USD)
 
-- Missed-call text-back: $299 setup + $99/month. Founding offer: $199 setup for the first 3 clients.
+- Missed-call text-back: $299 setup + $49/month. Founding offer: $199 setup for the first 3 clients.
 - KTW Invoice: $99 one-time, own it forever. https://keeptheworkflow.com/invoice/
 - Invoice Chaser: $49 one-time.
 - Killer Combo (Invoice + Chaser): $129 one-time.
