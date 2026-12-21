@@ -1,7 +1,7 @@
 'use strict';
 /* KTW Invoice — clean-room original code. Same job as subscription invoicing apps, own build, free forever. */
 const I18N={
-en:{tag:'Own it once. No monthly bill.',backup:'Backup',installApp:'⬇ Install app',installHelp:'To install: open the browser menu (⋮) and tap “Install app” / “Add to Home screen”. On iPhone: Share → Add to Home Screen.',installed:'Installed ✓ — find KTW Invoice on your home screen.',documents:'Documents',catalog:'Items',clients:'Clients',time:'Time',expenses:'Expenses',reports:'Reports',reminders:'Reminders',settings:'Settings',
+en:{tag:'Own it once. No monthly bill.',pitch:'KTW Invoice — one-time $99 setup, yours forever. No monthly fees.',backup:'Backup',installApp:'⬇ Install app',installHelp:'To install: open the browser menu (⋮) and tap “Install app” / “Add to Home screen”. On iPhone: Share → Add to Home Screen.',installed:'Installed ✓ — find KTW Invoice on your home screen.',documents:'Documents',catalog:'Items',clients:'Clients',time:'Time',expenses:'Expenses',reports:'Reports',reminders:'Reminders',settings:'Settings',
 search:'Search number or client…',searchClients:'Search clients…',searchItems:'Search items…',searchExpenses:'Search expenses…',
 create:'+ Create',newClient:'+ Client',newItem:'+ Item',newExpense:'+ Expense',fromContacts:'From contacts',
 outstanding:'Outstanding',overdue:'Overdue',paidMonth:'Paid',estimates:'Open estimates',all:'All',
@@ -46,7 +46,7 @@ remMsg:(n,c,a,d)=>`Hi ${c}, friendly reminder from Keep The Workflow: invoice ${
 chaserTitle:'Invoice Chaser export (combo workflow)',chaserHelp:'Export open + recently paid invoices for the Invoice Chaser workflow. It sends friendly → firm → final reminders in each client’s language, stops when paid, and asks for the review. Your data only leaves this device when you export it.',
 chaserJson:'⬇ Chaser export (JSON)',chaserCsv:'⬇ Chaser export (CSV)',
 docMsg:(t,n,c,a,d)=>`${t} ${n} for ${c}: ${a}, due ${d}. Thank you for your business! — Keep The Workflow`},
-es:{tag:'Cómprelo una vez. Sin mensualidad.',backup:'Respaldo',installApp:'⬇ Instalar app',installHelp:'Para instalar: abra el menú del navegador (⋮) y toque “Instalar app” / “Agregar a pantalla principal”. En iPhone: Compartir → Agregar a pantalla principal.',installed:'Instalada ✓ — busque KTW Invoice en su pantalla principal.',documents:'Documentos',catalog:'Conceptos',clients:'Clientes',time:'Tiempo',expenses:'Gastos',reports:'Reportes',reminders:'Recordatorios',settings:'Ajustes',
+es:{tag:'Cómprelo una vez. Sin mensualidad.',pitch:'KTW Invoice — configuración única de $99, suya para siempre. Sin mensualidades.',backup:'Respaldo',installApp:'⬇ Instalar app',installHelp:'Para instalar: abra el menú del navegador (⋮) y toque “Instalar app” / “Agregar a pantalla principal”. En iPhone: Compartir → Agregar a pantalla principal.',installed:'Instalada ✓ — busque KTW Invoice en su pantalla principal.',documents:'Documentos',catalog:'Conceptos',clients:'Clientes',time:'Tiempo',expenses:'Gastos',reports:'Reportes',reminders:'Recordatorios',settings:'Ajustes',
 search:'Buscar número o cliente…',searchClients:'Buscar clientes…',searchItems:'Buscar conceptos…',searchExpenses:'Buscar gastos…',
 create:'+ Crear',newClient:'+ Cliente',newItem:'+ Concepto',newExpense:'+ Gasto',fromContacts:'Desde contactos',
 outstanding:'Por cobrar',overdue:'Vencido',paidMonth:'Pagado',estimates:'Cotizaciones abiertas',all:'Todo',
