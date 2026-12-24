@@ -97,6 +97,16 @@
   .ad-portal .btn:hover{background:#dbe9ff}
   .ad-services{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
   .ad-services span{border:1px solid #33507f;color:#dbe9ff;border-radius:999px;padding:6px 12px;font-size:.82rem;font-weight:700}
+  .sale-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media(max-width:760px){.sale-grid{grid-template-columns:1fr}}
+  .sale-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+  .sale-card img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover}
+  .sale-body{padding:18px 20px 20px}
+  .sale-body h3{font-size:1.05rem}
+  .sale-price{font-family:"Sora",sans-serif;font-weight:800;font-size:1.5rem;color:var(--blue);margin:6px 0 2px}
+  .sale-body p{font-size:.9rem;color:var(--muted);margin:6px 0 0}
+  .sale-body p.honest{color:var(--ink)}
+  .sale-ctas{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
   .contact-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
   @media(max-width:760px){.contact-grid{grid-template-columns:1fr}}
   .contact-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
@@ -223,6 +233,49 @@
         <li>Pantallas y baterías de teléfono — no es nuestro mostrador.</li>
         <li>Pantallas de ultrabooks y tabletas selladas con pegamento — no es un servicio inicial.</li>
       </ul>
+    </div>
+  </section>
+
+  <section class="wrap" id="for-sale">
+    <div class="sec-head">
+      <h2 data-lang="en">Laptops for Sale</h2>
+      <h2 data-lang="es">Laptops en Venta</h2>
+      <p data-lang="en">Refurbished, tested, and honestly described — sold by KTW Rescue in El Paso. Local pickup, cash.</p>
+      <p data-lang="es">Reacondicionadas, probadas y descritas con honestidad — vendidas por KTW Rescue en El Paso. Recogida local, efectivo.</p>
+    </div>
+    <div class="sale-grid">
+      <div class="sale-card">
+        <img src="msi-ge70.webp" alt="MSI GE70 Apache gaming laptop" />
+        <div class="sale-body">
+          <h3>MSI GE70 Apache 17.3&Prime; Gaming Laptop</h3>
+          <div class="sale-price">$199</div>
+          <p data-lang="en">Intel i7-4720HQ · NVIDIA GTX 960M 2GB · 12GB RAM · 250GB SSD · Fresh Windows 10 Pro (activated) · Charger + laptop bag included</p>
+          <p data-lang="es">Intel i7-4720HQ · NVIDIA GTX 960M 2GB · 12GB RAM · SSD de 250GB · Windows 10 Pro nuevo (activado) · Cargador y mochila incluidos</p>
+          <p class="honest" data-lang="en">Honest notes: battery at 86% health. The right hinge's plastic cover is missing — the hinge itself works fine.</p>
+          <p class="honest" data-lang="es">Detalles honestos: batería al 86% de salud. Falta la cubierta de plástico de la bisagra derecha — la bisagra funciona bien.</p>
+          <div class="sale-ctas">
+            <a class="btn btn-blue btn-sm" href="https://www.facebook.com/marketplace/item/1524313536313363" target="_blank" rel="noopener"><span data-lang="en">View on Marketplace</span><span data-lang="es">Ver en Marketplace</span></a>
+            <a class="btn btn-wa btn-sm" href="https://wa.me/19153088950" target="_blank" rel="noopener">WhatsApp</a>
+            <a class="btn btn-ghost btn-sm" href="tel:+19153088954"><span data-lang="en">Call (915) 308-8954</span><span data-lang="es">Llama al (915) 308-8954</span></a>
+          </div>
+        </div>
+      </div>
+      <div class="sale-card">
+        <img src="latitude-5410.webp" alt="Dell Latitude 5410 laptop" />
+        <div class="sale-body">
+          <h3>Dell Latitude 5410</h3>
+          <div class="sale-price">$170</div>
+          <p data-lang="en">Intel i5-10310U · 12GB RAM · 256GB SSD · 14&Prime; Full HD · Omarchy Linux · Backlit keyboard · Charger included</p>
+          <p data-lang="es">Intel i5-10310U · 12GB RAM · SSD de 256GB · 14&Prime; Full HD · Omarchy Linux · Teclado retroiluminado · Cargador incluido</p>
+          <p class="honest" data-lang="en">Honest notes: battery at 38% health — still runs 2+ hours unplugged. The lid has heavy cosmetic wear.</p>
+          <p class="honest" data-lang="es">Detalles honestos: batería al 38% de salud — aún dura más de 2 horas desenchufada. La tapa tiene desgaste cosmético fuerte.</p>
+          <div class="sale-ctas">
+            <a class="btn btn-blue btn-sm" href="https://www.facebook.com/marketplace/item/3120255798312552" target="_blank" rel="noopener"><span data-lang="en">View on Marketplace</span><span data-lang="es">Ver en Marketplace</span></a>
+            <a class="btn btn-wa btn-sm" href="https://wa.me/19153088950" target="_blank" rel="noopener">WhatsApp</a>
+            <a class="btn btn-ghost btn-sm" href="tel:+19153088954"><span data-lang="en">Call (915) 308-8954</span><span data-lang="es">Llama al (915) 308-8954</span></a>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
